@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/age_group.dart';
@@ -78,7 +79,13 @@ class _HocGiaoLyAppState extends State<HocGiaoLyApp> {
                 textScaler: TextScaler.linear((mq.textScaler.scale(16) / 16 * scale).clamp(0.9, 1.6)),
                 disableAnimations: mq.disableAnimations || state.reduceMotion,
               ),
-              child: UsageScope(child: CelebrationLayer(child: child ?? const SizedBox())),
+              // Màn không có AppBar (trang chủ GLV, onboarding…): biểu tượng thanh trạng thái theo độ sáng của theme.
+              child: AnnotatedRegion<SystemUiOverlayStyle>(
+                value: Theme.of(context).brightness == Brightness.dark
+                    ? SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent)
+                    : SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+                child: UsageScope(child: CelebrationLayer(child: child ?? const SizedBox())),
+              ),
             );
           },
           home: home,

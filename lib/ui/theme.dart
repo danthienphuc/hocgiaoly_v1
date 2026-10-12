@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import '../core/age_group.dart';
 import '../core/liturgy.dart';
@@ -69,6 +70,8 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         foregroundColor: dark ? Colors.white : AppColors.ink,
+        // Nền AppBar trong suốt → Flutter đoán "tối" và để biểu tượng trắng; chỉ định rõ theo theme.
+        systemOverlayStyle: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(statusBarColor: Colors.transparent),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
