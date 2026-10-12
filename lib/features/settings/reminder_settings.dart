@@ -91,6 +91,13 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
     });
   }
 
+  /// #39 mẫu thói quen "Kinh gia đình 20:30" — chạm thông báo mở màn Giờ kinh gia đình.
+  void _addFamilyPrayer(ChildProfile p) {
+    if (p.reminders.habits.any((h) => h.kind == 'family')) return;
+    _update(p, (s) => s.habits.add(HabitReminder(id: 'family', label: 'Kinh gia đình', hour: 20, minute: 30, kind: 'family')));
+    showSnack(context, 'Đã thêm “Kinh gia đình” lúc 20:30. Chạm vào lời nhắc sẽ mở Giờ kinh gia đình.');
+  }
+
   Future<void> _rename(ChildProfile p, HabitReminder h) async {
     final v = await askText(context, title: 'Đổi tên thói quen', initial: h.label, maxLines: 2);
     if (v == null || !mounted) return;
@@ -244,6 +251,18 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
                         const SizedBox(height: 10),
                       ],
                       BigButton('Thêm thói quen', emoji: '➕', outlined: true, onPressed: () => _addHabit(p)),
+                      if (!s.habits.any((h) => h.kind == 'family')) ...[
+                        const SizedBox(height: 10),
+                        TapCard(
+                          key: const ValueKey('reminder-family-template'),
+                          emoji: '🏠',
+                          title: 'Kinh gia đình 20:30',
+                          subtitle: 'Mẫu có sẵn: cả nhà cùng đọc kinh tối — chạm thông báo mở Giờ kinh gia đình.',
+                          compact: true,
+                          onTap: () => _addFamilyPrayer(p),
+                          trailing: const Icon(Icons.add_circle_outline_rounded),
+                        ),
+                      ],
 
                       // ── #86 chuông
                       const SectionTitle('Chuông cầu nguyện', emoji: '⛪'),
@@ -285,6 +304,59 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
                       const SizedBox(height: 8),
                       Text('Dịp đặc biệt thay nội dung lời nhắc thường ngày, không làm tăng số thông báo.',
                           style: t.bodyMedium),
+
+                      // ── #38, #41–#45, #87 theo giáo xứ & mùa phụng vụ
+                      const SectionTitle('Giáo xứ & mùa phụng vụ', emoji: '⛪'),
+                      if ((p.classCode ?? '').isEmpty) ...[
+                        const InfoNote(
+                          emoji: '🔗',
+                          text: 'Liên kết lớp giáo lý (Khu phụ huynh › hồ sơ của con) để nhận giờ lễ và lịch học của giáo xứ. '
+                              'Lễ buộc, mùa phụng vụ và kinh trước giờ học vẫn dùng được khi chưa liên kết.',
+                        ),
+                        const SizedBox(height: 10),
+                      ],
+                      SettingsCard(children: [
+                        SettingsSwitch(
+                          key: const ValueKey('rs-massTimes'),
+                          emoji: '🕰️',
+                          title: 'Giờ lễ của giáo xứ',
+                          subtitle: 'Ghép giờ lễ vào lời nhắc “Mai là Chúa Nhật” và lễ buộc. Không nhắc trong giờ lễ thiếu nhi.',
+                          value: s.massTimes,
+                          onChanged: (v) => _update(p, (s) => s.massTimes = v),
+                        ),
+                        SettingsSwitch(
+                          key: const ValueKey('rs-classPrep'),
+                          emoji: '🎒',
+                          title: 'Học bài giáo lý',
+                          subtitle: 'Tối trước buổi học: “Mai con học Bài…” kèm 2 câu ôn nhanh. Chạm để mở phần ôn.',
+                          value: s.classPrep,
+                          onChanged: (v) => _update(p, (s) => s.classPrep = v),
+                        ),
+                        SettingsSwitch(
+                          key: const ValueKey('rs-holyDays'),
+                          emoji: '✨',
+                          title: 'Lễ trọng, lễ buộc',
+                          subtitle: 'Tối hôm trước và sáng ngày lễ buộc (Giáng Sinh, Đức Mẹ Lên Trời, Các Thánh…).',
+                          value: s.holyDays,
+                          onChanged: (v) => _update(p, (s) => s.holyDays = v),
+                        ),
+                        SettingsSwitch(
+                          key: const ValueKey('rs-seasonal'),
+                          emoji: '🕯️',
+                          title: 'Mùa phụng vụ',
+                          subtitle: 'Thứ Tư Lễ Tro, Thứ Sáu Tuần Thánh, thắp nến mỗi Chúa Nhật Mùa Vọng.',
+                          value: s.seasonal,
+                          onChanged: (v) => _update(p, (s) => s.seasonal = v),
+                        ),
+                        SettingsSwitch(
+                          key: const ValueKey('rs-schoolPrayer'),
+                          emoji: '✏️',
+                          title: 'Kinh trước giờ học',
+                          subtitle: 'Sáng ngày đi học (khi đang bật “Tránh giờ học”), dùng khe nhắc buổi sáng.',
+                          value: s.schoolPrayer,
+                          onChanged: (v) => _update(p, (s) => s.schoolPrayer = v),
+                        ),
+                      ]),
 
                       // ── Giữ bình an
                       const SectionTitle('Giữ bình an', emoji: '🌙'),
@@ -537,6 +609,7 @@ class _PreviewList extends StatelessWidget {
       now: now,
       messages: Content.i.daily.reminders,
       saintName: (id) => Content.i.saint(id)?.name,
+      parish: ReminderService.parishFor([profile], now),
     );
     if (plan.isEmpty) {
       return const InfoNote(emoji: '🍃', text: 'Không có lời nhắc nào trong 7 ngày tới.');

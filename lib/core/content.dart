@@ -24,10 +24,23 @@ class Content {
 
   bool _loaded = false;
 
-  Future<void> load({AssetBundle? bundle}) async {
-    if (_loaded) return;
+  /// Nạp nội dung từ gói app.
+  ///
+  /// [override] (cập nhật nội dung OTA #49, lib/core/ota/): trả về nội dung thay thế cho một file
+  /// (vd. 'lessons.json') hoặc null để dùng bản trong gói app. Bản thay thế không đọc được thì tự quay về bản gốc.
+  /// Có [override] thì nạp lại kể cả khi đã nạp (dùng lúc mở app, trước khi giao diện hiện).
+  Future<void> load({AssetBundle? bundle, Future<String?> Function(String file)? override}) async {
+    if (_loaded && override == null) return;
     final b = bundle ?? rootBundle;
     Future<Map<String, dynamic>> read(String name) async {
+      if (override != null) {
+        try {
+          final o = await override(name);
+          if (o != null) return Map<String, dynamic>.from(jsonDecode(o) as Map);
+        } catch (_) {
+          // Bản cập nhật hỏng → dùng bản trong gói app.
+        }
+      }
       try {
         final raw = await b.loadString('assets/content/$name');
         return Map<String, dynamic>.from(jsonDecode(raw) as Map);

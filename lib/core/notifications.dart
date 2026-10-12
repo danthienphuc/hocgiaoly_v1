@@ -4,6 +4,8 @@
 // - `planReminders` là hàm thuần: nhận danh sách hồ sơ + thời điểm hiện tại, trả về lịch nhắc
 //   7 ngày tới. Unit test được mà không cần plugin.
 // - `ReminderService` chỉ lo phần plugin (Android/iOS). Web, Linux, test: không làm gì (an toàn).
+// - Nhắc theo giáo xứ (#38, #41–#45, #87, #39): `ParishContext` (tuỳ chọn) dựng từ snapshot đã đệm của lớp
+//   đã liên kết (lib/features/parent_class) — không cần mạng; không có thì lịch nhắc y như trước.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -18,21 +20,49 @@ import 'package:timezone/timezone.dart' as tz;
 import 'age_group.dart';
 import 'app_state.dart';
 import 'content.dart';
+import 'liturgy.dart';
 import 'profile.dart';
 
 // ───────────────────────────── Mô hình lịch nhắc ─────────────────────────────
 
 /// Loại lời nhắc. Thứ tự ưu tiên (số nhỏ = quan trọng hơn) theo idea/05 §4.3.
-enum ReminderKind { sacramentDay, countdown, baptism, patron, birthday, sundayPrep, habit, mercy, angelus, test }
+enum ReminderKind {
+  sacramentDay,
+  countdown,
+  baptism,
+  patron,
+  birthday,
+
+  /// #43 lễ buộc / lễ trọng (tối hôm trước + sáng), #41 kèm giờ lễ của xứ.
+  holyDay,
+
+  /// #45 Thứ Tư Lễ Tro, Thứ Sáu Tuần Thánh, nến Mùa Vọng.
+  season,
+  sundayPrep,
+
+  /// #38/#42 tối trước buổi học giáo lý: "Mai con học Bài N" + 2 câu ôn nhanh.
+  classPrep,
+
+  /// #87 kinh trước giờ học (sáng ngày đi học).
+  schoolPrayer,
+  habit,
+  mercy,
+  angelus,
+  test,
+}
 
 extension ReminderKindX on ReminderKind {
   int get priority => switch (this) {
         ReminderKind.sacramentDay => 1,
         ReminderKind.countdown => 2,
+        ReminderKind.holyDay => 2,
         ReminderKind.baptism => 3,
         ReminderKind.patron => 3,
         ReminderKind.birthday => 3,
+        ReminderKind.season => 3,
         ReminderKind.sundayPrep => 4,
+        ReminderKind.classPrep => 4,
+        ReminderKind.schoolPrayer => 5,
         ReminderKind.habit => 6,
         ReminderKind.mercy => 7,
         ReminderKind.angelus => 8,
@@ -52,7 +82,11 @@ extension ReminderKindX on ReminderKind {
         ReminderKind.baptism => '💧',
         ReminderKind.patron => '😇',
         ReminderKind.birthday => '🎂',
+        ReminderKind.holyDay => '✨',
+        ReminderKind.season => '🕯️',
         ReminderKind.sundayPrep => '⛪',
+        ReminderKind.classPrep => '🎒',
+        ReminderKind.schoolPrayer => '✏️',
         ReminderKind.habit => '🙏',
         ReminderKind.mercy => '❤️',
         ReminderKind.angelus => '🔔',
@@ -65,7 +99,11 @@ extension ReminderKindX on ReminderKind {
         ReminderKind.baptism => 'Kỷ niệm Rửa Tội',
         ReminderKind.patron => 'Lễ thánh bổn mạng',
         ReminderKind.birthday => 'Sinh nhật',
+        ReminderKind.holyDay => 'Lễ buộc',
+        ReminderKind.season => 'Mùa phụng vụ',
         ReminderKind.sundayPrep => 'Chuẩn bị lễ Chúa Nhật',
+        ReminderKind.classPrep => 'Học giáo lý',
+        ReminderKind.schoolPrayer => 'Kinh trước giờ học',
         ReminderKind.habit => 'Phút Gặp Chúa',
         ReminderKind.mercy => 'Giờ Lòng Thương Xót',
         ReminderKind.angelus => 'Kinh Truyền Tin',
@@ -90,6 +128,9 @@ class PlannedReminder {
   /// 🔥: kênh im lặng, ẩn nội dung trên màn hình khoá.
   final bool quiet;
 
+  /// Màn mở khi chạm: `review:<lessonId>` (phần ôn của bài), `open:family`, `open:schoolPrayer`, `open:angelus`…
+  final String? open;
+
   const PlannedReminder({
     required this.id,
     required this.when,
@@ -98,9 +139,11 @@ class PlannedReminder {
     required this.body,
     required this.profileIds,
     this.quiet = false,
+    this.open,
   });
 
-  String get payload => 'reminder:${profileIds.join(',')}';
+  /// `reminder:<id,id>` hoặc `<open>|reminder:<id,id>` (vd. `review:cap2_b06|reminder:p1`).
+  String get payload => open == null ? 'reminder:${profileIds.join(',')}' : '$open|reminder:${profileIds.join(',')}';
 
   @override
   String toString() => 'PlannedReminder(${ymd(when)} ${hhmm(when.hour, when.minute)} ${kind.name} $profileIds "$title")';
@@ -138,10 +181,17 @@ bool isSchoolTime(ReminderSettings s, DateTime t) {
 
 bool isAllowedTime(ReminderSettings s, DateTime t) => !isQuietTime(s, t) && !isSchoolTime(s, t);
 
+/// Khoảng bận [start, end) — giờ học giáo lý, giờ lễ thiếu nhi của xứ (idea/05 §4.1).
+typedef BusyWindow = (DateTime, DateTime);
+
+bool _inBusy(List<BusyWindow> busy, DateTime t) => busy.any((w) => !t.isBefore(w.$1) && t.isBefore(w.$2));
+
 /// Trả về giờ gửi thật sự: giữ nguyên nếu được phép; lời nhắc linh hoạt thì dời tới giờ được phép
 /// gần nhất trong cùng ngày (≤ 2 tiếng); không dời được hoặc là chuông cố định thì trả về null (bỏ).
-DateTime? adjustReminderTime(ReminderSettings s, DateTime t, {required bool flexible}) {
-  if (isAllowedTime(s, t)) return t;
+/// [busy]: thêm các khoảng bận (giờ học giáo lý, giờ lễ) — coi như giờ yên lặng.
+DateTime? adjustReminderTime(ReminderSettings s, DateTime t, {required bool flexible, List<BusyWindow> busy = const []}) {
+  bool ok(DateTime x) => isAllowedTime(s, x) && !_inBusy(busy, x);
+  if (ok(t)) return t;
   if (!flexible) return null;
   final day = DateTime(t.year, t.month, t.day);
   final m = _minuteOfDay(t);
@@ -149,10 +199,134 @@ DateTime? adjustReminderTime(ReminderSettings s, DateTime t, {required bool flex
     for (final cand in [m - d, m + d]) {
       if (cand < 0 || cand >= 24 * 60) continue;
       final ct = day.add(Duration(minutes: cand));
-      if (isAllowedTime(s, ct)) return ct;
+      if (ok(ct)) return ct;
     }
   }
   return null;
+}
+
+// ───────────────────────────── Bối cảnh giáo xứ (#38, #41–#45) ─────────────────────────────
+
+/// Một giờ lễ của giáo xứ (từ `LichLe` trong snapshot công khai đã đệm).
+class ParishMass {
+  /// DateTime.monday…sunday; null nếu là lễ một lần vào [date].
+  final int? weekday;
+  final DateTime? date;
+  final int hour;
+  final int minute;
+  final String name;
+
+  /// Lễ dành cho thiếu nhi (đối tượng "Thiếu nhi").
+  final bool forKids;
+  const ParishMass({this.weekday, this.date, required this.hour, required this.minute, this.name = '', this.forKids = false});
+
+  bool get isOneOff => date != null;
+  bool occursOn(DateTime day) => date != null ? dateOnly(date!) == dateOnly(day) : weekday == day.weekday;
+  String get time => hhmm(hour, minute);
+  DateTime at(DateTime day) => DateTime(day.year, day.month, day.day, hour, minute);
+}
+
+/// Một buổi học / kiểm tra giáo lý của lớp (từ lịch năm học `LichNamHoc`, loai = hoc | thi).
+class ClassSession {
+  final DateTime date;
+
+  /// Phút trong ngày lúc bắt đầu (từ `lich_hoc` của lớp, vd. "CN 09:30-10:45"); null nếu chưa biết.
+  final int? startMinute;
+  final int durationMinutes;
+
+  /// Bài trong lessons.json (vd. cap2_b06) — chạm thông báo mở phần ôn của bài.
+  final String? lessonId;
+
+  /// Nhãn ngắn ("Bài 6") và đầy đủ ("Bài 6 · Cuộc khổ nạn của Chúa Giêsu").
+  final String label;
+  final String title;
+
+  /// ≤ 2 câu hỏi ôn nhanh (nguyên văn câu hỏi trong bài).
+  final List<String> review;
+
+  /// Buổi kiểm tra.
+  final bool exam;
+  const ClassSession({
+    required this.date,
+    this.startMinute,
+    this.durationMinutes = 75,
+    this.lessonId,
+    this.label = '',
+    this.title = '',
+    this.review = const [],
+    this.exam = false,
+  });
+
+  String? get time => startMinute == null ? null : hhmm(startMinute! ~/ 60, startMinute! % 60);
+}
+
+/// Lớp giáo lý của một hồ sơ.
+class ClassContext {
+  final String className;
+  final List<ClassSession> sessions;
+  const ClassContext({this.className = '', this.sessions = const []});
+
+  ClassSession? sessionOn(DateTime day) {
+    final d = dateOnly(day);
+    for (final s in sessions) {
+      if (dateOnly(s.date) == d) return s;
+    }
+    return null;
+  }
+}
+
+/// Dữ liệu giáo xứ cho lịch nhắc — dựng từ snapshot ĐÃ ĐỆM của các lớp đã liên kết (không cần mạng).
+class ParishContext {
+  /// Đổi khi lịch lớp / giờ lễ đổi (ghép `ver` các snapshot) → tự lập lại lịch nhắc.
+  final String signature;
+  final List<ParishMass> masses;
+
+  /// Lễ buộc "MM-DD" (CauHinh.le_buoc). Rỗng → dùng [defaultHolyDays].
+  final Set<String> holyDays;
+
+  /// profileId → lớp.
+  final Map<String, ClassContext> classes;
+  const ParishContext({this.signature = '', this.masses = const [], this.holyDays = const {}, this.classes = const {}});
+
+  /// Lễ buộc ngày thường mặc định ở Việt Nam (Thăng Thiên đã dời về Chúa Nhật) — trùng mặc định của máy chủ.
+  static const defaultHolyDays = {'12-25', '08-15', '11-01'};
+
+  ClassContext? classOf(String profileId) => classes[profileId];
+
+  /// Giờ lễ của một ngày: ưu tiên lễ riêng của ngày đó (lễ trọng, Lễ Tro…), không có thì lịch hằng tuần.
+  List<ParishMass> massesOn(DateTime day, {bool oneOffOnly = false}) {
+    int byTime(ParishMass a, ParishMass b) => (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute);
+    final special = masses.where((m) => m.isOneOff && m.occursOn(day)).toList()..sort(byTime);
+    if (special.isNotEmpty || oneOffOnly) return special;
+    return masses.where((m) => !m.isOneOff && m.occursOn(day)).toList()..sort(byTime);
+  }
+}
+
+/// Nguồn bối cảnh giáo xứ (module gia đình cắm vào `ReminderService.parishSource`).
+abstract class ParishSource {
+  /// Chữ ký rẻ (ver các snapshot đã đệm…) — đổi thì lập lại lịch.
+  String signature(List<ChildProfile> profiles);
+  ParishContext? build(List<ChildProfile> profiles, DateTime now);
+}
+
+/// Ngày [d] là lễ buộc (lễ trọng ∩ le_buoc của xứ, hoặc mặc định khi chưa liên kết lớp).
+bool isHolyDayOfObligation(DateTime d, [ParishContext? parish]) {
+  final set = (parish?.holyDays.isNotEmpty ?? false) ? parish!.holyDays : ParishContext.defaultHolyDays;
+  if (!set.contains(mmdd(d))) return false;
+  final f = Liturgy.of(d).feast;
+  return f != null && f.rank == 'solemnity';
+}
+
+/// "05:30 · 07:30 (thiếu nhi) · 17:30" — tối đa 4 giờ.
+String massTimesLine(List<ParishMass> masses) {
+  final seen = <String>{};
+  final out = <String>[];
+  for (final m in masses) {
+    if (!seen.add(m.time)) continue;
+    out.add(m.forKids ? '${m.time} (thiếu nhi)' : m.time);
+    if (out.length == 4) break;
+  }
+  return out.join(' · ');
 }
 
 // ───────────────────────────── Câu nhắc ─────────────────────────────
@@ -270,7 +444,12 @@ class _Slot {
   String body;
   final bool isHabit;
   final String? habitLabel;
-  _Slot(this.when, this.kind, {this.title = '', this.body = '', this.isHabit = false, this.habitLabel});
+
+  /// HabitReminder.kind ('family' = Kinh gia đình #39).
+  final String habitKind;
+  String? open;
+  _Slot(this.when, this.kind,
+      {this.title = '', this.body = '', this.isHabit = false, this.habitLabel, this.habitKind = '', this.open});
 }
 
 class _Occasion {
@@ -279,10 +458,166 @@ class _Occasion {
   final int defaultMinute;
   final String title;
   final String body;
-  const _Occasion(this.kind, this.morning, this.defaultMinute, this.title, this.body);
+  final String? open;
+  const _Occasion(this.kind, this.morning, this.defaultMinute, this.title, this.body, [this.open]);
 }
 
-List<_Occasion> _occasionsFor(ChildProfile p, DateTime day, String? Function(String id)? saintName) {
+// ───────── Câu nhắc theo giáo xứ / mùa phụng vụ (✍️ bản nháp — cần GLV / cha xứ duyệt) ─────────
+
+String _withMasses(String body, List<ParishMass> masses, String label) {
+  if (masses.isEmpty) return body;
+  return '$body $label: ${massTimesLine(masses)}.';
+}
+
+/// Phần "học bài" của lời nhắc tối trước buổi học (#38/#42), gồm 2 câu ôn nhanh.
+String _classPart(ChildProfile p, ClassSession c) {
+  final g = p.ageGroup;
+  final name = _childName(p);
+  final at = c.time == null ? '' : ' lúc ${c.time}';
+  final subj = switch (g) {
+    AgeGroup.chienCon => 'Mai bé $name',
+    AgeGroup.chungNhan => 'Mai con',
+    AgeGroup.monDe => 'Mai bạn',
+  };
+  final lead = c.exam
+      ? '$subj kiểm tra giáo lý$at${c.title.isEmpty ? '' : ' (${c.title})'}.'
+      : c.lessonId != null && c.title.isNotEmpty
+          ? '$subj học ${c.title}$at.'
+          : '$subj có giờ giáo lý$at${c.title.isEmpty ? '' : ': ${c.title}'}.';
+  final review = c.review.take(2).toList();
+  if (review.isEmpty) return lead;
+  final intro = switch (g) {
+    AgeGroup.chienCon => 'Bố mẹ cùng con ôn nhanh',
+    AgeGroup.chungNhan => 'Ôn nhanh 2 câu',
+    AgeGroup.monDe => 'Nếu bạn muốn, xem lại 2 câu',
+  };
+  return '$lead $intro: ${[for (var i = 0; i < review.length; i++) '${i == 0 ? '①' : '②'} ${review[i]}'].join(' ')}';
+}
+
+String _classTitle(ChildProfile p, ClassSession c) {
+  final name = _childName(p);
+  if (c.exam) {
+    return switch (p.ageGroup) {
+      AgeGroup.chienCon => 'Mai bé $name kiểm tra giáo lý',
+      AgeGroup.chungNhan => 'Mai con kiểm tra giáo lý',
+      AgeGroup.monDe => 'Mai có kiểm tra giáo lý',
+    };
+  }
+  return switch (p.ageGroup) {
+    AgeGroup.chienCon => 'Mai bé $name học giáo lý',
+    AgeGroup.chungNhan => c.lessonId != null && c.label.isNotEmpty ? 'Mai con học ${c.label}' : 'Mai con có giờ giáo lý',
+    AgeGroup.monDe => 'Mai có giờ giáo lý',
+  };
+}
+
+/// Lời nhắc theo giáo xứ & mùa phụng vụ của một ngày: lễ buộc (#43, #41), Lễ Tro / Thứ Sáu Tuần Thánh /
+/// nến Mùa Vọng (#45), học bài (#38/#42). "Mai là Chúa Nhật" (#88) được ghép giờ lễ + bài học ngày mai.
+List<_Occasion> _parishOccasions(ChildProfile p, DateTime day, ParishContext? parish) {
+  final s = p.reminders;
+  final g = p.ageGroup;
+  final name = _childName(p);
+  final out = <_Occasion>[];
+  final tomorrow = DateTime(day.year, day.month, day.day + 1);
+  final cls = parish?.classOf(p.id);
+  final classTomorrow = s.classPrep ? cls?.sessionOn(tomorrow) : null;
+
+  // #43 / #41 lễ buộc ngày thường: tối hôm trước (kèm giờ lễ) + sáng hôm đó.
+  if ((s.holyDays || s.massTimes) && tomorrow.weekday != DateTime.sunday && isHolyDayOfObligation(tomorrow, parish)) {
+    final feast = Liturgy.of(tomorrow).feast!.name;
+    final masses = s.massTimes ? (parish?.massesOn(tomorrow) ?? const <ParishMass>[]) : const <ParishMass>[];
+    final body = switch (g) {
+      AgeGroup.chienCon => 'Mai mừng $feast, là lễ buộc. Cả nhà cùng bé $name đi dự Thánh lễ nhé.',
+      AgeGroup.chungNhan => 'Mai mừng $feast, là lễ buộc. Con cùng cả nhà đi dự Thánh lễ nhé!',
+      AgeGroup.monDe => 'Mai mừng $feast, là lễ buộc. Bạn sắp xếp giờ đi dự Thánh lễ nhé.',
+    };
+    out.add(_Occasion(ReminderKind.holyDay, false, 19 * 60, 'Mai là lễ buộc', _withMasses(body, masses, 'Giờ lễ')));
+  }
+  if (s.holyDays && day.weekday != DateTime.sunday && isHolyDayOfObligation(day, parish)) {
+    final feast = Liturgy.of(day).feast!.name;
+    final masses = s.massTimes ? (parish?.massesOn(day) ?? const <ParishMass>[]) : const <ParishMass>[];
+    final body = switch (g) {
+      AgeGroup.chienCon => 'Hôm nay là lễ buộc. Cả nhà cùng bé $name vui mừng dự Thánh lễ nhé.',
+      AgeGroup.chungNhan => 'Hôm nay là lễ buộc. Con đi lễ cùng cả nhà nhé!',
+      AgeGroup.monDe => 'Hôm nay là lễ buộc. Chúc bạn một Thánh lễ bình an.',
+    };
+    out.add(_Occasion(ReminderKind.holyDay, true, 6 * 60 + 30, 'Hôm nay mừng $feast', _withMasses(body, masses, 'Giờ lễ')));
+  }
+
+  // #45 mùa phụng vụ.
+  if (s.seasonal) {
+    final easter = Liturgy.easter(day.year);
+    final fromEaster = dateOnly(day).difference(easter).inDays;
+    const fastNote = 'ngày giữ chay và kiêng thịt (kiêng thịt từ 14 tuổi, giữ chay từ 18 đến 59 tuổi)';
+    if (fromEaster == -46) {
+      final masses = s.massTimes ? (parish?.massesOn(day, oneOffOnly: true) ?? const <ParishMass>[]) : const <ParishMass>[];
+      final body = switch (g) {
+        AgeGroup.chienCon => 'Hôm nay bắt đầu Mùa Chay. Bố mẹ cùng bé $name chọn một hy sinh nhỏ dâng Chúa nhé.',
+        AgeGroup.chungNhan => 'Hôm nay bắt đầu Mùa Chay. Con chọn một hy sinh nhỏ dâng Chúa nhé (nhường em, bớt quà vặt…).',
+        AgeGroup.monDe => 'Hôm nay là $fastNote. Bạn dâng Chúa một hy sinh nhỏ nhé.',
+      };
+      out.add(_Occasion(ReminderKind.season, true, 6 * 60 + 30, 'Thứ Tư Lễ Tro', _withMasses(body, masses, 'Giờ lễ')));
+    } else if (fromEaster == -2) {
+      final body = switch (g) {
+        AgeGroup.chienCon => 'Hôm nay Chúa Giê-su chịu chết vì yêu thương chúng ta. Bố mẹ cùng bé $name dâng Chúa một hy sinh nhỏ nhé.',
+        AgeGroup.chungNhan => 'Hôm nay Chúa Giê-su chịu chết vì yêu con. Con dâng Chúa một hy sinh nhỏ nhé.',
+        AgeGroup.monDe => 'Hôm nay là $fastNote. Một phút lặng yên nhớ Chúa Giê-su chịu chết vì bạn.',
+      };
+      out.add(_Occasion(ReminderKind.season, true, 6 * 60 + 30, 'Thứ Sáu Tuần Thánh', body));
+    }
+    final lit = Liturgy.of(day);
+    if (day.weekday == DateTime.sunday && lit.season == Season.advent && lit.week >= 1 && lit.week <= 4) {
+      final n = lit.week;
+      final body = switch (g) {
+        AgeGroup.chienCon => 'Tối nay cả nhà cùng bé $name thắp $n cây nến trên vòng nến Mùa Vọng và đọc một kinh ngắn chờ Chúa đến nhé.',
+        AgeGroup.chungNhan => 'Tối nay con cùng cả nhà thắp $n cây nến Mùa Vọng, dọn lòng đón Chúa Giê-su nhé!',
+        AgeGroup.monDe => 'Tối nay, nếu bạn muốn: thắp $n cây nến Mùa Vọng và lặng yên một phút chờ Chúa đến.',
+      };
+      out.add(_Occasion(ReminderKind.season, false, 19 * 60, 'Thắp nến tuần Vọng thứ $n', body));
+    }
+  }
+
+  // #88 + #41 + #42: "Mai là Chúa Nhật" — đọc trước Tin Mừng, giờ lễ của xứ, bài học ngày mai (gộp một thông báo).
+  if (day.weekday == DateTime.saturday) {
+    final masses = s.massTimes ? (parish?.massesOn(tomorrow) ?? const <ParishMass>[]) : const <ParishMass>[];
+    if (s.sundayPrep || masses.isNotEmpty) {
+      var body = s.sundayPrep
+          ? switch (g) {
+              AgeGroup.chienCon =>
+                'Tối nay bố mẹ cùng bé $name xem trước Tin Mừng ngày mai nhé. Mai con sẽ dễ nghe hơn trong Thánh lễ.',
+              AgeGroup.chungNhan => 'Mai là Chúa Nhật! Con đọc trước Tin Mừng ngày mai để vào lễ hiểu hơn nhé.',
+              AgeGroup.monDe => 'Mai là Chúa Nhật. Nếu có vài phút, bạn đọc trước Tin Mừng ngày mai nhé.',
+            }
+          : switch (g) {
+              AgeGroup.chienCon => 'Mai cả nhà cùng bé $name đi lễ Chúa Nhật nhé.',
+              AgeGroup.chungNhan => 'Mai là Chúa Nhật, con cùng cả nhà đi lễ nhé!',
+              AgeGroup.monDe => 'Mai là Chúa Nhật.',
+            };
+      body = _withMasses(body, masses, 'Giờ lễ mai');
+      String? open;
+      if (classTomorrow != null) {
+        body = '$body ${_classPart(p, classTomorrow)}';
+        open = classTomorrow.lessonId == null ? null : 'review:${classTomorrow.lessonId}';
+      }
+      out.add(_Occasion(ReminderKind.sundayPrep, false, 19 * 60, 'Mai là Chúa Nhật', body, open));
+      return out;
+    }
+  }
+
+  // #38/#42 tối trước buổi học giáo lý.
+  if (classTomorrow != null) {
+    out.add(_Occasion(
+      ReminderKind.classPrep,
+      false,
+      19 * 60,
+      _classTitle(p, classTomorrow),
+      _classPart(p, classTomorrow),
+      classTomorrow.lessonId == null ? null : 'review:${classTomorrow.lessonId}',
+    ));
+  }
+  return out;
+}
+
+List<_Occasion> _occasionsFor(ChildProfile p, DateTime day, String? Function(String id)? saintName, [ParishContext? parish]) {
   final s = p.reminders;
   final g = p.ageGroup;
   final name = _childName(p);
@@ -392,24 +727,49 @@ List<_Occasion> _occasionsFor(ChildProfile p, DateTime day, String? Function(Str
     }
   }
 
-  // Chuẩn bị lễ Chúa Nhật (#88): tối thứ Bảy.
-  if (s.sundayPrep && day.weekday == DateTime.saturday) {
-    out.add(_Occasion(
-      ReminderKind.sundayPrep,
-      false,
-      19 * 60,
-      'Mai là Chúa Nhật',
-      switch (g) {
-        AgeGroup.chienCon => 'Tối nay bố mẹ cùng bé $name xem trước Tin Mừng ngày mai nhé. Mai con sẽ dễ nghe hơn trong Thánh lễ.',
-        AgeGroup.chungNhan => 'Mai là Chúa Nhật! Con đọc trước Tin Mừng ngày mai để vào lễ hiểu hơn nhé.',
-        AgeGroup.monDe => 'Mai là Chúa Nhật. Nếu có vài phút, bạn đọc trước Tin Mừng ngày mai nhé.',
-      },
-    ));
-  }
+  // Chuẩn bị lễ Chúa Nhật (#88, tối thứ Bảy), lễ buộc, mùa phụng vụ, học bài — có/không có giáo xứ.
+  out.addAll(_parishOccasions(p, day, parish));
 
   out.sort((a, b) => a.kind.priority.compareTo(b.kind.priority));
   return out;
 }
+
+/// Khoảng bận của một ngày: giờ học giáo lý (±15 phút) và lễ thiếu nhi (trước 15 phút → sau 75 phút).
+List<BusyWindow> _busyOn(ChildProfile p, DateTime day, ParishContext? parish) {
+  if (parish == null) return const [];
+  final out = <BusyWindow>[];
+  final c = parish.classOf(p.id)?.sessionOn(day);
+  if (c != null && c.startMinute != null) {
+    final start = day.add(Duration(minutes: c.startMinute!));
+    out.add((start.subtract(const Duration(minutes: 15)), start.add(Duration(minutes: c.durationMinutes + 15))));
+  }
+  if (p.reminders.massTimes) {
+    for (final m in parish.massesOn(day)) {
+      if (!m.forKids) continue;
+      final t = m.at(day);
+      out.add((t.subtract(const Duration(minutes: 15)), t.add(const Duration(minutes: 75))));
+    }
+  }
+  return out;
+}
+
+String _schoolPrayerTitle(ChildProfile p) => switch (p.ageGroup) {
+      AgeGroup.chienCon => 'Kinh trước giờ học',
+      AgeGroup.chungNhan => 'Trước giờ học',
+      AgeGroup.monDe => 'Một lời nguyện trước giờ học',
+    };
+
+String _schoolPrayerBody(ChildProfile p) => switch (p.ageGroup) {
+      AgeGroup.chienCon => 'Trước khi bé ${_childName(p)} đi học, bố mẹ cùng con xin Chúa giúp con học ngoan nhé.',
+      AgeGroup.chungNhan => 'Trước khi đi học, con đọc Kinh Sáng Soi, xin Chúa giúp con học tốt nhé.',
+      AgeGroup.monDe => 'Nếu bạn muốn: Kinh Sáng Soi, dâng ngày học cho Chúa — 30 giây.',
+    };
+
+String _familyTitle(ChildProfile p) => switch (p.ageGroup) {
+      AgeGroup.chienCon => 'Đến giờ kinh gia đình cùng bé ${_childName(p)}',
+      AgeGroup.chungNhan => 'Đến giờ kinh gia đình rồi, ${_childName(p)} ơi',
+      AgeGroup.monDe => 'Kinh gia đình',
+    };
 
 /// Lập lịch nhắc cho [days] ngày kể từ hôm nay (theo [now]) cho MỌI hồ sơ — hàm thuần, không gọi plugin.
 ///
@@ -421,6 +781,10 @@ List<_Occasion> _occasionsFor(ChildProfile p, DateTime day, String? Function(Str
 /// 5. Mỗi thông báo một câu khác nhau, xoay vòng từ [messages] (daily.json), thay {name} bằng tên con.
 /// 6. Nhiều hồ sơ 🐑/🕊️ cùng giờ được gộp thành một thông báo.
 /// 7. [alreadyDone]: bỏ khe hôm nay nếu con đã cầu nguyện buổi đó (không nhắc việc đã làm).
+///
+/// [parish] (tuỳ chọn, từ lớp đã liên kết): giờ lễ ghép vào "Mai là Chúa Nhật" và lễ buộc (#41), tối trước buổi học
+/// "Mai con học Bài N" + 2 câu ôn (#38/#42, chạm mở phần ôn), lễ buộc tối hôm trước + sáng (#43); giờ học giáo lý
+/// và lễ thiếu nhi là giờ yên lặng. Mùa phụng vụ (#45), kinh trước giờ học (#87), Kinh gia đình (#39) không cần [parish].
 List<PlannedReminder> planReminders({
   required List<ChildProfile> profiles,
   required DateTime now,
@@ -428,6 +792,7 @@ List<PlannedReminder> planReminders({
   Map<AgeGroup, List<String>> messages = const {},
   bool Function(ChildProfile profile, DateTime slot)? alreadyDone,
   String? Function(String saintId)? saintName,
+  ParishContext? parish,
 }) {
   final today = DateTime(now.year, now.month, now.day);
   final items = <(ChildProfile, _Slot)>[];
@@ -448,11 +813,11 @@ List<PlannedReminder> planReminders({
         ..sort((a, b) => (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));
       for (final h in habits) {
         final at = DateTime(day.year, day.month, day.day, h.hour.clamp(0, 23), h.minute.clamp(0, 59));
-        slots.add(_Slot(at, ReminderKind.habit, isHabit: true, habitLabel: h.label.trim()));
+        slots.add(_Slot(at, ReminderKind.habit, isHabit: true, habitLabel: h.label.trim(), habitKind: h.kind));
       }
 
       // 2. Dịp đặc biệt thay nội dung khe cùng buổi (sáng < 12h ≤ chiều/tối).
-      for (final o in _occasionsFor(p, day, saintName)) {
+      for (final o in _occasionsFor(p, day, saintName, parish)) {
         _Slot? host;
         for (final sl in slots) {
           if (sl.kind == ReminderKind.habit && (_minuteOfDay(sl.when) < 12 * 60) == o.morning) {
@@ -464,9 +829,30 @@ List<PlannedReminder> planReminders({
           host
             ..kind = o.kind
             ..title = o.title
-            ..body = o.body;
+            ..body = o.body
+            ..open = o.open;
         } else {
-          slots.add(_Slot(day.add(Duration(minutes: o.defaultMinute)), o.kind, title: o.title, body: o.body));
+          slots.add(_Slot(day.add(Duration(minutes: o.defaultMinute)), o.kind, title: o.title, body: o.body, open: o.open));
+        }
+      }
+
+      // 2b. #87 Kinh trước giờ học: sáng ngày đi học (T2–T6, đang "tránh giờ học"). Dùng khe sáng của thói quen;
+      // không có thì thêm 06:30. Ngày có dịp đặc biệt buổi sáng thì nhường dịp đó.
+      if (s.schoolPrayer && s.avoidSchoolHours && day.weekday <= DateTime.friday) {
+        final morning = slots.where((sl) => _minuteOfDay(sl.when) < 12 * 60).toList();
+        if (!morning.any((sl) => sl.kind.isOccasion)) {
+          final host = morning.where((sl) => sl.kind == ReminderKind.habit && sl.habitKind != 'family').firstOrNull;
+          final title = _schoolPrayerTitle(p), body = _schoolPrayerBody(p);
+          if (host != null) {
+            host
+              ..kind = ReminderKind.schoolPrayer
+              ..title = title
+              ..body = body
+              ..open = 'open:schoolPrayer';
+          } else {
+            slots.add(_Slot(DateTime(day.year, day.month, day.day, 6, 30), ReminderKind.schoolPrayer,
+                title: title, body: body, open: 'open:schoolPrayer'));
+          }
         }
       }
 
@@ -478,14 +864,15 @@ List<PlannedReminder> planReminders({
       if (s.angelus) {
         for (final h in const [6, 12, 18]) {
           slots.add(_Slot(DateTime(day.year, day.month, day.day, h), ReminderKind.angelus,
-              title: 'Chuông Kinh Truyền Tin', body: _bellBody(p, ReminderKind.angelus)));
+              title: 'Chuông Kinh Truyền Tin', body: _bellBody(p, ReminderKind.angelus), open: 'open:angelus'));
         }
       }
 
-      // 4. Giờ yên lặng, giờ học.
+      // 4. Giờ yên lặng, giờ học (+ giờ học giáo lý, lễ thiếu nhi của xứ).
+      final busy = _busyOn(p, day, parish);
       final allowed = <_Slot>[];
       for (final sl in slots) {
-        final t = adjustReminderTime(s, sl.when, flexible: sl.kind.flexible);
+        final t = adjustReminderTime(s, sl.when, flexible: sl.kind.flexible, busy: busy);
         if (t == null) continue;
         sl.when = t;
         allowed.add(sl);
@@ -509,7 +896,9 @@ List<PlannedReminder> planReminders({
         if (sl.kind == ReminderKind.habit) {
           final msg = fillReminderText(pool[cursor % pool.length], p);
           cursor++;
-          sl.title = habitTitle(p, sl.when);
+          final family = sl.habitKind == 'family';
+          sl.title = family ? _familyTitle(p) : habitTitle(p, sl.when);
+          if (family) sl.open = 'open:family';
           final label = sl.habitLabel ?? '';
           sl.body = label.isEmpty ? msg : '$label · $msg';
         }
@@ -533,6 +922,7 @@ List<PlannedReminder> planReminders({
         body: it.$2.body,
         profileIds: [it.$1.id],
         quiet: true,
+        open: it.$2.open,
       ));
     } else {
       byTime.putIfAbsent(it.$2.when, () => []).add(it);
@@ -551,7 +941,13 @@ List<PlannedReminder> planReminders({
     }
     if (ids.length == 1) {
       merged.add(PlannedReminder(
-          id: 0, when: e.key, kind: best.$2.kind, title: best.$2.title, body: best.$2.body, profileIds: ids));
+          id: 0,
+          when: e.key,
+          kind: best.$2.kind,
+          title: best.$2.title,
+          body: best.$2.body,
+          profileIds: ids,
+          open: best.$2.open));
     } else {
       final who = names.join(', ');
       merged.add(PlannedReminder(
@@ -561,6 +957,7 @@ List<PlannedReminder> planReminders({
         title: best.$2.kind.isOccasion ? '${best.$2.title} · cả nhà' : 'Đến giờ cả nhà cầu nguyện: $who',
         body: best.$2.kind.isOccasion ? '${best.$2.body} (Cùng $who.)' : best.$2.body,
         profileIds: ids,
+        open: best.$2.open,
       ));
     }
   }
@@ -579,6 +976,7 @@ List<PlannedReminder> planReminders({
         body: merged[i].body,
         profileIds: merged[i].profileIds,
         quiet: merged[i].quiet,
+        open: merged[i].open,
       ),
   ];
 }
@@ -617,10 +1015,25 @@ class ReminderService {
   Timer? _debounce;
   String? _signature;
 
+  /// Bối cảnh giáo xứ cho lịch nhắc (module gia đình cắm vào; null = chưa liên kết lớp nào).
+  static ParishSource? parishSource;
+
+  /// Màn cần mở sau khi chạm thông báo (`review:<lessonId>`, `open:family`, `open:schoolPrayer`, `open:angelus`…).
+  /// Module gia đình lắng nghe và mở màn tương ứng khi giao diện sẵn sàng, rồi đặt lại null.
+  final ValueNotifier<String?> pendingOpen = ValueNotifier(null);
+
   static const _channel = AndroidNotificationChannel(
     'loi_nhac_thanh_thien',
     'Lời nhắc thánh thiện',
     description: 'Lời nhắc cầu nguyện nhẹ nhàng theo thói quen của từng hồ sơ (tối đa vài lần mỗi ngày).',
+  );
+
+  /// Chuông Kinh Truyền Tin: tiếng chuông nhà thờ ngắn (android/app/src/main/res/raw/bell.wav).
+  static const _bellChannel = AndroidNotificationChannel(
+    'chuong_kinh',
+    'Chuông Kinh Truyền Tin',
+    description: 'Tiếng chuông nhà thờ ngắn lúc 6:00 · 12:00 · 18:00 (chỉ khi đã bật).',
+    sound: RawResourceAndroidNotificationSound('bell'),
   );
 
   static const _quietChannel = AndroidNotificationChannel(
@@ -666,6 +1079,7 @@ class ReminderService {
       );
       final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
       await android?.createNotificationChannel(_channel);
+      await android?.createNotificationChannel(_bellChannel);
       await android?.createNotificationChannel(_quietChannel);
       _ready = true;
 
@@ -692,12 +1106,30 @@ class ReminderService {
   }
 
   /// Lịch sẽ được gửi (dùng cho màn hình xem trước).
-  List<PlannedReminder> preview({List<ChildProfile>? profiles, DateTime? now}) => planReminders(
-        profiles: profiles ?? AppState.i.profiles,
-        now: now ?? DateTime.now(),
-        messages: Content.i.daily.reminders,
-        saintName: _saintName,
-      );
+  List<PlannedReminder> preview({List<ChildProfile>? profiles, DateTime? now}) {
+    final list = profiles ?? AppState.i.profiles;
+    final at = now ?? DateTime.now();
+    return planReminders(
+      profiles: list,
+      now: at,
+      messages: Content.i.daily.reminders,
+      saintName: _saintName,
+      parish: parishFor(list, at),
+    );
+  }
+
+  /// Bối cảnh giáo xứ từ snapshot đã đệm (không gọi mạng). Lỗi → null (lịch nhắc như khi chưa liên kết).
+  static ParishContext? parishFor(List<ChildProfile> profiles, DateTime now) {
+    try {
+      return parishSource?.build(profiles, now);
+    } catch (e) {
+      debugPrint('Không dựng được lịch giáo xứ: $e');
+      return null;
+    }
+  }
+
+  /// Lập lại lịch nếu dữ liệu ảnh hưởng tới lịch nhắc đã đổi (vd. snapshot lớp có `ver` mới).
+  void refreshIfChanged() => _onStateChanged();
 
   /// Gửi ngay một lời nhắc thử cho hồ sơ [p].
   Future<TestSendResult> sendTest(ChildProfile p) async {
@@ -729,11 +1161,13 @@ class ReminderService {
     await _plugin.cancelAllPendingNotifications();
     final state = AppState.i;
     final today = dateOnly(DateTime.now());
+    final profiles = List.of(state.profiles);
     final plan = planReminders(
-      profiles: List.of(state.profiles),
+      profiles: profiles,
       now: DateTime.now(),
       messages: Content.i.daily.reminders,
       saintName: _saintName,
+      parish: parishFor(profiles, DateTime.now()),
       alreadyDone: (p, slot) {
         if (dateOnly(slot) != today) return false;
         final log = state.progressOf(p.id).days[ymd(today)];
@@ -759,7 +1193,7 @@ class ReminderService {
   static String? _saintName(String id) => Content.i.saint(id)?.name;
 
   NotificationDetails _details(PlannedReminder r) {
-    final ch = r.quiet ? _quietChannel : _channel;
+    final ch = r.quiet ? _quietChannel : (r.kind == ReminderKind.angelus ? _bellChannel : _channel);
     return NotificationDetails(
       android: AndroidNotificationDetails(
         ch.id,
@@ -768,6 +1202,7 @@ class ReminderService {
         importance: ch.importance,
         priority: r.quiet ? Priority.low : Priority.defaultPriority,
         playSound: ch.playSound,
+        sound: ch.sound,
         enableVibration: ch.enableVibration,
         styleInformation: BigTextStyleInformation(r.body),
         category: AndroidNotificationCategory.reminder,
@@ -799,14 +1234,24 @@ class ReminderService {
     return true;
   }
 
-  void _onTap(NotificationResponse r) {
-    final payload = r.payload ?? '';
-    if (!payload.startsWith('reminder:')) return;
-    final ids = payload.substring('reminder:'.length).split(',').where((e) => e.isNotEmpty).toList();
-    // Thông báo của một con → mở đúng hồ sơ của con đó (anh chị em dùng chung máy).
-    if (ids.length == 1 && AppState.i.profiles.any((p) => p.id == ids.first) && AppState.i.active?.id != ids.first) {
-      AppState.i.switchProfile(ids.first);
+  void _onTap(NotificationResponse r) => handlePayload(r.payload ?? '');
+
+  /// Xử lý nội dung thông báo được chạm: `reminder:<ids>` mở đúng hồ sơ; `review:…` / `open:…` → [pendingOpen].
+  @visibleForTesting
+  void handlePayload(String payload) {
+    String? open;
+    for (final part in payload.split('|')) {
+      if (part.startsWith('reminder:')) {
+        final ids = part.substring('reminder:'.length).split(',').where((e) => e.isNotEmpty).toList();
+        // Thông báo của một con → mở đúng hồ sơ của con đó (anh chị em dùng chung máy).
+        if (ids.length == 1 && AppState.i.profiles.any((p) => p.id == ids.first) && AppState.i.active?.id != ids.first) {
+          AppState.i.switchProfile(ids.first);
+        }
+      } else if (part.startsWith('review:') || part.startsWith('open:')) {
+        open = part;
+      }
     }
+    if (open != null) pendingOpen.value = open;
   }
 
   String _currentSignature() {
@@ -827,8 +1272,19 @@ class ReminderService {
           p.reminders.toJson(),
           state.progressOf(p.id).days[today]?.morning ?? false,
           state.progressOf(p.id).days[today]?.evening ?? false,
+          p.classCode,
         ],
+      // ver các snapshot lớp/giáo xứ đã đệm: lịch lớp đổi → tự lập lại lịch nhắc.
+      _parishSignature(state.profiles),
     ]);
+  }
+
+  static String _parishSignature(List<ChildProfile> profiles) {
+    try {
+      return parishSource?.signature(profiles) ?? '';
+    } catch (_) {
+      return '';
+    }
   }
 
   void _onStateChanged() {
