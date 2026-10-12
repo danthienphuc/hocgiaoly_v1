@@ -6,6 +6,7 @@ import '../../../core/app_state.dart';
 import '../../../ui/anim/effects.dart';
 import '../../../ui/theme.dart';
 import '../../../ui/widgets.dart';
+import '../../pray/journal_screens.dart' show TeenPrivateGate, unlockTeenPrivate;
 import '../common/explore_common.dart';
 import 'drawing.dart';
 import 'drawing_board.dart';
@@ -186,7 +187,16 @@ class _MyCreationsScreenState extends State<MyCreationsScreen> {
               ),
           ]),
         SectionTitle('Thư gửi Chúa', emoji: '💌'),
-        if (letters.isEmpty)
+        if (TeenPrivateGate.locked)
+          TapCard(
+            emoji: '🔒',
+            title: 'Thư gửi Chúa đang được khoá',
+            subtitle: 'Chạm để mở bằng mã khoá của bạn',
+            onTap: () async {
+              if (await unlockTeenPrivate(context, title: 'Thư gửi Chúa') && mounted) setState(() {});
+            },
+          )
+        else if (letters.isEmpty)
           const EmptyHint(emoji: '💌', text: 'Chưa có lá thư nào.')
         else
           ...staggered([

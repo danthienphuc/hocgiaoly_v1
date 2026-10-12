@@ -21,6 +21,7 @@ import 'memory_palace.dart';
 import 'quick_play.dart';
 import 'review_cards.dart';
 import 'weekly_verse.dart';
+import '../../core/hooks.dart';
 
 class LearnHubScreen extends StatefulWidget {
   const LearnHubScreen({super.key});
@@ -65,6 +66,7 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
                 : KeyedSubtree(key: const ValueKey('home'), child: _home(context, lv, g)),
           ),
         ],
+        ...Hooks.build(Hooks.learnTiles, context),
       ],
     );
   }

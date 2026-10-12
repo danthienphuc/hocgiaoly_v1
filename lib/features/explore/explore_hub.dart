@@ -19,6 +19,7 @@ import 'scenario_screen.dart';
 import 'stories_screen.dart';
 import 'timeline_screen.dart';
 import 'why_box.dart';
+import '../../core/hooks.dart';
 
 /// Một lối vào trong tab "Khám phá".
 class _Entry {
@@ -155,6 +156,7 @@ class _ExploreHubBody extends StatelessWidget {
                   : null,
             ),
         ]),
+        ...Hooks.build(Hooks.exploreTiles, context),
         const SizedBox(height: 18),
         _Footer(sheep: sheep),
       ],
@@ -195,6 +197,7 @@ class _ExploreHubBody extends StatelessWidget {
         ...staggered([for (final en in main) card(en)]),
         const SectionTitle('Thêm'),
         ...staggered([for (final en in more) card(en)]),
+        ...Hooks.build(Hooks.exploreTiles, context),
       ],
     );
   }

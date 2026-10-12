@@ -7,6 +7,11 @@ import 'core/app_state.dart';
 import 'core/content.dart';
 import 'core/demo.dart';
 import 'core/notifications.dart';
+import 'core/sync/sync_module.dart';
+import 'features/admin/register.dart';
+import 'features/kids_extras/register.dart';
+import 'features/parent_class/register.dart';
+import 'features/teacher/register.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +21,12 @@ Future<void> main() async {
     AppState.i.load(),
     initializeDateFormatting('vi'),
   ]);
+  // Các module tự cắm vào màn hình sẵn có qua lib/core/hooks.dart.
+  registerSyncModule();
+  registerKidsExtras();
+  registerTeacherModule();
+  registerAdminModule();
+  registerFamilyModule();
   await Demo.applyFromUrl();
   runApp(const HocGiaoLyApp());
   // Lời nhắc chạy nền sau khi giao diện đã lên, không làm chậm lúc mở app.

@@ -6,6 +6,7 @@ import '../../core/age_group.dart';
 import '../../core/app_state.dart';
 import '../../core/content.dart';
 import '../../core/home_widget_service.dart';
+import '../../core/hooks.dart';
 import '../../core/liturgy.dart';
 import '../../ui/anim/effects.dart';
 import '../../ui/anim/garden.dart';
@@ -18,6 +19,7 @@ import '../pray/journal_screens.dart';
 import '../rewards/saint_of_day_card.dart';
 import '../seasons/season_home_card.dart';
 import '../settings/reminder_settings.dart';
+import '../settings/teen_privacy.dart';
 import '../shell/main_shell.dart';
 import 'daily_picks.dart';
 
@@ -75,6 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () => MainShell.goTo(context, 1),
             ),
           ],
+          ...Hooks.build(Hooks.homeCards, context),
           const SectionTitle('Mùa phụng vụ', emoji: '🗓️'),
           const SeasonHomeCard(),
           const SizedBox(height: 12),
@@ -255,15 +258,39 @@ class _Header extends StatelessWidget {
           },
         ),
         const SizedBox(height: 8),
-        TapCard(
-          emoji: '🔔',
-          title: 'Lời nhắc thánh thiện',
-          compact: true,
-          onTap: () async {
-            Navigator.pop(context);
-            if (await askParentPin(context) && context.mounted) pushPage(context, const ReminderSettingsScreen());
-          },
-        ),
+        // 🔥 tự quản lời nhắc và quyền riêng tư của mình (không cần PIN phụ huynh).
+        if (s.active?.ageGroup == AgeGroup.monDe) ...[
+          TapCard(
+            emoji: '🔔',
+            title: 'Lời nhắc của bạn',
+            compact: true,
+            onTap: () {
+              Navigator.pop(context);
+              pushPage(context, ReminderSettingsScreen(profileId: s.active!.id));
+            },
+          ),
+          const SizedBox(height: 8),
+          TapCard(
+            emoji: '🛡️',
+            title: 'Quyền riêng tư của bạn',
+            subtitle: 'Bạn chọn phụ huynh thấy được gì',
+            compact: true,
+            onTap: () {
+              Navigator.pop(context);
+              pushPage(context, TeenPrivacyScreen(profileId: s.active!.id));
+            },
+          ),
+        ] else
+          TapCard(
+            emoji: '🔔',
+            title: 'Lời nhắc thánh thiện',
+            compact: true,
+            onTap: () async {
+              Navigator.pop(context);
+              if (await askParentPin(context) && context.mounted) pushPage(context, const ReminderSettingsScreen());
+            },
+          ),
+        for (final w in Hooks.build(Hooks.menuEntries, context)) ...[const SizedBox(height: 8), w],
         const SizedBox(height: 8),
         TapCard(
           emoji: '👨‍👩‍👧',
@@ -501,7 +528,7 @@ class _QuickActions extends StatelessWidget {
     return TileGrid(tiles: [
       SquareTile(
         emoji: massToday ? '🌹' : '⛪',
-        title: massToday ? 'Đã đi lễ hôm nay' : 'Con đi lễ hôm nay',
+        title: massToday ? 'Đã đi lễ hôm nay' : (s.group == AgeGroup.monDe ? 'Hôm nay mình đi lễ' : 'Con đi lễ hôm nay'),
         subtitle: sunday ? 'Hôm nay là Chúa Nhật!' : 'Ghi lại để dâng hoa thiêng',
         color: AppColors.rose,
         badge: sunday && !massToday ? 'CN' : null,

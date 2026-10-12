@@ -7,6 +7,7 @@ import '../../core/content.dart';
 import '../../ui/anim/effects.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../../core/hooks.dart';
 
 /// Lần đầu mở app: chào → chọn hồ sơ lứa tuổi → tên + tên thánh → chọn cấp giáo lý.
 /// Bố mẹ có thể cài cho con; nhiều hồ sơ dùng chung một máy được thêm sau trong khu phụ huynh.
@@ -159,6 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const _Feature('🍇', 'Vườn nho của con', 'Lớn lên mỗi ngày con cầu nguyện'),
         const _Feature('🔒', 'Riêng tư, không quảng cáo', 'Mọi thứ chỉ lưu trong máy'),
       ], stepMs: 90),
+      ...Hooks.build(Hooks.onboardingExtras, context),
     ]);
   }
 

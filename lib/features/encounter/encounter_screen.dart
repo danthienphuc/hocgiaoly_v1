@@ -46,7 +46,7 @@ class _EncounterScreenState extends State<EncounterScreen> {
           _Step.arrive,
           _Step.word,
           _Step.talk,
-          if (m) _Step.mission else _Step.examen,
+          if (m) _Step.mission else ...[_Step.review, _Step.examen],
           _Step.finish,
         ],
       AgeGroup.chungNhan => [
@@ -63,7 +63,7 @@ class _EncounterScreenState extends State<EncounterScreen> {
           _Step.word,
           _Step.ponder,
           _Step.talk,
-          if (m) ...[_Step.offering, _Step.mission] else _Step.examen,
+          if (m) ...[_Step.offering, _Step.mission] else ...[_Step.review, _Step.examen],
           _Step.finish,
         ],
     };
@@ -314,7 +314,7 @@ class _EncounterScreenState extends State<EncounterScreen> {
                     if (txt != null) AppState.i.addJournal('gratitude', txt, emoji: '🙏');
                   } else if (item.$1 == 'help') {
                     final txt = await askText(context,
-                        title: 'Con muốn cầu nguyện cho ai?', hint: 'vd. Bà nội đang ốm (không bắt buộc)', action: 'Thêm vào ý cầu nguyện');
+                        title: '${g.youCap} muốn cầu nguyện cho ai?', hint: 'vd. Bà nội đang ốm (không bắt buộc)', action: 'Thêm vào ý cầu nguyện');
                     if (txt != null) AppState.i.addIntention(txt);
                   }
                 },
@@ -592,7 +592,7 @@ class _PrayerCard extends StatelessWidget {
           child: TextButton.icon(
             onPressed: () => AppState.i.logPrayer(prayer.id),
             icon: const Icon(Icons.check_rounded),
-            label: const Text('Con đã đọc kinh này'),
+            label: Text(AppState.i.group == AgeGroup.monDe ? 'Mình đã đọc kinh này' : 'Con đã đọc kinh này'),
           ),
         ),
       ]),

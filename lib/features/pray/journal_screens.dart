@@ -20,6 +20,64 @@ String _niceDate(String ymdStr) {
   }
 }
 
+// ───────────────────────────── Cổng riêng tư 🔥 ─────────────────────────────
+
+/// Không gian riêng của 🔥 (nhật ký, lọ biết ơn, ý nguyện, thư gửi Chúa): khi bạn trẻ đã đặt mã khoá,
+/// phải mở khoá mỗi lần mở app — kể cả khi ai đó chuyển sang hồ sơ này từ máy dùng chung.
+class TeenPrivateGate extends StatefulWidget {
+  final Widget child;
+  final String title;
+  const TeenPrivateGate({super.key, required this.child, this.title = 'Không gian riêng của bạn'});
+
+  /// Có cần khoá với hồ sơ đang dùng không.
+  static bool get locked {
+    final p = AppState.i.active;
+    if (p == null || p.ageGroup != AgeGroup.monDe || (p.journalPin ?? '').isEmpty) return false;
+    return !AppState.i.privateUnlocked.contains(p.id);
+  }
+
+  @override
+  State<TeenPrivateGate> createState() => _TeenPrivateGateState();
+}
+
+/// Hỏi mã khoá của bạn trẻ; trả về true nếu đã mở (hoặc không cần khoá).
+Future<bool> unlockTeenPrivate(BuildContext context, {String title = 'Không gian riêng của bạn'}) async {
+  if (!TeenPrivateGate.locked) return true;
+  final p = AppState.i.active!;
+  final r = await showAppSheet<String>(
+    context,
+    child: PinPad(title: title, subtitle: 'Nhập mã khoá của bạn', check: (pin) => pin == p.journalPin),
+  );
+  if (r == null) return false;
+  AppState.i.privateUnlocked.add(p.id);
+  return true;
+}
+
+class _TeenPrivateGateState extends State<TeenPrivateGate> {
+  Future<void> _unlock() async {
+    if (await unlockTeenPrivate(context, title: widget.title) && mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (TeenPrivateGate.locked) WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!TeenPrivateGate.locked) return widget.child;
+    return AppPage(title: widget.title, children: [
+      const SizedBox(height: 40),
+      const Center(child: Text('🔒', style: TextStyle(fontSize: 72))),
+      const SizedBox(height: 12),
+      Text('Phần này đã được khoá. Chỉ bạn mở được.', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+      const SizedBox(height: 20),
+      BigButton('Mở khoá', emoji: '🔑', onPressed: _unlock),
+    ]);
+  }
+}
+
 // ───────────────────────────── Ý cầu nguyện (#83) ─────────────────────────────
 
 class IntentionsScreen extends StatefulWidget {
@@ -39,6 +97,7 @@ class _IntentionsScreenState extends State<IntentionsScreen> {
         final s = AppState.i;
         final g = s.group;
         final list = s.progress.intentions.where((i) => (i.answered != null) == _answeredTab).toList();
+        if (TeenPrivateGate.locked) return const TeenPrivateGate(title: 'Ý cầu nguyện', child: IntentionsScreen());
         return AppPage(
           title: 'Ý cầu nguyện',
           bottom: BigButton('Thêm người ${g.you} muốn cầu cho', emoji: '💌', onPressed: () async {
@@ -150,6 +209,7 @@ class _GratitudeJarScreenState extends State<GratitudeJarScreen> with SingleTick
       builder: (context, _) {
         final notes = AppState.i.progress.journal.where((e) => e.kind == 'gratitude').toList();
         final t = Theme.of(context).textTheme;
+        if (TeenPrivateGate.locked) return const TeenPrivateGate(title: 'Lọ biết ơn', child: GratitudeJarScreen());
         return AppPage(
           title: 'Lọ biết ơn',
           bottom: BigButton('Thêm một điều biết ơn', emoji: '💛', onPressed: _add),
@@ -256,30 +316,6 @@ class JournalScreen extends StatefulWidget {
 }
 
 class _JournalScreenState extends State<JournalScreen> {
-  bool _unlocked = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final p = AppState.i.active!;
-    _unlocked = p.ageGroup != AgeGroup.monDe || (p.journalPin ?? '').isEmpty;
-    if (!_unlocked) WidgetsBinding.instance.addPostFrameCallback((_) => _askUnlock());
-  }
-
-  Future<void> _askUnlock() async {
-    final p = AppState.i.active!;
-    final r = await showAppSheet<String>(
-      context,
-      child: PinPad(title: 'Nhật ký riêng của bạn', subtitle: 'Nhập mã khoá nhật ký', check: (pin) => pin == p.journalPin),
-    );
-    if (!mounted) return;
-    if (r == null) {
-      Navigator.pop(context);
-    } else {
-      setState(() => _unlocked = true);
-    }
-  }
-
   Future<void> _setPin() async {
     final p = AppState.i.active!;
     String? first;
@@ -292,7 +328,8 @@ class _JournalScreenState extends State<JournalScreen> {
     if (b == null) return;
     p.journalPin = b;
     AppState.i.updateProfile(p);
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Đã khoá nhật ký 🔒')));
+    AppState.i.privateUnlocked.add(p.id);
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Đã khoá — nhật ký, lọ biết ơn, ý nguyện và thư 🔒')));
   }
 
   static const _kinds = {
@@ -305,7 +342,7 @@ class _JournalScreenState extends State<JournalScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_unlocked) return const Scaffold(body: Center(child: Text('🔒', style: TextStyle(fontSize: 64))));
+    if (TeenPrivateGate.locked) return const TeenPrivateGate(title: 'Nhật ký với Chúa', child: JournalScreen());
     return ListenableBuilder(
       listenable: AppState.i,
       builder: (context, _) {

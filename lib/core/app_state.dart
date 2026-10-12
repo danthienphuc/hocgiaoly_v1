@@ -73,6 +73,9 @@ class AppState extends ChangeNotifier {
 
   final ValueNotifier<Celebration?> celebration = ValueNotifier(null);
 
+  /// Hồ sơ 🔥 đã mở khoá không gian riêng trong lần mở app này (chỉ trong bộ nhớ, khoá lại khi app vào nền).
+  final Set<String> privateUnlocked = {};
+
   bool get ready => _prefs != null;
   ChildProfile? get active {
     for (final p in profiles) {
@@ -175,7 +178,7 @@ class AppState extends ChangeNotifier {
     if (lv != null && lv.lessons.isNotEmpty) p.currentLessonId = lv.lessons.first.id;
     profiles.add(p);
     _activeId = p.id;
-    _progress[p.id] = Progress();
+    _progress[p.id] = Progress(extra: {'lastLevel': p.levelId});
     _changed(immediate: true);
     return p;
   }
@@ -188,6 +191,13 @@ class AppState extends ChangeNotifier {
   void updateProfile(ChildProfile p) {
     final idx = profiles.indexWhere((x) => x.id == p.id);
     if (idx >= 0) profiles[idx] = p;
+    // Lên cấp (cap1 → cap2 → cap3): giữ nguyên vườn, album, câu đã thuộc; hẹn "lễ lớn lên" ở lần mở Hôm nay kế tiếp.
+    final pr = progressOf(p.id);
+    final last = pr.extra['lastLevel'] as String?;
+    if (last != null && last != p.levelId && levelRank(p.levelId) > levelRank(last)) {
+      pr.extra['growUp'] = {'from': last, 'to': p.levelId};
+    }
+    pr.extra['lastLevel'] = p.levelId;
     // Thẻ thánh bổn mạng được mở sẵn trong Album (#100).
     final patron = p.patronSaintId;
     if (patron != null && Content.i.saint(patron) != null) progressOf(p.id).saints.add(patron);
@@ -219,6 +229,61 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  // ───────────────────────────── Thời gian dùng (#108) ─────────────────────────────
+
+  /// Cộng thời gian dùng app hôm nay. Không làm dựng lại giao diện, trừ khi vừa chạm giới hạn.
+  void addUsage(int seconds) {
+    if (active == null) return;
+    final wasOver = overLimit;
+    todayLog.usageSeconds += seconds;
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 400), () => unawaited(save()));
+    if (!wasOver && overLimit) notifyListeners();
+  }
+
+  int get usedMinutesToday => todayLog.usageSeconds ~/ 60;
+
+  /// Giới hạn hôm nay (đã cộng phút phụ huynh cho thêm); null = không giới hạn.
+  int? get limitMinutesToday {
+    final l = active?.dailyLimitMinutes;
+    return l == null ? null : l + todayLog.bonusMinutes;
+  }
+
+  bool get overLimit {
+    final l = limitMinutesToday;
+    return l != null && usedMinutesToday >= l;
+  }
+
+  /// Phụ huynh cho thêm phút hôm nay (sau khi nhập PIN).
+  void grantBonusMinutes(int minutes) {
+    todayLog.bonusMinutes += minutes;
+    _changed(immediate: true);
+  }
+
+  // ───────────────────────────── Lên cấp ─────────────────────────────
+
+  static const _levelOrder = ['cap1', 'cap2', 'cap3', 'tuyenhua'];
+
+  /// Thứ bậc cấp học để biết "lên cấp" (cấp ngoài Hồng Ân trả về -1).
+  static int levelRank(String levelId) {
+    final i = _levelOrder.indexOf(levelId);
+    if (i >= 0) return i;
+    final m = RegExp(r'^ht(\d+)$').firstMatch(levelId);
+    return m == null ? -1 : 10 + int.parse(m.group(1)!);
+  }
+
+  /// Lễ lớn lên đang chờ (from, to) — hiện một lần rồi xoá bằng [finishGrowUp].
+  (String, String)? get pendingGrowUp {
+    final g = progress.extra['growUp'];
+    if (g is Map && g['from'] is String && g['to'] is String) return (g['from'] as String, g['to'] as String);
+    return null;
+  }
+
+  void finishGrowUp() {
+    progress.extra.remove('growUp');
+    _changed(immediate: true);
+  }
+
   // ───────────────────────────── Nhật ký ngày ─────────────────────────────
 
   DayLog dayLog(DateTime d) => progress.days.putIfAbsent(ymd(d), DayLog.new);
@@ -238,7 +303,7 @@ class AppState extends ChangeNotifier {
     progress.flowers.add(FlowerEvent(ymd(today), FlowerKind.prayer, morning ? 'Phút Gặp Chúa buổi sáng' : 'Phút Gặp Chúa buổi tối'));
     _afterAction();
     if (first) {
-      _celebrate('💧', 'Con đã tưới Vườn Nho hôm nay!', 'Cây nho của ${group.you} lớn thêm một chút.');
+      _celebrate('💧', '${group.youCap} đã tưới Vườn Nho hôm nay!', 'Cây nho của ${group.you} lớn thêm một chút.');
     }
   }
 

@@ -1,3 +1,10 @@
+// Khoá ký release đọc từ android/key.properties (không có trong git). Thiếu file → ký bằng khoá debug.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 plugins {
     id "com.android.application"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -5,7 +12,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.hocgiaoly_v1"
+    namespace = "com.csavietnam.hocgiaoly"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,17 +24,27 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.hocgiaoly_v1"
+        applicationId = "com.csavietnam.hocgiaoly"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias = keystoreProperties["keyAlias"]
+                keyPassword = keystoreProperties["keyPassword"]
+                storeFile = file(keystoreProperties["storeFile"])
+                storePassword = keystoreProperties["storePassword"]
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Tạm ký bằng debug key để `flutter run --release` chạy được.
-            signingConfig = signingConfigs.debug
+            signingConfig = keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
     }
 }

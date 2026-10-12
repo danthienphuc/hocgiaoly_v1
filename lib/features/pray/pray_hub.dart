@@ -15,6 +15,7 @@ import '../prayers/prayers_screen.dart';
 import '../prayers/rosary_screen.dart';
 import '../prayers/stations_screen.dart';
 import 'journal_screens.dart';
+import '../../core/hooks.dart';
 
 /// Tab "Cầu nguyện": Phút Gặp Chúa sáng/tối, kinh nguyện, Mân Côi, ý nguyện, lọ biết ơn, nhật ký, Thánh Lễ.
 class PrayHubScreen extends StatelessWidget {
@@ -67,6 +68,7 @@ class PrayHubScreen extends StatelessWidget {
                           : 'Mỗi ngày đọc to một lần nhé.',
                       style: Theme.of(context).textTheme.bodySmall)),
             ],
+            ...Hooks.build(Hooks.prayCards, context),
             const SectionTitle('Kinh nguyện', emoji: '🙏'),
             TileGrid(tiles: [
               SquareTile(
@@ -145,7 +147,7 @@ class PrayHubScreen extends StatelessWidget {
                   Expanded(
                     child: FilledButton.tonal(
                       onPressed: log.mass ? null : () => s.logMass(),
-                      child: Text(log.mass ? '🌹 Đã đi lễ' : 'Con đi lễ hôm nay'),
+                      child: Text(log.mass ? '🌹 Đã đi lễ' : (g == AgeGroup.monDe ? 'Hôm nay mình đi lễ' : 'Con đi lễ hôm nay')),
                     ),
                   ),
                   const SizedBox(width: 10),

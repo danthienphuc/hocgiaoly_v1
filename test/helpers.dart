@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:hocgiaoly_v1/core/age_group.dart';
 import 'package:hocgiaoly_v1/core/app_state.dart';
 import 'package:hocgiaoly_v1/core/content.dart';
+import 'package:hocgiaoly_v1/core/hooks.dart';
 import 'package:hocgiaoly_v1/core/liturgy.dart';
 import 'package:hocgiaoly_v1/ui/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,6 +24,7 @@ Future<void> setUpApp({AgeGroup group = AgeGroup.chungNhan, DateTime? today}) as
   await initializeDateFormatting('vi');
   final s = AppState.i;
   s.resetForTest();
+  Hooks.resetForTest();
   if (today != null) s.clock = () => today;
   await s.load();
   s.addProfile(name: 'Test', group: group, saintName: 'Giuse');

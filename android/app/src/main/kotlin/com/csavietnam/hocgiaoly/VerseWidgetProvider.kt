@@ -1,4 +1,4 @@
-package com.example.hocgiaoly_v1
+package com.csavietnam.hocgiaoly
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

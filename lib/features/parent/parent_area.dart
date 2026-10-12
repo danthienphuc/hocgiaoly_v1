@@ -9,6 +9,7 @@ import 'about.dart';
 import 'backup.dart';
 import 'child_detail.dart';
 import 'profile_form.dart';
+import '../../core/hooks.dart';
 
 /// Khu phụ huynh (#108) — mở qua `askParentPin`.
 ///
@@ -77,6 +78,7 @@ class ParentAreaScreen extends StatelessWidget {
             const SizedBox(height: 10),
           ],
           BigButton('Thêm hồ sơ', emoji: '➕', outlined: true, onPressed: () => pushPage(context, const ProfileFormScreen())),
+          ...Hooks.build(Hooks.parentSections, context),
 
           // ── Lời nhắc
           const SectionTitle('Lời nhắc thánh thiện', emoji: '🔔'),

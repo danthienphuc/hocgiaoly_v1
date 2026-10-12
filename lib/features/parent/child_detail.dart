@@ -14,6 +14,7 @@ import '../settings/reminder_settings.dart';
 import '../settings/settings_widgets.dart';
 import 'privacy.dart';
 import 'profile_form.dart';
+import '../../core/hooks.dart';
 
 ChildProfile? findProfile(String id) {
   for (final p in AppState.i.profiles) {
@@ -104,6 +105,7 @@ class ChildDetailScreen extends StatelessWidget {
             ],
             const SectionTitle('Tiến độ', emoji: '📈'),
             ChildProgressView(profile: p),
+            for (final extra in Hooks.childDetail) extra(context, p),
             const SectionTitle('Quản lý hồ sơ', emoji: '🛠️'),
             SettingsCard(children: [
               SettingsTile(

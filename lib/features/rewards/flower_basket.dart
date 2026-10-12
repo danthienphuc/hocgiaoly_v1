@@ -10,6 +10,7 @@ import '../../ui/anim/effects.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'reward_common.dart';
+import '../../core/hooks.dart';
 
 /// Giỏ Hoa Thiêng (#99) — truyền thống Công giáo Việt Nam. Mỗi kinh, mỗi lần đi lễ, mỗi hy sinh,
 /// mỗi việc lành là một bông hoa. Giỏ hoa luôn để DÂNG cho ai đó, không phải để tích trữ.
@@ -250,7 +251,7 @@ class _FlowerBasketScreenState extends State<FlowerBasketScreen> with TickerProv
                   child: _FlowerRow(emoji: '💐', title: o.occasion, sub: '${o.count} bông · ${vnDate(o.date)}'),
                 ),
             const SizedBox(height: 16),
-            SoftPanel(
+            Hooks.classBasketPanel?.call(context) ?? SoftPanel(
               color: AppColors.gold,
               child: Row(children: [
                 const Text('🏫', style: TextStyle(fontSize: 28)),

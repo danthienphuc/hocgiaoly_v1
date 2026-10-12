@@ -1,4 +1,4 @@
-package com.example.hocgiaoly_v1
+package com.csavietnam.hocgiaoly
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine

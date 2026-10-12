@@ -19,6 +19,7 @@ import 'learn_widgets.dart';
 import 'memorize_screen.dart';
 import 'quick_play.dart';
 import 'review_cards.dart';
+import '../../core/hooks.dart';
 
 enum _Step { pre, word, qa, pray, activity, live }
 
@@ -421,6 +422,7 @@ class _LessonScreenState extends State<LessonScreen> {
             outlined: true,
             onPressed: () => pushPage(
                 context, ReviewCardsScreen(cardIds: lessonCardIds(les), limit: 0, title: 'Thẻ · ${les.title}'))),
+      for (final extra in Hooks.lessonExtras) extra(context, les),
       if (links.isNotEmpty) ...[
         SectionTitle(g.isTeen ? 'Bài này ở cấp khác' : 'Bài này ở cấp khác', emoji: '🌀'),
         for (final l in links)

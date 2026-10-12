@@ -43,6 +43,21 @@ class ReminderSettings {
   int maxPerDay;
   int quietStartHour;
   int quietEndHour;
+
+  /// #41 giờ lễ của giáo xứ (từ lịch lớp đã liên kết).
+  bool massTimes;
+
+  /// #38/#42 nhắc ôn bài trước buổi học giáo lý.
+  bool classPrep;
+
+  /// #43 lễ buộc / lễ trọng.
+  bool holyDays;
+
+  /// #45 Mùa Vọng / Mùa Chay.
+  bool seasonal;
+
+  /// #87 kinh trước giờ học / trước khi thi.
+  bool schoolPrayer;
   ReminderSettings({
     this.enabled = true,
     List<HabitReminder>? habits,
@@ -54,9 +69,18 @@ class ReminderSettings {
     this.maxPerDay = 2,
     this.quietStartHour = 21,
     this.quietEndHour = 6,
+    this.massTimes = false,
+    this.classPrep = false,
+    this.holyDays = false,
+    this.seasonal = false,
+    this.schoolPrayer = false,
   }) : habits = habits ?? [];
 
   factory ReminderSettings.defaultsFor(AgeGroup g) => ReminderSettings(
+        massTimes: true,
+        classPrep: true,
+        holyDays: true,
+        seasonal: true,
         habits: switch (g) {
           AgeGroup.chienCon => [
               HabitReminder(id: 'evening', label: 'Sau khi đánh răng buổi tối', hour: 19, minute: 45, kind: 'evening'),
@@ -82,6 +106,11 @@ class ReminderSettings {
         'maxPerDay': maxPerDay,
         'quietStartHour': quietStartHour,
         'quietEndHour': quietEndHour,
+        'massTimes': massTimes,
+        'classPrep': classPrep,
+        'holyDays': holyDays,
+        'seasonal': seasonal,
+        'schoolPrayer': schoolPrayer,
       };
   factory ReminderSettings.fromJson(Map<String, dynamic> j) => ReminderSettings(
         enabled: j['enabled'] ?? true,
@@ -96,6 +125,11 @@ class ReminderSettings {
         maxPerDay: j['maxPerDay'] ?? 2,
         quietStartHour: j['quietStartHour'] ?? 21,
         quietEndHour: j['quietEndHour'] ?? 6,
+        massTimes: j['massTimes'] ?? false,
+        classPrep: j['classPrep'] ?? false,
+        holyDays: j['holyDays'] ?? false,
+        seasonal: j['seasonal'] ?? false,
+        schoolPrayer: j['schoolPrayer'] ?? false,
       );
 }
 
@@ -120,6 +154,18 @@ class ChildProfile {
   String? sacramentDate;
   String? currentLessonId;
   String? classCode;
+
+  /// Mã cá nhân bí mật (12 ký tự Crockford) in trên phiếu liên kết lớp — mở được dữ liệu của riêng con (#37, #48).
+  String? personalCode;
+
+  /// URL Web App Apps Script của giáo xứ mà lớp thuộc về.
+  String? classServer;
+
+  /// Phụ huynh đồng ý góp số hoa thiêng (ẩn danh) vào giỏ hoa của lớp (#99).
+  bool classFlowers;
+
+  /// Giới hạn phút dùng app mỗi ngày do phụ huynh đặt (#108); null = không giới hạn.
+  int? dailyLimitMinutes;
 
   /// 🔥: bạn trẻ đồng ý cho phụ huynh thấy "có làm hay không" (không bao giờ thấy nội dung).
   bool shareActivityWithParent;
@@ -146,6 +192,10 @@ class ChildProfile {
     this.sacramentDate,
     this.currentLessonId,
     this.classCode,
+    this.personalCode,
+    this.classServer,
+    this.classFlowers = false,
+    this.dailyLimitMinutes,
     this.shareActivityWithParent = false,
     this.journalPin,
     int? weeklyGoal,
@@ -176,6 +226,10 @@ class ChildProfile {
         'sacramentDate': sacramentDate,
         'currentLessonId': currentLessonId,
         'classCode': classCode,
+        'personalCode': personalCode,
+        'classServer': classServer,
+        'classFlowers': classFlowers,
+        'dailyLimitMinutes': dailyLimitMinutes,
         'shareActivityWithParent': shareActivityWithParent,
         'journalPin': journalPin,
         'weeklyGoal': weeklyGoal,
@@ -201,6 +255,10 @@ class ChildProfile {
       sacramentDate: j['sacramentDate'],
       currentLessonId: j['currentLessonId'],
       classCode: j['classCode'],
+      personalCode: j['personalCode'],
+      classServer: j['classServer'],
+      classFlowers: j['classFlowers'] ?? false,
+      dailyLimitMinutes: j['dailyLimitMinutes'],
       shareActivityWithParent: j['shareActivityWithParent'] ?? false,
       journalPin: j['journalPin'],
       weeklyGoal: j['weeklyGoal'],
@@ -220,13 +278,19 @@ class DayLog {
   int deeds;
   int minutes;
   List<String> prayed;
-  DayLog({this.morning = false, this.evening = false, this.mass = false, this.deeds = 0, this.minutes = 0, List<String>? prayed})
+
+  /// Số giây dùng app trong ngày (#108).
+  int usageSeconds;
+
+  /// Phút phụ huynh cho thêm hôm nay.
+  int bonusMinutes;
+  DayLog({this.morning = false, this.evening = false, this.mass = false, this.deeds = 0, this.minutes = 0, List<String>? prayed, this.usageSeconds = 0, this.bonusMinutes = 0})
       : prayed = prayed ?? [];
 
   bool get prayedToday => morning || evening || prayed.isNotEmpty;
 
   Map<String, dynamic> toJson() =>
-      {'m': morning, 'e': evening, 'mass': mass, 'd': deeds, 'min': minutes, 'p': prayed};
+      {'m': morning, 'e': evening, 'mass': mass, 'd': deeds, 'min': minutes, 'p': prayed, 'u': usageSeconds, 'b': bonusMinutes};
   factory DayLog.fromJson(Map<String, dynamic> j) => DayLog(
         morning: j['m'] ?? false,
         evening: j['e'] ?? false,
@@ -234,6 +298,8 @@ class DayLog {
         deeds: j['d'] ?? 0,
         minutes: j['min'] ?? 0,
         prayed: (j['p'] as List? ?? const []).map((e) => e.toString()).toList(),
+        usageSeconds: j['u'] ?? 0,
+        bonusMinutes: j['b'] ?? 0,
       );
 }
 
