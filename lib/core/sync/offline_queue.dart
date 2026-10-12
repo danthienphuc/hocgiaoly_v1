@@ -65,6 +65,9 @@ class OfflineQueue extends ChangeNotifier implements SyncWriter {
   OfflineQueue(this._host);
   final SyncHost _host;
   final List<PendingOp> _ops = [];
+
+  /// Op đã được máy chủ nhận (cid → (op, thời điểm nhận ms)); chỉ trong bộ nhớ, giữ tối đa 6 giờ / 500 op.
+  final Map<String, (PendingOp, int)> _acked = {};
   final Set<String> _inFlight = {};
   DateTime? _lastSync;
   SyncError? _lastError;
@@ -78,6 +81,19 @@ class OfflineQueue extends ChangeNotifier implements SyncWriter {
 
   @override
   List<PendingOp> get ops => List.unmodifiable(_ops);
+
+  @override
+  List<PendingOp> ackedAfter(int after) =>
+      [for (final e in _acked.values) if (e.$2 >= after) e.$1];
+
+  void _ack(PendingOp op) {
+    final now = _now;
+    _acked[op.cid] = (op, now);
+    _acked.removeWhere((_, v) => now - v.$2 > const Duration(hours: 6).inMilliseconds);
+    while (_acked.length > 500) {
+      _acked.remove(_acked.keys.first);
+    }
+  }
   @override
   int get pendingCount => _ops.where((o) => !o.failed).length;
   @override
@@ -94,6 +110,7 @@ class OfflineQueue extends ChangeNotifier implements SyncWriter {
   Future<void> load() async {
     final raw = _host.prefs?.getString(SyncKeys.queue);
     _ops.clear();
+    _acked.clear();
     if (raw == null) return;
     try {
       final j = jsonDecode(raw);
@@ -247,6 +264,7 @@ class OfflineQueue extends ChangeNotifier implements SyncWriter {
               _backoff(op, null);
             } else if (res.ok) {
               _ops.removeWhere((o) => o.cid == op.cid);
+              _ack(op);
               sent++;
             } else if (res.err?.retryable ?? false) {
               _backoff(op, res.err);

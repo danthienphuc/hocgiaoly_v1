@@ -68,6 +68,12 @@ void main() {
     await s.writer.flush(force: true);
     expect(s.writer.ops, isEmpty);
     expect(s.teacher.classData('TS2A')!.pendingOverlay, 0);
+    // Đã gửi nhưng chưa tải lại: vẫn thấy điểm danh vừa gửi (không "mất" trên màn hình).
+    expect(s.teacher.classData('TS2A')!.attendanceOf('2026-10-11', 'hoc')['HS0009'], 'P');
+    // Tải lại sau đó → dữ liệu máy chủ là chuẩn, thôi phủ op đã nhận.
+    now = now.add(const Duration(minutes: 10));
+    await s.teacher.pull('TS2A', fresh: true);
+    expect(s.teacher.classData('TS2A')!.attendanceOf('2026-10-11', 'hoc')['HS0009'], isNot('P'));
   });
 
   test('RATE_LIMITED / mất mạng khi đã có đệm → trả đệm, không ném lỗi', () async {

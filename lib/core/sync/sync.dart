@@ -39,6 +39,10 @@ abstract class SyncApi {
 abstract class SyncWriter implements Listenable {
   /// Mọi op đang chờ hoặc lỗi (FIFO).
   List<PendingOp> get ops;
+
+  /// Op đã được máy chủ nhận từ thời điểm [after] (ms) trở đi — để lớp phủ vẫn hiện chúng cho tới khi
+  /// dữ liệu lớp được tải lại (tránh "mất" điểm danh vừa gửi). Chỉ giữ trong bộ nhớ.
+  List<PendingOp> ackedAfter(int after);
   int get pendingCount;
   int get failedCount;
   DateTime? get lastSyncAt;

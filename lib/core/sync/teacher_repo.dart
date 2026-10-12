@@ -69,7 +69,13 @@ class TeacherRepo extends ChangeNotifier implements TeacherData {
   /// Phủ các op đang chờ (chưa bị máy chủ từ chối) của GLV hiện tại lên dữ liệu đệm, theo thứ tự FIFO.
   TeacherClassData _overlay(String lop, TeacherClassData raw) {
     final me = _host.auth.me?.ma;
-    final ops = _host.writer.ops.where((o) => !o.anon && !o.failed && o.owner == me && '${o.p['lop']}' == lop).toList();
+    bool mine(PendingOp o) => !o.anon && !o.failed && o.owner == me && '${o.p['lop']}' == lop;
+    // Op đã gửi nhưng nhận SAU lần tải dữ liệu này → dữ liệu đệm chưa có, vẫn phải phủ (thứ tự: đã nhận trước, đang chờ sau).
+    final pending = _host.writer.ops.where(mine).toList();
+    final ops = [
+      ..._host.writer.ackedAfter(raw.pulledAt.millisecondsSinceEpoch).where(mine),
+      ...pending,
+    ];
     if (ops.isEmpty) return raw;
     final att = {for (final r in raw.att) r.key: r};
     final diem = {for (final r in raw.diem) r.key: r};
@@ -104,7 +110,7 @@ class TeacherRepo extends ChangeNotifier implements TeacherData {
       }
     }
     final attList = att.values.toList()..sort((a, b) => a.key.compareTo(b.key));
-    return raw.copyWith(att: attList, diem: diem.values.toList(), yNguyen: yn.values.toList(), pendingOverlay: ops.length);
+    return raw.copyWith(att: attList, diem: diem.values.toList(), yNguyen: yn.values.toList(), pendingOverlay: pending.length);
   }
 
   @override
