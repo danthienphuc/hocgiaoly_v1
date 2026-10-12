@@ -4,9 +4,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/age_group.dart';
 import '../../core/app_state.dart';
 import '../../core/content.dart';
+import '../../core/models.dart';
 import '../../ui/anim/effects.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../learn/learn_common.dart';
 import '../../core/hooks.dart';
 
 /// Lần đầu mở app: chào → chọn hồ sơ lứa tuổi → tên + tên thánh → chọn cấp giáo lý.
@@ -70,7 +72,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       saintName: _saint.text,
       group: g,
       avatar: _avatar ?? g.emoji,
-      levelId: _levelId ?? g.defaultLevelId,
+      levelId: _levelId ?? defaultLevelFor(_program, g),
       program: _program,
     );
     AppState.i.celebrate('🎉', 'Chào ${_name.text.trim()}!', 'Mỗi ngày một phút gặp Chúa nhé.');
@@ -180,7 +182,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             onTap: () => setState(() {
               _group = g;
               _avatar ??= g.emoji;
-              _levelId = g.defaultLevelId;
+              _levelId = defaultLevelFor(_program, g);
             }),
           ).animate(delay: (80 * i).ms).fadeIn().slideY(begin: .2, curve: Curves.easeOutCubic),
         ),
@@ -247,46 +249,89 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _levelStep(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final g = _group ?? AgeGroup.chungNhan;
-    final levels = Content.i.levels;
-    return ListView(padding: const EdgeInsets.all(AppSpace.gutter), children: [
-      Text('Con đang học cấp nào?', style: t.headlineSmall),
+    final selected = _levelId ?? defaultLevelFor(_program, g);
+    final hasHt = Content.i.levelsFor('hiepThong').isNotEmpty;
+    final marriage = g == AgeGroup.monDe ? Content.i.levelsFor('honNhan') : const <Level>[];
+    Widget levelCard(Level lv) {
+      final on = selected == lv.id;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: TapCard(
+          emoji: switch (lv.id) { 'cap1' => '🍞', 'cap2' => '🕊️', 'cap3' => '🔥', _ => levelEmoji(lv) },
+          title: levelName(lv),
+          subtitle: lv.program == 'hiepThong'
+              ? '${lv.ages} · ${lv.lessons.length} bài${lv.goal.isEmpty ? '' : ' · Chủ đề: ${lv.goal}'}'
+              : '${lv.ages} · ${lv.lessons.length} bài · hướng tới ${lv.goal}',
+          color: on ? g.seed : Colors.grey,
+          trailing: on
+              ? Icon(Icons.check_circle_rounded, color: g.seed).animate().scale(curve: Curves.elasticOut, duration: 500.ms)
+              : const SizedBox(width: 24),
+          onTap: () => setState(() => _levelId = lv.id),
+        ),
+      );
+    }
+
+    final children = <Widget>[
+      Text('${g.youCap} đang học cấp nào?', style: t.headlineSmall),
       const SizedBox(height: 4),
-      Text('Gợi ý theo lứa tuổi — đổi được bất cứ lúc nào.', style: t.bodyMedium),
+      Text('Chọn chương trình giáo xứ đang dùng. Gợi ý theo lứa tuổi — đổi được bất cứ lúc nào.', style: t.bodyMedium),
       const SizedBox(height: 14),
-      for (final lv in levels)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: TapCard(
-            emoji: switch (lv.id) { 'cap1' => '🍞', 'cap2' => '🕊️', 'cap3' => '🔥', _ => '✝️' },
-            title: '${lv.short} · ${lv.title}',
-            subtitle: '${lv.ages} · ${lv.lessons.length} bài · hướng tới ${lv.goal}',
-            color: (_levelId ?? g.defaultLevelId) == lv.id ? g.seed : Colors.grey,
-            trailing: (_levelId ?? g.defaultLevelId) == lv.id
-                ? Icon(Icons.check_circle_rounded, color: g.seed).animate().scale(curve: Curves.elasticOut, duration: 500.ms)
-                : const SizedBox(width: 24),
-            onTap: () => setState(() => _levelId = lv.id),
-          ),
+      if (hasHt) ...[
+        SegmentedButton<String>(
+          segments: const [
+            ButtonSegment(value: 'hongAn', label: Text('Hồng Ân')),
+            ButtonSegment(value: 'hiepThong', label: Text('Hiệp Thông')),
+          ],
+          selected: {_program},
+          onSelectionChanged: (sel) => setState(() {
+            _program = sel.first;
+            _levelId = defaultLevelFor(_program, g);
+          }),
         ),
-      const SizedBox(height: 12),
-      Text('Chương trình của giáo xứ', style: t.titleMedium),
-      const SizedBox(height: 8),
-      SegmentedButton<String>(
-        segments: const [
-          ButtonSegment(value: 'hongAn', label: Text('Hồng Ân')),
-          ButtonSegment(value: 'hiepThong', label: Text('Hiệp Thông')),
-        ],
-        selected: {_program},
-        onSelectionChanged: (s) => setState(() => _program = s.first),
-      ),
-      if (_program == 'hiepThong')
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            'Bộ Hiệp Thông (${g.hiepThongStage}) sẽ được bổ sung; hiện app dùng bài Hồng Ân cùng lứa tuổi.',
-            style: t.bodySmall,
-          ),
-        ),
-    ]);
+        const SizedBox(height: 14),
+      ],
+    ];
+    if (_program == 'hiepThong') {
+      // Năm đang chọn hiện ngay dưới nút chương trình; bên dưới là các năm theo giai đoạn.
+      final cur = Content.i.level(selected);
+      if (cur != null && cur.program == 'hiepThong') children.add(levelCard(cur));
+      for (final group in levelGroups('hiepThong')) {
+        children.add(Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 8),
+          child: Text('${group.title}${group.subtitle.isEmpty ? '' : ' · ${group.subtitle}'}', style: t.titleMedium),
+        ));
+        children.add(Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final lv in group.levels)
+            ChoiceChip(
+              label: Text('Năm ${lv.short.replaceAll(RegExp(r'\D'), '')} · ${lv.ages}'),
+              selected: selected == lv.id,
+              selectedColor: g.seed.withValues(alpha: .25),
+              onSelected: (_) => setState(() => _levelId = lv.id),
+            ),
+        ]));
+        children.add(const SizedBox(height: 10));
+      }
+      children.add(Text(
+        'Bộ Hiệp Thông hiện có tên bài và đoạn Kinh Thánh của từng bài; hỏi–đáp sẽ được bổ sung.',
+        style: t.bodySmall,
+      ));
+    } else {
+      for (final group in levelGroups('hongAn')) {
+        for (final lv in group.levels) {
+          children.add(levelCard(lv));
+        }
+      }
+    }
+    if (marriage.isNotEmpty) {
+      children.add(Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 8),
+        child: Text('Chương trình khác', style: t.titleMedium),
+      ));
+      for (final lv in marriage) {
+        children.add(levelCard(lv));
+      }
+    }
+    return ListView(padding: const EdgeInsets.all(AppSpace.gutter), children: children);
   }
 }
 

@@ -1,0 +1,390 @@
+{
+ "status": "Bản nháp — cần GLV / cha xứ duyệt",
+ "about": "Quyết tâm sống (practice) và bài làm ở nhà (homework) tự soạn cho Cấp II, III — thủ bản không có. App chỉ dùng khi bài chưa có dữ liệu thủ bản/giáo án.",
+ "lessons": {
+  "cap2_b00": {
+   "practice": "Mỗi tối, con dành vài phút ôn lại bài giáo lý và cầu nguyện, xin Chúa cho con càng lớn càng khôn ngoan như Chúa Giê-su",
+   "homework": "Học thuộc câu “Để ngày càng lớn lên trong Đức tin, ta cần phải làm gì?” và chuẩn bị một cuốn vở giáo lý thật gọn đẹp cho năm học"
+  },
+  "cap2_b01": {
+   "practice": "Mỗi ngày, con dừng lại ngắm một điều đẹp Chúa tạo dựng như bầu trời, cây cối, chim chóc và thưa: “Con cảm ơn Chúa”",
+   "homework": "Vẽ bức tranh những chú chim trời được Cha trên trời nuôi dưỡng và chép câu Lời Chúa của bài (Mt 6,26) bên dưới"
+  },
+  "cap2_b02": {
+   "practice": "Mỗi sáng thức dậy, con cảm ơn Chúa đã ban sự sống, và trong ngày nói một lời tử tế làm vui lòng một người trong nhà",
+   "homework": "Học thuộc câu: Được Thiên Chúa ban cho sự sống và phẩm giá cao quí như vậy, ta phải làm gì?"
+  },
+  "cap2_b03": {
+   "practice": "Khi bị rủ rê làm điều sai, con can đảm nói “không” và xin Chúa giúp, vì Chúa luôn ở bên và không bao giờ bỏ con",
+   "homework": "Học thuộc câu: Sau khi tổ tông phạm tội, Thiên Chúa có bỏ loài người không?"
+  },
+  "cap2_b04": {
+   "practice": "Con bắt chước Chúa Giê-su bằng một việc tốt mỗi ngày, như an ủi một bạn đang buồn hay tha thứ cho người làm con phiền lòng",
+   "homework": "Vẽ “con đường” đời Chúa Giê-su: sinh ra tại Bê-lem, sống ẩn dật ở Na-da-rét, đi rao giảng, chịu chết trên thập giá, sống lại và lên trời"
+  },
+  "cap2_b05": {
+   "practice": "Như Chúa Giê-su ở Na-da-rét, con vâng lời bố mẹ ngay từ lần nhắc đầu tiên và làm việc được giao cách vui vẻ, chăm chỉ",
+   "homework": "Học thuộc câu: Đời sống ẩn dật của Chúa Giê-su có ý nghĩa gì?"
+  },
+  "cap2_b06": {
+   "practice": "Mỗi tối, con nhìn lên Thánh Giá trong nhà, thưa “Con cảm ơn Chúa Giê-su đã yêu con” và dâng Chúa một hy sinh nhỏ trong ngày",
+   "homework": "Học thuộc câu: Cuộc khổ nạn của Chúa Giê-su đem lại cho ta điều gì?"
+  },
+  "cap2_b07": {
+   "practice": "Khi gặp chuyện buồn hay bị điểm kém, con không nản lòng mà vui tươi cố gắng lại, vì tin Chúa Giê-su đã sống lại và ở cùng con",
+   "homework": "Vẽ ngôi mộ trống với những băng vải xếp gọn gàng và viết bên dưới: “Chúa chỗi dậy thật rồi”"
+  },
+  "cap2_b08": {
+   "practice": "Con chu toàn bổn phận học hành, việc nhà dù không ai nhìn thấy, như người tỉnh thức vui vẻ chờ đón Chúa Giê-su trở lại",
+   "homework": "Học thuộc câu: Khi nào Chúa Giê-su sẽ trở lại trong vinh quang?"
+  },
+  "cap2_b09": {
+   "practice": "Trước giờ học bài hay làm bài kiểm tra, con đọc Kinh Chúa Thánh Thần xin Người soi sáng cho con",
+   "homework": "Học thuộc bảy ơn Chúa Thánh Thần và vẽ chim bồ câu tỏa bảy tia sáng, mỗi tia ghi tên một ơn"
+  },
+  "cap2_b10": {
+   "practice": "Con làm dấu Thánh Giá thật chậm rãi, sốt sắng mỗi khi bắt đầu và kết thúc giờ kinh, nhớ đến Chúa Cha, Chúa Con và Chúa Thánh Thần",
+   "homework": "Học thuộc câu: Ta phải hiểu thế nào về mầu nhiệm Một Chúa Ba Ngôi?"
+  },
+  "cap2_b11": {
+   "practice": "Ở trường hay lớp giáo lý, con rủ một bạn đang lẻ loi cùng chơi, cùng học, để mọi người gắn bó với nhau như cành nho trên một cây nho",
+   "homework": "Vẽ cây nho có nhiều cành, ghi tên con và những người trong gia đình trên các cành, rồi chép câu Lời Chúa của bài bên dưới"
+  },
+  "cap2_b12": {
+   "practice": "Khi đọc Kinh Tin Kính trong Thánh lễ, con đọc rõ ràng, sốt sắng câu tuyên xưng Hội thánh duy nhất, thánh thiện, công giáo và tông truyền",
+   "homework": "Vẽ ngôi nhà thờ có bốn cột trụ, ghi trên mỗi cột một đặc tính của Hội thánh: Duy Nhất, Thánh Thiện, Công Giáo, Tông Truyền"
+  },
+  "cap2_b13": {
+   "practice": "Trong giờ kinh tối gia đình, con xin cả nhà cùng cầu nguyện cho Đức Giáo Hoàng, Đức Giám mục và các vị chủ chăn của Hội thánh",
+   "homework": "Vẽ sơ đồ các thành phần Hội thánh: Giáo sĩ, Tu sĩ, Giáo dân, rồi hỏi bố mẹ tên Đức Giáo Hoàng, Đức Giám mục giáo phận, cha xứ để ghi vào"
+  },
+  "cap2_b14": {
+   "practice": "Con chia sẻ đồ ăn hay đồ dùng học tập với một bạn đang cần, để sống hiệp thông như các chi thể trong cùng một Thân thể",
+   "homework": "Hỏi bố mẹ về thánh bổn mạng của con, rồi ghi vào vở một điều tốt của ngài mà con muốn noi gương và xin ngài phù giúp"
+  },
+  "cap2_b15": {
+   "practice": "Mỗi ngày, con đọc một chục Kinh Kính Mừng dâng Đức Ma-ri-a và bắt chước Mẹ mau mắn thưa “vâng” khi được nhờ việc",
+   "homework": "Học thuộc câu: Thiên Chúa đã ban cho Đức Ma-ri-a những đặc ân nào?"
+  },
+  "cap2_b16": {
+   "practice": "Tuần này, con cùng bố mẹ đọc kinh cầu cho ông bà, người thân đã qua đời, với niềm tin xác loài người ngày sau sống lại",
+   "homework": "Học thuộc câu: Tại sao chúng ta tin xác loài người sống lại?"
+  },
+  "cap2_b17": {
+   "practice": "Con tự chọn làm một việc tốt mỗi ngày mà không cần ai nhắc, như tự dọn góc học tập hay làm bài đúng giờ",
+   "homework": "Viết vào vở một lần con đã dùng tự do để chọn điều tốt dù khó, và kể cho bố mẹ nghe con đã vui thế nào"
+  },
+  "cap2_b18": {
+   "practice": "Suốt tuần này, con tập một thói quen tốt: giữ lời nói nhẹ nhàng, không nói lời thô tục hay cáu gắt với người trong nhà",
+   "homework": "Học thuộc câu “Nhân đức là gì?” và viết vào vở một thói quen tốt con muốn tập cho thật bền vững"
+  },
+  "cap2_b19": {
+   "practice": "Trước khi ngủ, con thật lòng đọc Kinh Ăn Năn Tội và tin tưởng phó thác cho Chúa, Đấng luôn sẵn lòng tha thứ cho con",
+   "homework": "Học thuộc bảy mối tội đầu và nhờ bố mẹ giúp tìm cho mỗi nết xấu một nhân đức ngược lại, như kiêu ngạo – khiêm nhường, lười biếng – siêng năng"
+  },
+  "cap2_b20": {
+   "practice": "Mỗi khi làm được một việc tốt, con thầm cảm ơn Chúa đã ban ơn giúp con, vì không có Chúa con chẳng làm gì được",
+   "homework": "Hỏi bố mẹ ngày, nơi con được rửa tội và tên người đỡ đầu, ghi vào vở để tạ ơn Chúa vì ngày con trở nên con người mới"
+  },
+  "cap2_b21": {
+   "practice": "Con đặt Chúa lên trên hết: mỗi ngày đọc kinh trước rồi mới xem ti-vi hay chơi đùa",
+   "homework": "Học thuộc câu “Ta phải yêu mến Thiên Chúa như thế nào?” và viết một lời cầu nguyện ngắn nói với Chúa rằng con yêu mến Người"
+  },
+  "cap2_b22": {
+   "practice": "Con chỉ gọi Danh Chúa khi cầu nguyện, ngợi khen, và tập giữ miệng không kêu Danh Chúa lúc đùa giỡn hay bực bội",
+   "homework": "Chép câu Lời Chúa của bài (Tv 112,2-3) thật đẹp, trang trí và đặt ở góc học tập để mỗi sáng đọc lên chúc tụng Danh Chúa"
+  },
+  "cap2_b23": {
+   "practice": "Chúa nhật này, con đi lễ sớm, tham dự trọn vẹn từ đầu đến cuối, hát và thưa đáp to rõ cùng cộng đoàn",
+   "homework": "Sau Thánh lễ Chúa nhật, con kể cho bố mẹ nghe một điều con nhớ trong bài Tin Mừng hoặc bài giảng"
+  },
+  "cap2_b24": {
+   "practice": "Mỗi ngày, con tự giác giúp bố mẹ một việc nhà và nhường nhịn, đỡ đần anh chị em trong nhà",
+   "homework": "Vẽ cây gia tộc ghi tên ông bà, bố mẹ, anh chị em của con và hỏi bố mẹ một điều con chưa biết về ông bà"
+  },
+  "cap2_b25": {
+   "practice": "Khi giận ai, con hít thở thật sâu, không đánh hay nói lời làm tổn thương, và chủ động làm hòa trước",
+   "homework": "Cùng bố mẹ lập thời gian biểu cho tuần này: ngủ đủ giấc, ăn uống điều độ, vận động và bớt giờ xem màn hình để giữ gìn sức khỏe Chúa ban"
+  },
+  "cap2_b26": {
+   "practice": "Con cùng bố mẹ chọn phim, truyện, trò chơi lành mạnh; gặp hình ảnh làm con bối rối thì tắt đi và kể với bố mẹ",
+   "homework": "Học thuộc câu “Muốn giữ tâm hồn trong sạch ta phải làm gì?” và cùng bố mẹ chọn một cuốn sách hay để đọc trong tuần"
+  },
+  "cap2_b27": {
+   "practice": "Con trả lại ngay đồ đã mượn hay nhặt được, và giữ gìn cẩn thận đồ dùng chung ở nhà, ở lớp",
+   "homework": "Cùng gia đình tiết kiệm điện, nước và phân loại rác trong tuần, để giữ gìn môi sinh Chúa ban chung cho mọi người"
+  },
+  "cap2_b28": {
+   "practice": "Con luôn nói thật, kể cả khi phải nhận lỗi, và không nói xấu hay chê bai bạn bè sau lưng",
+   "homework": "Học thuộc câu “Vì sao ta cần sống thành thật?” rồi giải thích cho bố mẹ ba lẽ ấy bằng lời của con"
+  },
+  "cap2_b29": {
+   "practice": "Khi bạn được khen hay có đồ mới, con vui với bạn, chúc mừng bạn và thầm xin Chúa ban thêm điều lành cho bạn",
+   "homework": "Viết vào vở năm điều Chúa đã ban cho con mà con muốn cảm tạ, như gia đình, sức khỏe, bạn bè"
+  },
+  "cap2_b30": {
+   "practice": "Tuần này, ngoài Chúa nhật, con xin bố mẹ cho cùng đi dự thêm một Thánh lễ ngày thường ở giáo xứ",
+   "homework": "Vẽ vòng tròn năm Phụng vụ chia thành các mùa: Mùa Vọng, mùa Giáng sinh, mùa Chay, mùa Phục sinh, mùa thường niên, rồi hỏi bố mẹ để đánh dấu mùa hiện tại"
+  },
+  "cap2_b31": {
+   "practice": "Con cùng bố mẹ đọc một đoạn Tin Mừng ngắn mỗi ngày để học hiểu Lời Chúa, chuẩn bị tâm hồn lãnh nhận các Bí tích",
+   "homework": "Học thuộc câu “Có mấy Bí tích?” và đánh dấu trong vở những Bí tích con đã lãnh nhận, những Bí tích con đang chuẩn bị"
+  },
+  "cap2_b32": {
+   "practice": "Con cùng bố mẹ thăm hỏi một người già yếu hay đau ốm trong gia đình, khu xóm, và cầu nguyện cho người ấy",
+   "homework": "Học thuộc câu “Bí tích xức dầu bệnh nhân là gì?” và viết vào vở tên những người đau yếu con muốn cầu nguyện cho"
+  },
+  "cap2_b33": {
+   "practice": "Khi gặp các cha, các thầy, các sơ, con lễ phép chào hỏi và vui vẻ vâng lời khi được các ngài hướng dẫn ở nhà thờ, lớp giáo lý",
+   "homework": "Học thuộc câu “Có những cấp bậc nào trong Bí tích Truyền chức thánh?” và làm một tấm thiệp nhỏ cảm ơn cha xứ"
+  },
+  "cap2_b34": {
+   "practice": "Con xung phong nhắc cả nhà cùng đọc kinh tối và chia sẻ với nhau một niềm vui trong ngày, để gia đình thật là “Hội thánh tại gia”",
+   "homework": "Vẽ bức tranh gia đình con đang cùng nhau cầu nguyện và đặt tên tranh là “Hội thánh tại gia”"
+  },
+  "cap2_b35": {
+   "practice": "Mỗi ngày, con dâng một Kinh Lạy Cha xin Chúa sai thêm thợ gặt, là những người dâng mình phục vụ Chúa và Hội thánh",
+   "homework": "Hỏi bố mẹ, ông bà về một linh mục hay tu sĩ mà gia đình quen biết: các ngài đã đáp lại tiếng Chúa thế nào, rồi ghi vào vở"
+  },
+  "cap2_b36": {
+   "practice": "Khi vào nhà thờ, con chấm nước thánh làm dấu Thánh Giá cách sốt sắng và kính cẩn cúi chào trước ảnh tượng Chúa, Đức Mẹ",
+   "homework": "Học thuộc câu “Phụ tích là gì?” và cùng bố mẹ kể tên những đồ vật đã được làm phép trong nhà như nước thánh, tràng hạt, ảnh tượng"
+  },
+  "cap2_b37": {
+   "practice": "Con cùng bố mẹ cầu nguyện mỗi ngày cho người đỡ đầu và các bạn cùng chuẩn bị lãnh nhận Bí tích Thêm sức",
+   "homework": "Học thuộc câu “Bí tích Thêm sức là gì?” và vẽ ba nghi thức: đặt tay, xức dầu trên trán, chúc bình an"
+  },
+  "cap2_b38": {
+   "practice": "Ở trường, con làm muối và ánh sáng bằng một việc cụ thể, như nhặt rác sân trường hay an ủi, đứng về phía một bạn bị trêu chọc",
+   "homework": "Viết vào vở ba việc con sẽ làm để là muối cho đời, ánh sáng cho trần gian: một việc ở nhà, một ở trường và một ở giáo xứ"
+  },
+  "cap2_b39": {
+   "practice": "Con mời một bạn hay người thân cùng đi lễ, đi sinh hoạt giáo lý, và vui vẻ giúp bạn ôn bài",
+   "homework": "Học thuộc câu “Hoạt động tông đồ, nghĩa là gì?” và kể cho ông bà hay các bé trong nhà nghe một câu chuyện về Chúa Giê-su"
+  },
+  "cap2_b40": {
+   "practice": "Con dành năm phút yên lặng mỗi ngày để nói chuyện với Chúa bằng lời của con, như nói với người Cha thân thương",
+   "homework": "Học thuộc câu “Cầu nguyện là gì?” và tập đọc Kinh Lạy Cha thật chậm, suy nghĩ từng lời Chúa Giê-su đã dạy"
+  },
+  "cap2_b41": {
+   "practice": "Con giữ nhịp cầu nguyện mỗi ngày: kinh sáng khi thức dậy, kinh trước bữa ăn và kinh tối trước khi ngủ",
+   "homework": "Cùng gia đình sắp xếp một góc cầu nguyện nhỏ trong nhà với Thánh Giá, ảnh Đức Mẹ và cuốn Tin Mừng"
+  },
+  "cap3_b01": {
+   "practice": "Mỗi tối, dành 5 phút ngắm bầu trời hay một góc thiên nhiên quanh nhà và thầm cảm ơn Thiên Chúa về một vẻ đẹp đã thấy trong ngày",
+   "homework": "Học thuộc câu hỏi “Ta sống ở đời này để làm gì?”, rồi chép lời Thánh Au-gus-ti-nô trong bài vào trang đầu sổ tay của bạn"
+  },
+  "cap3_b02": {
+   "practice": "Mỗi ngày đọc 5 phút Tin Mừng Mác và ghi lại một lời nói hay việc làm của Chúa Giê-su chạm đến bạn",
+   "homework": "Học thuộc câu hỏi “Vì sao Chúa Giê-su Ki-tô là mặc khải trọn vẹn?” và giải thích lại bằng lời của bạn cho một người trong gia đình"
+  },
+  "cap3_b03": {
+   "practice": "Dạy một bé trong nhà hoặc trong đoàn thuộc một lời kinh bạn biết, như Kinh Sáng Danh, để góp phần trao truyền đức tin",
+   "homework": "Hỏi ông bà hoặc bố mẹ xem ai đã truyền đức tin cho các ngài, rồi viết vài dòng về những người đã trao đức tin đến tay bạn"
+  },
+  "cap3_b04": {
+   "practice": "Đọc trước các bài Lời Chúa của Chúa nhật tới (xem lịch ở giáo xứ hoặc trên ứng dụng) để khi nghe trong Thánh lễ thấy gần gũi hơn",
+   "homework": "Học thuộc câu hỏi “Kinh Thánh gồm mấy phần và bao nhiêu cuốn?” và tập tìm nhanh bốn sách Tin Mừng trong cuốn Kinh Thánh hoặc Tân ước bạn có"
+  },
+  "cap3_b05": {
+   "practice": "Mỗi ngày đọc chậm Kinh Tin Kính một lần, dừng lại ở câu bạn thấy đẹp nhất và mang câu ấy theo suốt ngày",
+   "homework": "Tìm đọc câu chuyện Truyền tin cho Đức Ma-ri-a hoặc chuyện Tổ phụ Áp-ra-ham lên đường theo lời Chúa, rồi viết vài dòng về điều bạn muốn học nơi các ngài"
+  },
+  "cap3_b06": {
+   "practice": "Mỗi sáng vừa thức dậy, dâng ngày sống cho Chúa bằng một lời ngắn, để Người là Đấng đầu tiên bạn gặp trong ngày",
+   "homework": "Học thuộc câu hỏi “Niềm tin vào Thiên Chúa duy nhất ảnh hưởng đến đời sống ta thế nào?” và chọn một trong năm điều ấy để viết vài dòng"
+  },
+  "cap3_b07": {
+   "practice": "Rủ cả nhà cùng ăn ít nhất một bữa cơm không điện thoại trong tuần, để gia đình thêm hiệp thông theo mẫu Ba Ngôi",
+   "homework": "Học thuộc câu hỏi “Ba Ngôi hoạt động thế nào?” và vẽ một hình đơn giản diễn tả việc riêng của Chúa Cha, Chúa Con và Chúa Thánh Thần"
+  },
+  "cap3_b08": {
+   "practice": "Mỗi khi lo lắng điều gì trong tuần, thầm đọc câu “Mọi âu lo, trút cả cho Người” rồi bình tĩnh làm phần việc của mình",
+   "homework": "Nhớ lại một khó khăn đã qua mà sau đó bạn thấy có điều tốt nảy sinh, viết vài dòng và đọc lại ý thứ ba trong câu trả lời về sự dữ"
+  },
+  "cap3_b09": {
+   "practice": "Cư xử tôn trọng với cả bạn nam lẫn bạn nữ: không chê bai, không đùa cợt về giới tính, sẵn sàng hợp tác khi làm việc nhóm",
+   "homework": "Học thuộc câu hỏi “Sau khi tổ tông phạm tội, Thiên Chúa có bỏ loài người không?” và chia sẻ với một người bạn vì sao câu trả lời ấy đem lại hy vọng"
+  },
+  "cap3_b10": {
+   "practice": "Mỗi ngày trong tuần, như ông Phê-rô, thưa với Chúa Giê-su bằng lời của riêng bạn rằng Người là ai đối với bạn",
+   "homework": "Học thuộc câu hỏi về ý nghĩa tên gọi Giê-su, rồi tìm hiểu ý nghĩa và gương sáng của thánh bổn mạng bạn"
+  },
+  "cap3_b11": {
+   "practice": "Noi gương Chúa Giê-su đi khắp nơi làm điều tốt: mỗi ngày giúp một người đang mệt mỏi hay gặp khó khăn ở nhà, ở lớp",
+   "homework": "Thuộc lòng tên mười hai Tông đồ theo câu trả lời trong bài và thử đọc lại trôi chảy cho một người trong nhà nghe"
+  },
+  "cap3_b12": {
+   "practice": "Thứ Sáu tuần này, dừng lại vài phút trước Thánh giá ở nhà hoặc nhà thờ để cảm ơn Chúa Giê-su và đọc một Kinh Lạy Cha",
+   "homework": "Học thuộc câu hỏi “Chúa Giê-su có thái độ nào đối với Đền thờ?” và viết vài dòng về cách bạn giữ thái độ cung kính khi ở trong nhà thờ"
+  },
+  "cap3_b13": {
+   "practice": "Đừng chỉ “đứng nhìn lên trời”: mỗi ngày an ủi hay động viên một người đang buồn, như Chúa Phục sinh đã an ủi các môn đệ",
+   "homework": "Học thuộc câu hỏi “Việc sống lại của Chúa Giê-su chứng thực điều gì?” và kể lại ba ý ấy cho một người bạn hoặc người trong gia đình"
+  },
+  "cap3_b14": {
+   "practice": "Trước giờ học bài mỗi tối, đọc Kinh Chúa Thánh Thần và xin một ơn cụ thể, như ơn hiểu biết hay ơn kiên nhẫn",
+   "homework": "Chọn một hình ảnh Kinh Thánh dùng để chỉ Chúa Thánh Thần (nước, lửa, chim bồ câu…), vẽ hoặc chụp ảnh minh họa và viết hai dòng giải thích"
+  },
+  "cap3_b15": {
+   "practice": "Sau Thánh lễ, chủ động chào hỏi một người trong giáo xứ mà bạn chưa từng trò chuyện, vì tất cả cùng là một Dân Chúa",
+   "homework": "Học thuộc câu hỏi “Vì sao gọi Hội thánh là Nhiệm thể Chúa Ki-tô?” và viết vài dòng: trong thân thể ấy, bạn đang góp phần như chi thể nào"
+  },
+  "cap3_b16": {
+   "practice": "Mời một người bạn lâu ngày vắng mặt cùng đi lễ hoặc tham gia sinh hoạt đoàn, góp phần nhỏ vào sứ mạng loan báo Tin Mừng",
+   "homework": "Học thuộc câu hỏi “Chúng ta tiếp nối truyền thống các Tông đồ cách nào?” và ghi vào sổ tên Đức Giáo Hoàng, Đức Giám mục giáo phận hiện nay"
+  },
+  "cap3_b17": {
+   "practice": "Sống sứ mệnh người giáo dân ngay ở trường: tuần này chăm chỉ, vui vẻ và tử tế với mọi người để bạn bè thấy nét đẹp Tin Mừng",
+   "homework": "Học thuộc câu hỏi “Sứ mệnh riêng của người giáo dân là gì?” và liệt kê ba nơi bạn có thể sống sứ mệnh ấy ngay từ bây giờ"
+  },
+  "cap3_b18": {
+   "practice": "Chọn một vị Thánh Tử đạo Việt Nam làm bạn đồng hành trong tuần: mỗi sáng xin ngài cầu bầu và sống can đảm như ngài trong một việc nhỏ",
+   "homework": "Hỏi ông bà hoặc cha xứ về lịch sử giáo xứ của bạn: thành lập năm nào, ai là bổn mạng, rồi ghi lại vài dòng và cảm tạ Chúa vì những người đi trước"
+  },
+  "cap3_b19": {
+   "practice": "Tuần này, trồng hoặc chăm một cây xanh, hay nhặt rác quanh nhà, nhà thờ, góp phần vun trồng trái đất trong niềm hy vọng trời mới đất mới",
+   "homework": "Học thuộc câu hỏi về ý nghĩa lời “A-MEN” cuối Kinh Tin Kính, rồi viết vài dòng: khi thưa “A-men”, bạn muốn phó thác điều gì cho Chúa"
+  },
+  "cap3_b20": {
+   "practice": "Chúa nhật này, đến nhà thờ sớm 10 phút để tĩnh lặng chuẩn bị tâm hồn, rồi hát và thưa đáp rõ ràng cùng cộng đoàn",
+   "homework": "Học thuộc câu hỏi “Phụng vụ là gì?” và trong Thánh lễ tới, để ý một lời nguyện hướng về Chúa Cha, ghi lại vài chữ bạn nhớ được"
+  },
+  "cap3_b21": {
+   "practice": "Sắp xếp tham dự thêm một Thánh lễ ngày thường trong tuần, để đức tin được nuôi dưỡng nhờ các Bí tích",
+   "homework": "Học thuộc câu hỏi “Vì sao gọi là Bí tích đức tin?” và viết vài dòng về một lần lãnh Bí tích khiến bạn thấy đức tin mình vững hơn"
+  },
+  "cap3_b22": {
+   "practice": "Thử đọc một Giờ kinh Phụng vụ ngắn như Kinh Tối, một mình hoặc cùng gia đình, để thánh hiến thời gian trong ngày cho Chúa",
+   "homework": "Trong Thánh lễ Chúa nhật, để ý ba dấu chỉ hay biểu tượng (nến, nước thánh, màu áo lễ…), ghi lại ý nghĩa bạn đoán được rồi hỏi lại giáo lý viên"
+  },
+  "cap3_b23": {
+   "practice": "Mỗi lần vào nhà thờ trong tuần, chấm nước thánh và làm dấu Thánh giá chậm rãi để nhớ mình đã được tái sinh nhờ Bí tích Rửa tội",
+   "homework": "Hỏi bố mẹ ngày bạn được rửa tội và người đỡ đầu là ai, rồi gửi một lời cảm ơn hoặc dành một lời kinh cầu nguyện cho người ấy"
+  },
+  "cap3_b24": {
+   "practice": "Ghé nhà thờ viếng Thánh Thể ít nhất một lần trong tuần, chỉ cần 5 phút ngồi yên bên Chúa và kể Người nghe một điều trong ngày",
+   "homework": "Học thuộc câu hỏi “Bí tích Thánh Thể là gì?” và soạn một lời cảm tạ ngắn của riêng bạn để thầm đọc sau khi rước lễ"
+  },
+  "cap3_b25": {
+   "practice": "Sắp xếp đi xưng tội trong tuần này hoặc tuần tới, bước vào tòa giải tội với lòng tin tưởng rằng Chúa luôn chờ đón và tha thứ",
+   "homework": "Học thuộc câu hỏi “Ngoài việc xưng tội, còn có những hình thức sám hối nào?” và chọn một việc nhỏ cho mỗi hình thức để sống trong tuần"
+  },
+  "cap3_b26": {
+   "practice": "Thăm hỏi, gọi điện hoặc giúp một việc cho một người già yếu hay đau bệnh mà bạn quen, và cầu nguyện cho họ mỗi tối",
+   "homework": "Học thuộc câu hỏi “Người coi sóc bệnh nhân có những bổn phận nào?” và hỏi bố mẹ cần làm gì để mời cha xứ khi trong nhà có người bệnh nặng"
+  },
+  "cap3_b27": {
+   "practice": "Mỗi ngày đọc một Kinh Kính Mừng cầu cho cha xứ và các linh mục, rồi tìm dịp chào hỏi, cảm ơn cha xứ sau Thánh lễ Chúa nhật",
+   "homework": "Học thuộc câu hỏi về các cấp bậc trong Bí tích Truyền chức thánh, rồi tìm hiểu tên các linh mục đã và đang coi sóc giáo xứ bạn"
+  },
+  "cap3_b28": {
+   "practice": "Mỗi tối, cầu nguyện một lời ngắn xin Chúa giúp bạn nhận ra lối đi Người muốn, và cầu cho các bạn trẻ đang tìm hiểu ơn gọi",
+   "homework": "Trò chuyện với bố mẹ về ước mơ và bậc sống tương lai của bạn, rồi viết vài dòng: điều gì giúp bạn lắng nghe tiếng Chúa gọi"
+  },
+  "cap3_b29": {
+   "practice": "Mang theo tràng hạt hoặc một ảnh thánh nhỏ trong tuần và lần một chục Kinh Mân Côi lúc chờ xe hay lúc rảnh",
+   "homework": "Tìm hiểu một việc đạo đức bình dân quen thuộc ở giáo xứ (rước kiệu, dâng hoa, viếng nghĩa trang…) và viết vài dòng về ý nghĩa của nó"
+  },
+  "cap3_b30": {
+   "practice": "Chọn một mối phúc thật làm kim chỉ nam cho tuần này, như sống thương xót bằng cách bỏ qua lỗi nhỏ của một người đã làm bạn buồn",
+   "homework": "Học thuộc câu hỏi “Tám mối phúc thật nhắc ta điều gì?” và viết vài dòng: hạnh phúc thật khác những gì quảng cáo, mạng xã hội hứa hẹn ở điểm nào"
+  },
+  "cap3_b31": {
+   "practice": "Trước mỗi lựa chọn trong ngày, dừng ba giây tự hỏi: điều này có giúp mình yêu thương và phục vụ người khác hơn không",
+   "homework": "Học thuộc câu hỏi “Tự do là gì?” và viết vài dòng về một lần bạn dám nhận trách nhiệm cho lựa chọn của mình"
+  },
+  "cap3_b32": {
+   "practice": "Khi thấy mình nổi nóng hay bực bội trong tuần, hít thở chậm và đếm đến mười trước khi nói hoặc nhắn tin trả lời",
+   "homework": "Học thuộc ba điểm giúp đánh giá một hành vi tốt hay xấu, rồi thử dùng chúng để xét một tình huống ở lớp, như việc cho bạn chép bài"
+  },
+  "cap3_b33": {
+   "practice": "Cuối mỗi ngày, dành 3 phút nhìn lại: hôm nay mình đã làm được điều tốt nào, và ngày mai muốn sống tốt hơn ở điểm nào",
+   "homework": "Hỏi một người khôn ngoan bạn tin cậy (bố mẹ, giáo lý viên hay cha xứ) cách họ phân định khi phân vân giữa đúng và sai, rồi ghi lại vài dòng"
+  },
+  "cap3_b34": {
+   "practice": "Tập đức tiết độ: tự đặt giới hạn giờ dùng điện thoại hay chơi game mỗi ngày và giữ đúng như đã hẹn với chính mình",
+   "homework": "Học thuộc kinh “Cải tội bảy mối có bảy đức”, chọn một đức để tập luyện trong tháng và ghi ra cách bạn sẽ thực hành"
+  },
+  "cap3_b35": {
+   "practice": "Tập Đức Mến bằng một việc tử tế dành cho người mà bạn thấy khó gần nhất, như một lời chào hay giúp một việc nhỏ",
+   "homework": "Học thuộc bảy ơn Chúa Thánh Thần và viết vài dòng về ơn bạn đang cần nhất lúc này, kèm một lời xin ngắn của riêng bạn"
+  },
+  "cap3_b36": {
+   "practice": "Nhận ra một “dịp tội” quen thuộc (một nhóm chat, một trò chơi, một thói quen) và thay bằng một lựa chọn lành mạnh hơn trong tuần",
+   "homework": "Học thuộc câu hỏi “Chúa có thái độ nào đối với tội nhân?” và viết một lời cảm tạ ngắn vì lòng thương xót Chúa luôn sẵn sàng tha thứ"
+  },
+  "cap3_b37": {
+   "practice": "Để ý một bạn trong lớp hay khu phố đang bị lẻ loi, chủ động hỏi han, rủ cùng ăn hoặc cùng học trong tuần",
+   "homework": "Học thuộc câu hỏi về cách sống để thăng tiến bản thân theo đúng ơn gọi, rồi viết vài dòng về một lần trò chuyện giúp bạn hiểu người khác hơn"
+  },
+  "cap3_b38": {
+   "practice": "Chu toàn một trách nhiệm chung trong tuần: trực nhật lớp chu đáo, giữ vệ sinh nơi công cộng hoặc chấp hành luật giao thông khi đi học",
+   "homework": "Học thuộc câu hỏi “Ích chung là gì?” và liệt kê ba việc nhỏ bạn có thể làm cho ích chung của lớp, giáo xứ hay khu phố"
+  },
+  "cap3_b39": {
+   "practice": "Chia sẻ điều bạn đang có: tặng sách vở, quần áo còn tốt cho bạn khó khăn, hoặc kèm một bạn học yếu một buổi trong tuần",
+   "homework": "Học thuộc câu hỏi “Ta phải có thái độ nào đối với người nghèo khổ?” và tìm hiểu hoạt động giúp người nghèo ở giáo xứ hay trường để tham gia"
+  },
+  "cap3_b40": {
+   "practice": "Mỗi tối đọc một đoạn ngắn trong bài giảng trên núi (Tin Mừng Mat-thêu chương 5 đến 7) và chọn một lời dạy để sống ngày mai",
+   "homework": "Học thuộc câu hỏi “Luật Tân ước là luật nào?” và viết vài dòng: giữ luật vì bắt buộc khác giữ luật vì yêu thương ở điểm nào"
+  },
+  "cap3_b41": {
+   "practice": "Nhận ra một khả năng Chúa ban cho bạn (hát, vẽ, khéo tay, giỏi một môn…) và dùng nó phục vụ gia đình, lớp hoặc đoàn một lần trong tuần",
+   "homework": "Học thuộc câu hỏi “Ta phải cộng tác với ơn Chúa thế nào?” và viết vài dòng về một lần bạn cảm nhận rõ ơn Chúa nâng đỡ mình"
+  },
+  "cap3_b42": {
+   "practice": "Tìm đọc một đoạn ngắn trong sứ điệp gần đây của Đức Giáo Hoàng gửi người trẻ và thực hành một lời khuyên trong đó suốt tuần",
+   "homework": "Học thuộc sáu điều răn Hội thánh, chọn điều bạn thấy khó giữ nhất và trò chuyện với bố mẹ hay giáo lý viên để tìm cách giữ tốt hơn"
+  },
+  "cap3_b43": {
+   "practice": "Nói không với xem bói, tử vi, bói bài trên mạng; khi nghĩ về tương lai, thưa chuyện với Chúa và đặt niềm tin nơi Người",
+   "homework": "Học thuộc câu hỏi về việc tôn kính ảnh tượng cho hợp với điều răn thứ nhất, rồi cùng gia đình sắp xếp bàn thờ trong nhà cho trang trọng"
+  },
+  "cap3_b44": {
+   "practice": "Tập nói năng trân trọng: không gọi danh Chúa, Đức Mẹ để cảm thán, đùa giỡn hay thề thốt, kể cả khi nhắn tin hoặc chơi game",
+   "homework": "Học thuộc câu hỏi “Khi nào mới được lấy danh Thiên Chúa mà thề?” và viết vài dòng về giá trị của việc giữ lời hứa trong tình bạn"
+  },
+  "cap3_b45": {
+   "practice": "Dành Chúa nhật này cho Chúa và gia đình: dự lễ trọn vẹn, rồi làm một việc vui cùng cả nhà như nấu bữa trưa hay đi dạo",
+   "homework": "Học thuộc câu hỏi “Ta phải làm gì để thánh hóa những ngày ấy?” và lên kế hoạch cho Chúa nhật tới có một việc bác ái hoặc tông đồ cụ thể"
+  },
+  "cap3_b46": {
+   "practice": "Mỗi ngày làm một việc nhà mà không cần ai nhắc, và nói một lời cảm ơn với cha mẹ, ông bà hay người đang chăm sóc bạn",
+   "homework": "Hỏi chuyện ông bà hoặc cha mẹ về gia tộc và những người thân đã khuất, rồi ghi lại vài dòng và dành một lời kinh cầu cho các ngài"
+  },
+  "cap3_b47": {
+   "practice": "Chăm sóc sự sống Chúa ban: ngủ đủ giấc, tránh xa thuốc lá, rượu bia, và tâm sự với người lớn tin cậy khi thấy buồn chán kéo dài",
+   "homework": "Học thuộc câu hỏi “Ta phải làm gì để giúp cuộc sống chung tốt đẹp?” và viết vài dòng về một cách bạn góp phần giữ hòa khí trong lớp hay nhóm bạn"
+  },
+  "cap3_b48": {
+   "practice": "Tôn trọng thân thể mình và người khác: không kể chuyện, đùa cợt hay chia sẻ hình ảnh thiếu đứng đắn, kể cả trong nhóm chat",
+   "homework": "Học thuộc câu hỏi “Đức khiết tịnh đem lại cho ta điều gì?” và viết vài dòng suy nghĩ về câu Lời Chúa của bài: thân xác là Đền Thờ của Thánh Thần"
+  },
+  "cap3_b49": {
+   "practice": "Trả lại món đồ đã mượn lâu chưa trả, và tuần này làm bài kiểm tra trung thực, không quay cóp",
+   "homework": "Học thuộc câu hỏi “Điều răn thứ bảy dạy ta điều gì về giá trị thiên nhiên?” và cùng gia đình chọn hai cách tiết kiệm điện, nước hay giảm rác nhựa"
+  },
+  "cap3_b50": {
+   "practice": "Cả tuần không nói xấu sau lưng ai; khi nhóm bạn bắt đầu bàn tán, khéo léo chuyển sang chuyện khác hoặc nói một điều tốt về người ấy",
+   "homework": "Học thuộc câu hỏi “Vì sao ta cần sống thành thật?” và tập kiểm tra nguồn trước khi chia sẻ một tin trên mạng: tin ấy có thật, có ích không"
+  },
+  "cap3_b51": {
+   "practice": "Chọn nội dung mạng lành mạnh: bỏ theo dõi những kênh, trang có hình ảnh thiếu đứng đắn và thay bằng một kênh bổ ích bạn yêu thích",
+   "homework": "Học thuộc câu hỏi “Muốn giữ tâm hồn trong sạch ta phải làm gì?” và chọn một cuốn sách hay hoặc một đoạn Lời Chúa để đọc trước khi ngủ trong tuần"
+  },
+  "cap3_b52": {
+   "practice": "Khi thấy bạn bè có điều tốt (điểm cao, đồ mới, được khen), chân thành chúc mừng và thầm xin Chúa ban thêm ơn lành cho họ",
+   "homework": "Học thuộc câu hỏi “Sự tham lam làm hại ta thế nào?” và viết vài dòng về một món đồ bạn từng rất muốn có, rồi tự hỏi mình có thật sự cần nó không"
+  },
+  "cap3_b53": {
+   "practice": "Như Chúa Giê-su cầu nguyện trước những giờ quyết định, trước một việc quan trọng trong tuần hãy dành vài phút thưa chuyện với Chúa",
+   "homework": "Học thuộc câu hỏi “Cầu nguyện là gì?” và viết một lời nguyện ngắn bằng chính lời của bạn, có cảm tạ, xin ơn và cầu cho người khác"
+  },
+  "cap3_b54": {
+   "practice": "Thử tâm nguyện mỗi tối 5 phút: ngồi yên trước Chúa, không cần nói nhiều, chỉ ở bên Người như ở bên một người bạn thân",
+   "homework": "Học thuộc câu hỏi “Khi cầu nguyện, ta thường gặp những khó khăn nào?” và ghi ra một cách cụ thể giúp bạn bớt chia trí, như chọn một góc yên tĩnh"
+  }
+ }
+}

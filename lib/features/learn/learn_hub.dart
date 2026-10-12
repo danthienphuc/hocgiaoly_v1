@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/age_group.dart';
 import '../../core/app_state.dart';
+import '../../core/content.dart';
 import '../../core/models.dart';
 import '../../ui/anim/effects.dart';
 import '../../ui/theme.dart';
@@ -148,32 +149,83 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
   }
 
   Future<void> _pickLevel(BuildContext context) async {
-    final cur = AppState.i.level?.id;
-    final g = AppState.i.group;
+    final s = AppState.i;
+    final cur = s.level?.id;
+    final g = s.group;
+    final curProgram = switch (s.level?.program) {
+      null => s.active?.program ?? 'hongAn',
+      'tuyenhua' => 'hongAn',
+      final p => p,
+    };
+    // Chương trình đang học lên đầu; Giáo lý Hôn Nhân chỉ dành cho 🔥 (mục "Chương trình khác").
+    final programs = [
+      curProgram,
+      for (final p in const ['hongAn', 'hiepThong'])
+        if (p != curProgram) p,
+      if (curProgram != 'honNhan' && g.isTeen) 'honNhan',
+    ].where((p) => Content.i.levelsFor(p).isNotEmpty).toList();
+    void pick(BuildContext ctx, Level l) {
+      if (l.id != cur) switchLevel(l.id);
+      Navigator.pop(ctx);
+    }
+
     await showAppSheet<void>(
       context,
       child: Builder(
-        builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(g.isTeen ? 'Chọn cấp' : 'Con học cấp nào?', style: Theme.of(ctx).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          ...staggered([
-            for (final l in orderedLevels)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: TapCard(
-                  emoji: levelEmoji(l),
-                  title: levelName(l),
-                  subtitle: '${l.ages} · ${l.lessons.length} bài${l.goal.isEmpty ? '' : ' · ${l.goal}'}',
-                  color: l.id == cur ? Theme.of(ctx).colorScheme.primary : null,
-                  trailing: l.id == cur ? const Icon(Icons.check_circle_rounded) : null,
-                  onTap: () {
-                    if (l.id != cur) switchLevel(l.id);
-                    Navigator.pop(ctx);
-                  },
-                ),
-              ),
-          ]),
-        ]),
+        builder: (ctx) {
+          final t = Theme.of(ctx).textTheme;
+          final scheme = Theme.of(ctx).colorScheme;
+          final children = <Widget>[
+            Text(g.isTeen ? 'Chọn cấp' : 'Con học cấp nào?', style: t.titleLarge),
+          ];
+          for (final program in programs) {
+            final other = program == 'honNhan' && curProgram != 'honNhan';
+            children.add(Padding(
+              padding: const EdgeInsets.only(top: 18, bottom: 8),
+              child: Text(other ? 'Chương trình khác' : 'Bộ ${programLabel(program)}',
+                  style: t.titleMedium?.copyWith(color: scheme.primary)),
+            ));
+            for (final group in levelGroups(program)) {
+              if (program == 'hiepThong') {
+                children.add(Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 6),
+                  child: Text('${group.title}${group.subtitle.isEmpty ? '' : ' · ${group.subtitle}'}',
+                      style: t.labelLarge),
+                ));
+                children.add(Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final l in group.levels)
+                    ChoiceChip(
+                      avatar: Text(levelEmoji(l)),
+                      label: Text('Năm ${l.short.replaceAll(RegExp(r'\D'), '')} · ${l.ages}'),
+                      selected: l.id == cur,
+                      onSelected: (_) => pick(ctx, l),
+                    ),
+                ]));
+                children.add(const SizedBox(height: 6));
+                continue;
+              }
+              for (final l in group.levels) {
+                children.add(Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: TapCard(
+                    emoji: levelEmoji(l),
+                    title: levelName(l),
+                    subtitle: '${l.ages} · ${l.lessons.length} bài${l.goal.isEmpty ? '' : ' · ${l.goal}'}',
+                    color: l.id == cur ? scheme.primary : null,
+                    trailing: l.id == cur ? const Icon(Icons.check_circle_rounded) : null,
+                    compact: true,
+                    onTap: () => pick(ctx, l),
+                  ),
+                ));
+              }
+            }
+            if (program == 'hiepThong') {
+              children.add(Text('Bộ Hiệp Thông hiện có tên bài và đoạn Kinh Thánh của từng bài; hỏi–đáp sẽ được bổ sung.',
+                  style: t.bodySmall));
+            }
+          }
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+        },
       ),
     );
   }
@@ -288,7 +340,9 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
       if (next != null) _continueCard(context, next, g),
       SectionTitle(g.isTeen ? 'Ghi nhớ' : 'Học thuộc & ôn tập', emoji: g.isTeen ? null : '🧠'),
       _memoryEntries(context, lv, g),
-      if (!g.isKid) ...[
+      if (!lv.hasQa) ...[
+        // Khung bài chưa có hỏi–đáp: không có trò đố bố mẹ / Rung Chuông Vàng.
+      ] else if (!g.isKid) ...[
         SectionTitle(g.isTeen ? 'Dạy lại & lớp học' : 'Cùng gia đình & lớp học', emoji: g.isTeen ? null : '👨‍👩‍👧'),
         ..._classEntries(context, g),
       ] else ...[
@@ -341,6 +395,10 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
           Text('“${shorten(next.verse!.text, 110)}”',
               style:
                   TextStyle(fontFamily: scriptureFont, fontSize: 16.5, height: 1.35, color: scheme.onPrimaryContainer)),
+        ] else if (next.scriptureRef.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text('📖 Đọc Lời Chúa: ${next.scriptureRef}',
+              style: TextStyle(fontFamily: scriptureFont, fontSize: 16.5, height: 1.35, color: scheme.onPrimaryContainer)),
         ],
         const SizedBox(height: 12),
         BigButton(
@@ -356,6 +414,10 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
     final due = todayReviewIds();
     final verseLes = weeklyVerseLesson();
     final evening = AppState.i.clock().hour >= 17;
+    // Cấp chưa có hỏi–đáp / câu Lời Chúa (khung Hiệp Thông): không hiện ô trò chơi, ôn trộn, Lời Chúa của tuần.
+    final playable = canPlay();
+    final hasVerse = verseLes != null;
+    final bedtime = evening && (due.isNotEmpty || mixedReviewIds(count: 3).isNotEmpty);
     void openReview() =>
         pushPage(context, ReviewCardsScreen(cardIds: due, limit: g.reviewLimit, title: 'Ôn tập hôm nay'));
     void openVerse() => pushPage(context, const WeeklyVerseScreen());
@@ -376,21 +438,24 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
           subtitle: due.isEmpty ? 'Không có thẻ đến hạn' : '${due.length} thẻ đến hạn',
           onTap: openReview,
         ),
-        TapCard(
-          emoji: '📖',
-          compact: true,
-          title: 'Câu Lời Chúa của tuần',
-          subtitle: verseLes?.verse?.ref ?? '',
-          onTap: openVerse,
-        ),
-        TapCard(
-            emoji: '⏱️',
+        if (hasVerse)
+          TapCard(
+            emoji: '📖',
             compact: true,
-            title: 'Chơi nhanh 60 giây',
-            subtitle: 'Kỷ lục: ${QuickPlayScreen.best} câu',
-            onTap: openPlay),
-        TapCard(
-            emoji: '🔀', compact: true, title: 'Ôn trộn bài', subtitle: 'Xen kẽ câu của nhiều bài', onTap: openMixed),
+            title: 'Câu Lời Chúa của tuần',
+            subtitle: verseLes.verse?.ref ?? '',
+            onTap: openVerse,
+          ),
+        if (playable)
+          TapCard(
+              emoji: '⏱️',
+              compact: true,
+              title: 'Chơi nhanh 60 giây',
+              subtitle: 'Kỷ lục: ${QuickPlayScreen.best} câu',
+              onTap: openPlay),
+        if (playable)
+          TapCard(
+              emoji: '🔀', compact: true, title: 'Ôn trộn bài', subtitle: 'Xen kẽ câu của nhiều bài', onTap: openMixed),
         TapCard(
           emoji: '⛪',
           compact: true,
@@ -398,7 +463,7 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
           subtitle: 'Mười Điều Răn trên lộ trình nhà thờ',
           onTap: () => pushPage(context, const MemoryPalaceScreen()),
         ),
-        if (evening)
+        if (bedtime)
           TapCard(
               emoji: '🌙',
               compact: true,
@@ -419,21 +484,23 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
         badge: due.isEmpty ? null : (g.isKid ? '⭐' : '${due.length}'),
         onTap: openReview,
       ),
-      SquareTile(
-        emoji: '📖',
-        title: g.isKid ? 'Lời Chúa' : 'Lời Chúa của tuần',
-        subtitle: verseLes?.verse?.ref,
-        color: const Color(0xFFE9B949),
-        onTap: openVerse,
-      ),
-      SquareTile(
-        emoji: g.isKid ? '🎈' : '⏱️',
-        title: g.isKid ? 'Đố vui' : 'Chơi nhanh 60s',
-        subtitle: g.isKid ? 'Thong thả' : 'Kỷ lục: ${QuickPlayScreen.best}',
-        color: const Color(0xFFF2A65A),
-        onTap: openPlay,
-      ),
-      if (!g.isKid)
+      if (hasVerse)
+        SquareTile(
+          emoji: '📖',
+          title: g.isKid ? 'Lời Chúa' : 'Lời Chúa của tuần',
+          subtitle: verseLes.verse?.ref,
+          color: const Color(0xFFE9B949),
+          onTap: openVerse,
+        ),
+      if (playable)
+        SquareTile(
+          emoji: g.isKid ? '🎈' : '⏱️',
+          title: g.isKid ? 'Đố vui' : 'Chơi nhanh 60s',
+          subtitle: g.isKid ? 'Thong thả' : 'Kỷ lục: ${QuickPlayScreen.best}',
+          color: const Color(0xFFF2A65A),
+          onTap: openPlay,
+        ),
+      if (!g.isKid && playable)
         SquareTile(
           emoji: '🔀',
           title: 'Ôn trộn bài',
@@ -441,7 +508,7 @@ class _LearnHubScreenState extends State<LearnHubScreen> {
           color: const Color(0xFF7A5CFA),
           onTap: openMixed,
         ),
-      if (evening)
+      if (bedtime)
         SquareTile(
           emoji: '🌙',
           title: '3 thẻ trước giờ ngủ',
@@ -562,7 +629,14 @@ class _LessonRow extends StatelessWidget {
               if (current)
                 Text('Đang học', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.primary))
               else if (lesson.qa.isNotEmpty)
-                Text('${lesson.qa.length} câu hỏi', style: Theme.of(context).textTheme.labelSmall),
+                Text('${lesson.qa.length} câu hỏi', style: Theme.of(context).textTheme.labelSmall)
+              else if (lesson.isReview || lesson.scriptureRef.isNotEmpty)
+                Text(
+                    [if (lesson.isReview) '🎉 Ôn & cử hành', if (lesson.scriptureRef.isNotEmpty) '📖 ${lesson.scriptureRef}']
+                        .join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall),
             ]),
           ),
           Icon(Icons.chevron_right_rounded, color: scheme.primary),

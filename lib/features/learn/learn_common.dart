@@ -137,18 +137,95 @@ extension AgeUi on AgeGroup {
 
 const levelOrder = ['cap1', 'cap2', 'cap3', 'tuyenhua'];
 
-String levelEmoji(Level l) => l.id == 'tuyenhua' ? '🕯️' : l.ageGroup.emoji;
+String levelEmoji(Level l) => switch (l.program) {
+      'tuyenhua' => '🕯️',
+      'honNhan' => '💍',
+      _ => l.ageGroup.emoji,
+    };
 
 String levelName(Level l) => l.title.contains(l.short) ? l.title : '${l.short} · ${l.title}';
 
+/// Thứ tự chung của mọi cấp: Hồng Ân → Tuyên hứa → Hiệp Thông HT1…HT12 → Hôn Nhân.
+int levelSortKey(Level l) {
+  final i = levelOrder.indexOf(l.id);
+  if (i >= 0) return i;
+  final m = RegExp(r'^ht(\d+)$').firstMatch(l.id);
+  if (m != null) return 10 + int.parse(m.group(1)!);
+  return l.program == 'honNhan' ? 50 : 99;
+}
+
+/// Các cấp có hỏi–đáp dành cho thiếu nhi (trò chơi, Rung Chuông Vàng) — không gồm Giáo lý Hôn Nhân
+/// và các năm Hiệp Thông chưa có hỏi–đáp.
 List<Level> get orderedLevels {
-  final all = [...Content.i.levels];
-  all.sort((a, b) {
-    final ia = levelOrder.indexOf(a.id), ib = levelOrder.indexOf(b.id);
-    return (ia < 0 ? 99 : ia).compareTo(ib < 0 ? 99 : ib);
-  });
+  final all = Content.i.levels.where((l) => l.hasQa && l.program != 'honNhan').toList();
+  all.sort((a, b) => levelSortKey(a).compareTo(levelSortKey(b)));
   return all;
 }
+
+String programLabel(String program) => switch (program) {
+      'hiepThong' => 'Hiệp Thông',
+      'honNhan' => 'Hôn Nhân',
+      'tuyenhua' => 'Tuyên hứa',
+      _ => 'Hồng Ân',
+    };
+
+/// Một nhóm cấp để chọn (vd. "Thiếu nhi I · 7–9 tuổi" gồm HT1–HT3).
+class LevelGroup {
+  final String title;
+  final String subtitle;
+  final List<Level> levels;
+  const LevelGroup(this.title, this.subtitle, this.levels);
+}
+
+/// Giai đoạn của một năm Hiệp Thông ("Thiếu nhi I" trong "Thiếu nhi I · Năm 1").
+String levelStage(Level l) => l.title.contains(' · ') ? l.title.split(' · ').first : l.title;
+
+/// Các cấp của một chương trình, nhóm để hiển thị (Hiệp Thông: theo giai đoạn).
+List<LevelGroup> levelGroups(String program) {
+  final lv = [...Content.i.levelsFor(program)]..sort((a, b) => levelSortKey(a).compareTo(levelSortKey(b)));
+  if (lv.isEmpty) return const [];
+  if (program != 'hiepThong') return [LevelGroup(programLabel(program), '', lv)];
+  final out = <LevelGroup>[];
+  for (final l in lv) {
+    final stage = levelStage(l);
+    if (out.isEmpty || out.last.title != stage) {
+      out.add(LevelGroup(stage, '', [l]));
+    } else {
+      out.last.levels.add(l);
+    }
+  }
+  return [
+    for (final g in out)
+      LevelGroup(g.title, _agesSpan(g.levels), g.levels),
+  ];
+}
+
+String _agesSpan(List<Level> levels) {
+  final ages = [
+    for (final l in levels)
+      if (RegExp(r'^(\d+)').firstMatch(l.ages) case final m?) int.parse(m.group(1)!),
+  ];
+  if (ages.isEmpty) return '';
+  ages.sort();
+  return ages.first == ages.last ? '${ages.first} tuổi' : '${ages.first}–${ages.last} tuổi';
+}
+
+/// Cấp gợi ý theo chương trình và lứa tuổi (Hiệp Thông: năm đầu của giai đoạn tương ứng).
+String defaultLevelFor(String program, AgeGroup g) {
+  if (program == 'hiepThong') {
+    final want = switch (g) {
+      AgeGroup.chienCon => 'ht1',
+      AgeGroup.chungNhan => 'ht4',
+      AgeGroup.monDe => 'ht7',
+    };
+    if (Content.i.level(want) != null) return want;
+  }
+  if (program == 'honNhan' && Content.i.level('honnhan') != null) return 'honnhan';
+  return g.defaultLevelId;
+}
+
+/// Các bài có thể dùng cho trò chơi / thẻ (có hỏi–đáp hoặc văn bản câu Lời Chúa).
+List<Lesson> memoLessons(Iterable<Lesson> lessons) => lessons.where((l) => l.hasMemoContent).toList();
 
 /// Đổi cấp đang học của hồ sơ (vd. 🔥 chuyển sang ngân hàng Tuyên hứa).
 void switchLevel(String levelId) {
@@ -156,6 +233,9 @@ void switchLevel(String levelId) {
   final lv = Content.i.level(levelId);
   if (p == null || lv == null) return;
   p.levelId = levelId;
+  // Hồ sơ ghi chương trình Hồng Ân / Hiệp Thông theo cấp đang học (Hôn Nhân giữ nguyên).
+  if (lv.program == 'hiepThong') p.program = 'hiepThong';
+  if (lv.program == 'hongAn' || lv.program == 'tuyenhua') p.program = 'hongAn';
   final done = AppState.i.progress.lessonsDone;
   final next = lv.lessons.firstWhere((l) => !done.contains(l.id), orElse: () => lv.lessons.first);
   p.currentLessonId = next.id;
@@ -419,15 +499,22 @@ class SearchIndex {
   SearchIndex._();
   static final SearchIndex i = SearchIndex._();
   List<Level>? _src;
+  bool? _adult;
   final List<_Doc> _docs = [];
 
   void _ensure() {
-    if (identical(_src, Content.i.levels) && _docs.isNotEmpty) return;
+    // Nội dung Giáo lý Hôn Nhân (người lớn) chỉ hiện trong kết quả khi hồ sơ đang học cấp này.
+    final adult = AppState.i.level?.program == 'honNhan';
+    if (identical(_src, Content.i.levels) && _adult == adult && _docs.isNotEmpty) return;
     _src = Content.i.levels;
+    _adult = adult;
     _docs.clear();
     for (final lv in Content.i.levels) {
+      if (lv.program == 'honNhan' && !adult) continue;
       for (final les in lv.lessons) {
-        _docs.add(_Doc(HitKind.lesson, les.label, '${lv.short} · ${les.title}', lessonId: les.id));
+        _docs.add(_Doc(HitKind.lesson, les.label,
+            '${lv.short} · ${les.title}${les.scriptureRef.isEmpty ? '' : ' · ${les.scriptureRef}'}',
+            lessonId: les.id));
         final v = les.verse;
         if (v != null && v.text.isNotEmpty) {
           _docs.add(_Doc(HitKind.verse, '${v.ref} · ${lv.short}', v.text, lessonId: les.id));

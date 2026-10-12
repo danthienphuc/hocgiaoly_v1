@@ -40,10 +40,27 @@ class Lesson {
   final int num;
   final int part;
   final String title;
+
+  /// Câu Lời Chúa nguyên văn đầu bài; null khi nguồn chỉ có ký hiệu (vd. bộ Hiệp Thông) — xem [scriptureRef].
   final Verse? verse;
   final List<QA> qa;
   final String? practice;
   final String? homework;
+
+  /// 'lesson' (bài thường) | 'review' (bài ôn / cử hành — bộ Hiệp Thông).
+  final String kind;
+
+  /// "Gợi ý suy nghĩ" (Giáo lý Hôn Nhân) — mỗi phần tử một câu, nguyên văn.
+  final List<String> reflect;
+
+  /// Lời cầu nguyện riêng của bài (Giáo lý Hôn Nhân), nguyên văn.
+  final String? prayer;
+
+  /// Ghi chú cho giáo lý viên về điểm khả nghi của tài liệu nguồn.
+  final String? note;
+
+  /// Ký hiệu đoạn Kinh Thánh của bài — có cả khi không có văn bản câu Lời Chúa (bộ Hiệp Thông).
+  final String scriptureRef;
   const Lesson({
     required this.id,
     required this.levelId,
@@ -54,20 +71,46 @@ class Lesson {
     required this.qa,
     this.practice,
     this.homework,
+    this.kind = 'lesson',
+    this.reflect = const [],
+    this.prayer,
+    this.note,
+    this.scriptureRef = '',
   });
-  factory Lesson.fromJson(String levelId, Map<String, dynamic> j) => Lesson(
-        id: j['id'],
-        levelId: levelId,
-        num: j['num'] ?? 0,
-        part: j['part'] ?? 0,
-        title: j['title'] ?? '',
-        verse: j['verse'] == null ? null : Verse.fromJson(Map<String, dynamic>.from(j['verse'])),
-        qa: _list(j['qa'], QA.fromJson),
-        practice: j['practice'],
-        homework: j['homework'],
-      );
+  factory Lesson.fromJson(String levelId, Map<String, dynamic> j) {
+    final v = j['verse'] == null ? null : Verse.fromJson(Map<String, dynamic>.from(j['verse']));
+    String? opt(dynamic x) => x is String && x.trim().isNotEmpty ? x : null;
+    return Lesson(
+      id: j['id'],
+      levelId: levelId,
+      num: j['num'] ?? 0,
+      part: j['part'] ?? 0,
+      title: j['title'] ?? '',
+      // Câu Lời Chúa không có văn bản (chỉ có ký hiệu) không được coi là câu Lời Chúa để học thuộc / hiển thị.
+      verse: v == null || v.text.trim().isEmpty ? null : v,
+      qa: _list(j['qa'], QA.fromJson),
+      practice: j['practice'],
+      homework: j['homework'],
+      kind: opt(j['kind']) ?? 'lesson',
+      reflect: _strings(j['reflect']),
+      prayer: opt(j['prayer']),
+      note: opt(j['note']),
+      scriptureRef: v?.ref ?? '',
+    );
+  }
 
   String get label => num == 0 ? title : 'Bài $num · $title';
+
+  /// Bài ôn tập / cử hành (in HOA trong bảng chương trình Hiệp Thông).
+  bool get isReview => kind == 'review';
+
+  bool get hasQa => qa.isNotEmpty;
+
+  /// Có văn bản câu Lời Chúa để đọc / học thuộc.
+  bool get hasVerseText => verse != null && verse!.text.isNotEmpty;
+
+  /// Có gì để ôn / chơi (hỏi–đáp hoặc câu Lời Chúa có văn bản).
+  bool get hasMemoContent => hasQa || hasVerseText;
 }
 
 class LessonPart {
@@ -85,6 +128,9 @@ class Level {
   final String goal;
   final List<LessonPart> parts;
   final List<Lesson> lessons;
+
+  /// Chương trình: 'hongAn' (cap1–3) | 'tuyenhua' | 'hiepThong' (ht1–ht12) | 'honNhan'.
+  final String program;
   const Level({
     required this.id,
     required this.title,
@@ -94,6 +140,7 @@ class Level {
     required this.goal,
     required this.parts,
     required this.lessons,
+    this.program = 'hongAn',
   });
   factory Level.fromJson(Map<String, dynamic> j) {
     final id = j['id'] as String;
@@ -106,10 +153,25 @@ class Level {
       goal: j['goal'] ?? '',
       parts: _list(j['parts'], (p) => LessonPart(p['num'] ?? 0, p['title'] ?? '')),
       lessons: _list(j['lessons'], (l) => Lesson.fromJson(id, l)),
+      program: j['program'] as String? ?? programOfLevelId(id),
     );
   }
 
   List<Lesson> lessonsInPart(int part) => lessons.where((l) => l.part == part).toList();
+
+  /// Cấp có hỏi–đáp (dùng được cho trò chơi, thẻ, Rung Chuông Vàng).
+  bool get hasQa => lessons.any((l) => l.qa.isNotEmpty);
+
+  /// Cấp có văn bản câu Lời Chúa.
+  bool get hasVerseText => lessons.any((l) => l.hasVerseText);
+
+  /// Chương trình suy từ id cấp (cho dữ liệu cũ chưa có trường "program").
+  static String programOfLevelId(String id) {
+    if (RegExp(r'^ht\d+$').hasMatch(id)) return 'hiepThong';
+    if (id == 'tuyenhua') return 'tuyenhua';
+    if (id == 'honnhan') return 'honNhan';
+    return 'hongAn';
+  }
 }
 
 class Prayer {

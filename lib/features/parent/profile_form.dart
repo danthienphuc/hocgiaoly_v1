@@ -101,7 +101,10 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
   }
 
   List<(String, String)> get _levels {
-    final ls = Content.i.levels;
+    final ls = [
+      ...Content.i.levelsFor(_program),
+      if (_group == AgeGroup.monDe) ...Content.i.levelsFor('honNhan'),
+    ];
     if (ls.isNotEmpty) return [for (final l in ls) (l.id, '${l.short} · ${l.title}')];
     return const [
       ('cap1', 'Cấp I · Đến Bàn Tiệc Thánh'),
@@ -349,7 +352,14 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
               ButtonSegment(value: 'hiepThong', label: Text('Hiệp Thông')),
             ],
             selected: {_program},
-            onSelectionChanged: (s) => setState(() => _program = s.first),
+            onSelectionChanged: (s) => setState(() {
+              _program = s.first;
+              // Giữ cấp nếu còn thuộc chương trình mới; nếu không thì chọn cấp mặc định theo lứa tuổi.
+              if (!_levels.any((l) => l.$1 == _levelId)) {
+                final ht = {AgeGroup.chienCon: 'ht1', AgeGroup.chungNhan: 'ht4', AgeGroup.monDe: 'ht7'}[_group]!;
+                _levelId = _program == 'hiepThong' && Content.i.level(ht) != null ? ht : _group.defaultLevelId;
+              }
+            }),
           ),
         ),
         const SizedBox(height: 12),

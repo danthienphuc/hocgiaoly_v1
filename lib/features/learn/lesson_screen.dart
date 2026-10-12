@@ -1,5 +1,7 @@
 // Màn bài học theo cấu trúc giáo án 5 bước (#2): Lời Chúa → Bài học hỏi–đáp (#5 che đáp án / đọc to)
 // → Cầu nguyện → Sinh hoạt → Quyết tâm sống. Có "Đố trước khi học" (#76) và liên kết xoắn ốc (#3).
+// Bài chưa có hỏi–đáp (khung Hiệp Thông) bỏ bước hỏi–đáp, không có đố/thẻ: chỉ đọc đoạn Kinh Thánh theo
+// ký hiệu, cầu nguyện, sinh hoạt và quyết tâm chung. Bài Hôn Nhân có thêm "Gợi ý suy nghĩ" và lời cầu nguyện riêng.
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -102,8 +104,11 @@ class _LessonScreenState extends State<LessonScreen> {
     final g = AppState.i.group;
     final done = les != null && AppState.i.progress.lessonsDone.contains(les.id);
     final showPre = les != null && !g.isKid && les.qa.length >= 2 && !done && widget.initialStep == 0;
-    _steps = [if (showPre) _Step.pre, _Step.word, _Step.qa, _Step.pray, _Step.activity, _Step.live];
-    _page = showPre ? 0 : widget.initialStep.clamp(0, _steps.length - 1);
+    final withQa = les == null || les.qa.isNotEmpty;
+    _steps = [if (showPre) _Step.pre, _Step.word, if (withQa) _Step.qa, _Step.pray, _Step.activity, _Step.live];
+    const base = [_Step.word, _Step.qa, _Step.pray, _Step.activity, _Step.live];
+    final wanted = base[widget.initialStep.clamp(0, base.length - 1)];
+    _page = showPre ? 0 : max(0, _steps.indexOf(wanted));
     _pages = PageController(initialPage: _page);
     if (les != null && les.qa.isNotEmpty) {
       final r = Random(les.id.hashCode);
@@ -341,7 +346,20 @@ class _LessonScreenState extends State<LessonScreen> {
       else
         const GuideSays('Đọc chậm câu Lời Chúa. Dừng lại ở chữ chạm đến bạn.'),
       const SizedBox(height: 16),
-      if (v == null || v.text.isEmpty)
+      if (les.isReview) ...[
+        _infoCard(
+            context,
+            '🎉',
+            g.isTeen ? 'Bài ôn tập & cử hành' : 'Bài ôn và cử hành',
+            g.isTeen
+                ? 'Nhìn lại các bài vừa học, cùng lớp hoặc gia đình dâng lời cảm tạ Chúa.'
+                : 'Hôm nay mình cùng nhìn lại các bài vừa học và hát mừng, cảm ơn Chúa nhé!',
+            Theme.of(context).colorScheme.secondary),
+        const SizedBox(height: 12),
+      ],
+      if ((v == null || v.text.isEmpty) && les.scriptureRef.isNotEmpty)
+        _readingCard(context, les, g)
+      else if (v == null || v.text.isEmpty)
         const EmptyHint(emoji: '📖', text: 'Bài này không có câu Lời Chúa riêng.')
       else ...[
         Stack(clipBehavior: Clip.none, children: [
@@ -382,8 +400,79 @@ class _LessonScreenState extends State<LessonScreen> {
             child: Center(child: Text('🌻 Đã thuộc câu Lời Chúa này')),
           ),
       ],
+      if (les.note != null) ...[
+        const SizedBox(height: 16),
+        _infoCard(context, '📝', 'Ghi chú cho giáo lý viên', les.note!, Theme.of(context).colorScheme.outline,
+            small: true),
+      ],
     ];
   }
+
+  /// Bài chỉ có ký hiệu Kinh Thánh (bộ Hiệp Thông): mời mở Kinh Thánh đọc cùng người lớn.
+  Widget _readingCard(BuildContext context, Lesson les, AgeGroup g) {
+    final ref = les.scriptureRef;
+    final c = Theme.of(context).colorScheme.tertiary;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ask = g.isTeen
+        ? 'Mở Kinh Thánh, đọc chậm đoạn $ref. Dừng lại ở câu chạm đến bạn.'
+        : 'Mở Kinh Thánh đọc đoạn $ref cùng bố mẹ hoặc giáo lý viên.';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppSpace.radius),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? [Color.lerp(const Color(0xFF221D30), c, .25)!, const Color(0xFF221D30)]
+              : [Color.lerp(AppColors.cream, c, .14)!, AppColors.cream],
+        ),
+        border: Border.all(color: c.withValues(alpha: .3)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Text('📖', style: TextStyle(fontSize: 18)),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text('Đoạn Lời Chúa của bài',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Color.lerp(c, Colors.black, dark ? 0 : .25))),
+          ),
+          SpeakButton(ask, size: 40),
+        ]),
+        const SizedBox(height: 8),
+        Text(ref,
+            style: TextStyle(
+                fontFamily: scriptureFont,
+                fontSize: 26,
+                fontWeight: FontWeight.w700,
+                height: 1.25,
+                color: dark ? Colors.white : AppColors.ink)),
+        const SizedBox(height: 8),
+        Text(ask, style: TextStyle(fontSize: g.readingSize - 2, height: 1.45)),
+      ]),
+    );
+  }
+
+  Widget _infoCard(BuildContext context, String emoji, String title, String text, Color c, {bool small = false}) =>
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: c.withValues(alpha: .08),
+          borderRadius: BorderRadius.circular(AppSpace.radiusSm),
+          border: Border.all(color: c.withValues(alpha: .25)),
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(emoji, style: TextStyle(fontSize: small ? 18 : 22)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: small ? Theme.of(context).textTheme.labelLarge : Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 4),
+              Text(text, style: small ? Theme.of(context).textTheme.bodySmall : Theme.of(context).textTheme.bodyMedium),
+            ]),
+          ),
+        ]),
+      );
 
   // ───────────── Bước 2: Bài học hỏi–đáp (#5) ─────────────
 
@@ -422,6 +511,25 @@ class _LessonScreenState extends State<LessonScreen> {
             outlined: true,
             onPressed: () => pushPage(
                 context, ReviewCardsScreen(cardIds: lessonCardIds(les), limit: 0, title: 'Thẻ · ${les.title}'))),
+      if (les.reflect.isNotEmpty) ...[
+        SectionTitle('Gợi ý suy nghĩ', emoji: g.isTeen ? null : '💭'),
+        for (var i = 0; i < les.reflect.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+              decoration: BoxDecoration(
+                color: scheme.secondaryContainer.withValues(alpha: .45),
+                borderRadius: BorderRadius.circular(AppSpace.radiusSm),
+              ),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${i + 1}.', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(width: 8),
+                Expanded(child: Text(les.reflect[i], style: TextStyle(fontSize: g.readingSize - 2, height: 1.45))),
+              ]),
+            ),
+          ),
+      ],
       for (final extra in Hooks.lessonExtras) extra(context, les),
       if (links.isNotEmpty) ...[
         SectionTitle(g.isTeen ? 'Bài này ở cấp khác' : 'Bài này ở cấp khác', emoji: '🌀'),
@@ -534,8 +642,12 @@ class _LessonScreenState extends State<LessonScreen> {
   // ───────────── Bước 3: Cầu nguyện ─────────────
 
   List<Widget> _pray(BuildContext context, Lesson les, AgeGroup g) {
-    final pid = suggestPrayerId(les);
-    final p = Content.i.prayer(pid);
+    // Bài có lời cầu nguyện riêng (Giáo lý Hôn Nhân) dùng chính lời ấy; bài khác gợi ý một kinh theo chủ đề.
+    final own = les.prayer;
+    final pid = own != null ? 'Lời nguyện · ${les.label}' : suggestPrayerId(les);
+    final p = own != null
+        ? Prayer(id: pid, title: 'Lời cầu nguyện của bài', text: own, level: les.levelId)
+        : Content.i.prayer(pid);
     final prayed = AppState.i.todayLog.prayed.contains(pid);
     return [
       Center(
@@ -593,7 +705,9 @@ class _LessonScreenState extends State<LessonScreen> {
   // ───────────── Bước 4: Sinh hoạt ─────────────
 
   List<Widget> _activity(BuildContext context, Lesson les, AgeGroup g) {
-    final firstCard = les.verse != null ? verseId(les) : (les.qa.isEmpty ? null : les.qa.first.id);
+    if (!les.hasMemoContent) return _freeActivity(context, les, g);
+    final firstCard = les.hasVerseText ? verseId(les) : (les.qa.isEmpty ? null : les.qa.first.id);
+    final cards = lessonCardIds(les);
     return [
       GuideSays(g.isKid
           ? 'Mình chơi một chút với bài này nhé!'
@@ -609,19 +723,19 @@ class _LessonScreenState extends State<LessonScreen> {
           color: const Color(0xFFF2A65A),
           onTap: () => pushPage(context, QuickPlayScreen(lessonId: les.id)),
         ),
-        SquareTile(
-          emoji: '🃏',
-          title: 'Thẻ lật',
-          subtitle: '${lessonCardIds(les).length} thẻ',
-          color: const Color(0xFF3E8ED0),
-          onTap: () =>
-              pushPage(context, ReviewCardsScreen(cardIds: lessonCardIds(les), limit: 0, title: 'Thẻ · ${les.title}')),
-        ),
+        if (cards.isNotEmpty)
+          SquareTile(
+            emoji: '🃏',
+            title: 'Thẻ lật',
+            subtitle: '${cards.length} thẻ',
+            color: const Color(0xFF3E8ED0),
+            onTap: () => pushPage(context, ReviewCardsScreen(cardIds: cards, limit: 0, title: 'Thẻ · ${les.title}')),
+          ),
         if (firstCard != null)
           SquareTile(
             emoji: '🌗',
             title: 'Chữ mờ dần',
-            subtitle: les.verse != null ? 'Câu Lời Chúa' : 'Câu hỏi đầu',
+            subtitle: les.hasVerseText ? 'Câu Lời Chúa' : 'Câu hỏi đầu',
             color: const Color(0xFF7A5CFA),
             onTap: () => pushPage(context, MemorizeScreen(itemId: firstCard)),
           ),
@@ -638,6 +752,37 @@ class _LessonScreenState extends State<LessonScreen> {
             onTap: () => pushPage(context, TeachParentsScreen(lessonId: les.id)),
           ),
       ]),
+    ];
+  }
+
+  /// Bài chưa có hỏi–đáp: gợi ý sinh hoạt chung (không đố, không thẻ).
+  List<Widget> _freeActivity(BuildContext context, Lesson les, AgeGroup g) {
+    final ref = les.scriptureRef;
+    final ideas = switch (g) {
+      AgeGroup.chienCon => [
+          ('🗣️', 'Kể lại cho bố mẹ', ref.isEmpty ? 'Con kể lại điều con vừa học.' : 'Con kể lại đoạn $ref bằng lời của con.'),
+          ('🖍️', 'Vẽ một bức tranh', 'Con vẽ điều con thích nhất trong bài hôm nay.'),
+          ('🎵', 'Hát mừng Chúa', 'Cả nhà hát một bài hát về Chúa mà con thích.'),
+        ],
+      AgeGroup.chungNhan => [
+          ('🗣️', 'Kể lại', ref.isEmpty ? 'Con kể lại bài học cho một người trong nhà.' : 'Con kể lại đoạn $ref cho một người trong nhà.'),
+          ('✏️', 'Một câu nhớ đời', 'Con chép một câu con thích nhất trong đoạn Lời Chúa vào sổ.'),
+          ('🎭', 'Đóng vai', 'Cùng anh chị em đóng lại câu chuyện trong bài.'),
+        ],
+      AgeGroup.monDe => [
+          ('💬', 'Chia sẻ', 'Kể cho một người bạn hoặc bố mẹ điều bạn rút ra từ bài.'),
+          ('✍️', 'Viết lời nguyện', ref.isEmpty ? 'Viết một lời nguyện ngắn từ bài học.' : 'Viết một lời nguyện ngắn từ đoạn $ref.'),
+          ('🎧', 'Tìm một bài hát', 'Tìm một bài thánh ca hợp với chủ đề bài và nghe chậm một lần.'),
+        ],
+    };
+    return [
+      GuideSays(g.isTeen ? 'Chọn một cách để sống lại bài học.' : 'Mình chọn một việc vui để nhớ bài này nhé!'),
+      const SizedBox(height: 14),
+      for (final (emoji, title, text) in ideas)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: TapCard(emoji: emoji, title: title, subtitle: text, compact: true),
+        ),
     ];
   }
 

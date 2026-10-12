@@ -3,6 +3,7 @@
  "levels": [
   {
    "id": "cap1",
+   "program": "hongAn",
    "title": "Đến Bàn Tiệc Thánh",
    "short": "Cấp I",
    "ageGroup": "chienCon",
@@ -332,8 +333,11 @@
      "id": "cap1_b09",
      "num": 9,
      "part": 1,
-     "title": "HỘI THÁNH TRONG CHƯƠNG TRÌNH CỨU ĐỘ CỦA THIÊN CHÚA “ Người lập Nhóm Mười hai, để các ông ở với Người và để Người sai các ông đi rao giảng, với quyền trừ quỷ” (Mc 3,14-15)",
-     "verse": null,
+     "title": "Hội thánh trong chương trình cứu độ của Thiên Chúa",
+     "verse": {
+      "text": "Người lập Nhóm Mười hai, để các ông ở với Người và để Người sai các ông đi rao giảng, với quyền trừ quỷ",
+      "ref": "Mc 3,14-15"
+     },
      "qa": [
       {
        "id": "cap1_b09_q1",
@@ -517,8 +521,11 @@
      "id": "cap1_b14",
      "num": 14,
      "part": 2,
-     "title": "CON NGƯỜI LÀ HÌNH ẢNH THIÊN CHÚA ”Anh em phải để Thánh Thần đổi mới tâm trí anh em, và phải mặc lấy con người mới, là con người đã được sáng tạo theo hình ảnh Thiên Chúa để thật sự sống công chính và thánh thiện”",
-     "verse": null,
+     "title": "Con người là hình ảnh Thiên Chúa",
+     "verse": {
+      "text": "Anh em phải để Thánh Thần đổi mới tâm trí anh em, và phải mặc lấy con người mới, là con người đã được sáng tạo theo hình ảnh Thiên Chúa để thật sự sống công chính và thánh thiện",
+      "ref": "Ep 4,23"
+     },
      "qa": [
       {
        "id": "cap1_b14_q1",
@@ -1428,6 +1435,7 @@
   },
   {
    "id": "cap2",
+   "program": "hongAn",
    "title": "Lớn Lên Trong Chúa Thánh Thần",
    "short": "Cấp II",
    "ageGroup": "chungNhan",
@@ -1929,8 +1937,11 @@
      "id": "cap2_b13",
      "num": 13,
      "part": 1,
-     "title": "TỔ CHỨC HỘI THÁNH Người hỏi lần thứ ba: “Này anh Si-mon, con ông Gio-an, anh có yêu mến Thầy không?”. Ông Phê-rô buồn vì Người hỏi tới ba lần: “Anh có yêu mến Thầy không?”. Ông đáp: “Thưa Thầy, Thầy biết rõ mọi sự; Thầy biết con yêu mến Thầy”. Đức Giê-su bảo: “Hãy chăm sóc chiên của Thầy”",
-     "verse": null,
+     "title": "Tổ chức Hội Thánh",
+     "verse": {
+      "text": "Người hỏi lần thứ ba:“Này anh Si-mon, con ông Gio-an, anh có yêu mến Thầy không?”. Ông Phê-rô buồn vì Người hỏi tới ba lần:“Anh có yêu mến Thầy không?”. Ông đáp:“Thưa Thầy, Thầy biết rõ mọi sự; Thầy biết con yêu mến Thầy”. Đức Giê-su bảo:“Hãy chăm sóc chiên của Thầy",
+      "ref": "Ga 21,17"
+     },
      "qa": [
       {
        "id": "cap2_b13_q1",
@@ -2022,8 +2033,11 @@
      "id": "cap2_b15",
      "num": 15,
      "part": 1,
-     "title": "ĐỨC MA-RI-A: MẸ CHÚA GIÊ-SUVÀ MẸ HỘI THÁNH Sứ thần vào nhà Trinh nữ và nói: “Mừng vui lên, hỡi Đấng đầy ân sủng, Đức Chúa ở cùng Bà” (Lc 1,28)",
-     "verse": null,
+     "title": "Đức Maria, Mẹ Chúa Giêsu và Mẹ Hội Thánh",
+     "verse": {
+      "text": "Sứ thần vào nhà Trinh nữ và nói: “Mừng vui lên, hỡi Đấng đầy ân sủng, Đức Chúa ở cùng Bà",
+      "ref": "Lc 1,28"
+     },
      "qa": [
       {
        "id": "cap2_b15_q1",
@@ -2337,8 +2351,11 @@
      "id": "cap2_b23",
      "num": 23,
      "part": 2,
-     "title": "Điều răn 3: THÁNH HOÁ NGÀY CHÚA NHẬT Vào chiều ngày ấy, ngày thứ nhất trong tuần, … Đức Giê-su đến, đứng giữa các ông và nói: “Bình an cho anh em!” Nói xong, Người cho các ông xem tay và cạnh sườn. Các môn đệ vui mừng vì được thấy Chúa” (Ga 20,19-20)",
-     "verse": null,
+     "title": "Điều răn 3: Thánh hoá ngày Chúa nhật",
+     "verse": {
+      "text": "Vào chiều ngày ấy, ngày thứ nhất trong tuần, … Đức Giê-su đến, đứng giữa các ông và nói:“Bình an cho anh em!” Nói xong, Người cho các ông xem tay và cạnh sườn. Các môn đệ vui mừng vì được thấy Chúa",
+      "ref": "Ga 20,19-20"
+     },
      "qa": [
       {
        "id": "cap2_b23_q1",
@@ -2622,8 +2639,11 @@
      "id": "cap2_b31",
      "num": 31,
      "part": 3,
-     "title": "BÍ TÍCH Hôm ấy là ngày bế mạc tuần lễ Lều, và là ngày long trọng nhất. Đức Giê-su đứng trong Đền thờ và lớn tiếng nói rằng: Ai khát, hãy đến với tôi, ai tin vào tôi, hãy đến mà uống” (Ga 7,37-38)",
-     "verse": null,
+     "title": "Bí tích",
+     "verse": {
+      "text": "Hôm ấy là ngày bế mạc tuần lễ Lều, và là ngày long trọng nhất. Đức Giê-su đứng trong Đền thờ và lớn tiếng nói rằng: Ai khát, hãy đến với tôi, ai tin vào tôi, hãy đến mà uống",
+      "ref": "Ga 7,37-38"
+     },
      "qa": [
       {
        "id": "cap2_b31_q1",
@@ -2831,9 +2851,9 @@
       },
       {
        "id": "cap2_b36_q4",
-       "q": "Ta phải tôn kính ảnh tượng thế nào cho hợp với điều răn thứ nhất? GLCG.382)",
+       "q": "Ta phải tôn kính ảnh tượng thế nào cho hợp với điều răn thứ nhất?",
        "a": "Vì Con Thiên Chúa đã mặc lấy xác phàm hữu hình, nên ta có thể dùng ảnh tượng để hướng lòng về Thiên Chúa cũng như để tôn kính và noi gương các thánh.",
-       "ref": ""
+       "ref": "GLCG.382"
       }
      ]
     },
@@ -3039,6 +3059,7 @@
   },
   {
    "id": "cap3",
+   "program": "hongAn",
    "title": "Sống Đạo",
    "short": "Cấp III",
    "ageGroup": "monDe",
@@ -3287,7 +3308,7 @@
       {
        "id": "cap3_b05_q9",
        "q": "Những điều phải tin được tóm lược trong kinh nào?",
-       "a": "Những điều phải tin được tóm lược trongkinh Tin Kính.",
+       "a": "Những điều phải tin được tóm lược trong kinh Tin Kính.",
        "ref": "GLCG.28"
       }
      ]
@@ -4103,7 +4124,7 @@
       {
        "id": "cap3_b22_q5",
        "q": "Các Giờ kinh Phụng vụ là gì?",
-       "a": "Các Giờ kinh Phụng vụ là việc thánh hiến mọi thời khắc bằng lời kinh của Hội thánh để ngợi khen Thiên Chúa. CÁC BÍ TÍCH KHAI TÂM",
+       "a": "Các Giờ kinh Phụng vụ là việc thánh hiến mọi thời khắc bằng lời kinh của Hội thánh để ngợi khen Thiên Chúa.",
        "ref": "GLCG.202"
       }
      ]
@@ -4178,8 +4199,11 @@
      "id": "cap3_b24",
      "num": 24,
      "part": 2,
-     "title": "BÍ TÍCH THÁNH THỂ và THÁNH LỄ Người cầm lấy bánh, dâng lời tạ ơn, bẻ ra, trao cho các ông và nói: “Đây là mình Thầy, hiến tế vì anh em. Anh em hãy làm việc này mà tưởng nhớ đến Thầy” (Lc 22,19)",
-     "verse": null,
+     "title": "Bí tích Thánh Thể và Thánh lễ",
+     "verse": {
+      "text": "Người cầm lấy bánh, dâng lời tạ ơn, bẻ ra, trao cho các ông và nói:“Đây là mình Thầy, hiến tế vì anh em. Anh em hãy làm việc này mà tưởng nhớ đến Thầy",
+      "ref": "Lc 22,19"
+     },
      "qa": [
       {
        "id": "cap3_b24_q1",
@@ -4208,7 +4232,7 @@
       {
        "id": "cap3_b24_q5",
        "q": "Hội thánh dâng thánh lễ vì những ý nào?",
-       "a": "Hội thánh dâng thánh lễ vì những ý này:\n– Một là để cảm tạ và ngợi khen Chúa Cha vì các ơn huệ Người ban cho loài người.\n– Hai là để tưởng niệm Hy tế của Chúa Ki-tô và Thân thể Người là Hội thánh.\n– Ba là để đền bù tội lỗi của người sống, người chết, đồng thời xin Thiên Chúa ban cho ta những ơn lành hồn xác.\n– Bốn là để các tín hữu được hiệp nhất với nhau trong Chúa Ki-tô và được kết hợp với phụng vụ trên trời. CÁC BÍ TÍCH CHỮA LÀNH",
+       "a": "Hội thánh dâng thánh lễ vì những ý này:\n– Một là để cảm tạ và ngợi khen Chúa Cha vì các ơn huệ Người ban cho loài người.\n– Hai là để tưởng niệm Hy tế của Chúa Ki-tô và Thân thể Người là Hội thánh.\n– Ba là để đền bù tội lỗi của người sống, người chết, đồng thời xin Thiên Chúa ban cho ta những ơn lành hồn xác.\n– Bốn là để các tín hữu được hiệp nhất với nhau trong Chúa Ki-tô và được kết hợp với phụng vụ trên trời.",
        "ref": "GLCG.230"
       }
      ]
@@ -4217,8 +4241,11 @@
      "id": "cap3_b25",
      "num": 25,
      "part": 2,
-     "title": "BÍ TÍCH HÒA GIẢI Đức Giê-su bắt đầu rao giảng và nói rằng: “Anh em hãy sám hối vì Nước Trời đã gần đến” (Mt 4,17)",
-     "verse": null,
+     "title": "Bí tích Hòa giải",
+     "verse": {
+      "text": "Đức Giê-su bắt đầu rao giảng và nói rằng:“Anh em hãy sám hối vì Nước Trời đã gần đến",
+      "ref": "Mt 4,17"
+     },
      "qa": [
       {
        "id": "cap3_b25_q1",
@@ -4306,9 +4333,9 @@
       },
       {
        "id": "cap3_b26_q7",
-       "q": "Người coi sóc bệnh nhân có những bổn phận nào?GLCG.260)",
-       "a": "Phải lấy lòng bác ái săn sóc phần xác, lấy đức tin an ủi, khuyên bảo bệnh nhân vui lòng chịu đau đớn để kết hợp với cuộc khổ nạn của Chúa Giê-su, và khi cơn bệnh trở nên trầm trọng thì phải báo tin cho Cha xứ và giúp bệnh nhân dọn mình lãnh nhận các Bí tích. CÁC BÍ TÍCH PHỤC VỤ CỘNG ĐOÀN",
-       "ref": ""
+       "q": "Người coi sóc bệnh nhân có những bổn phận nào?",
+       "a": "Phải lấy lòng bác ái săn sóc phần xác, lấy đức tin an ủi, khuyên bảo bệnh nhân vui lòng chịu đau đớn để kết hợp với cuộc khổ nạn của Chúa Giê-su, và khi cơn bệnh trở nên trầm trọng thì phải báo tin cho Cha xứ và giúp bệnh nhân dọn mình lãnh nhận các Bí tích.",
+       "ref": "GLCG.260"
       }
      ]
     },
@@ -4385,7 +4412,7 @@
       {
        "id": "cap3_b28_q3",
        "q": "Cha mẹ có bổn phận nào đối với ơn gọi của con cái?",
-       "a": "Cha mẹ phải cổ võ, nuôi dưỡng và tạo điều kiện cho con cái sẵn sàng đáp lại tiếng Chúa gọi. CÁC CỬ HÀNH PHỤNG VỤ KHÁC",
+       "a": "Cha mẹ phải cổ võ, nuôi dưỡng và tạo điều kiện cho con cái sẵn sàng đáp lại tiếng Chúa gọi.",
        "ref": "GLCG.281"
       }
      ]
@@ -5027,7 +5054,7 @@
       {
        "id": "cap3_b42_q7",
        "q": "Người tín hữu góp phần xây dựng Hội thánh cách nào?",
-       "a": "Bằng cách sống thánh thiện, tham gia và đóng góp cho các hoạt động của Hội thánh, nhất là trong việc Truyền giáo.  1. MẾN CHÚA",
+       "a": "Bằng cách sống thánh thiện, tham gia và đóng góp cho các hoạt động của Hội thánh, nhất là trong việc Truyền giáo. ",
        "ref": "GLCG.367"
       }
      ]
@@ -5132,8 +5159,11 @@
      "id": "cap3_b45",
      "num": 45,
      "part": 3,
-     "title": "Điều răn 3: THÁNH HOÁ NGÀY CHÚA NHẬT Sau ngày Sa-bát, khi ngày thứ nhất trong tuần vừa ló rạng, bà Ma-ri-a Mac-đa-la và một bà khác cũng tên là Ma-ri-a, đi viếng mộ… Thiên thần lên tiếng bảo các phụ nữ: “Tôi biết các bà tìm Đức Giê-su, Đấng bị đóng đanh. Người không có ở đây, vì Người đã chỗi dậy như Người đã nói” (Mt 28,1.5-6)",
-     "verse": null,
+     "title": "Điều răn 03: Thánh hóa ngày Chúa nhật",
+     "verse": {
+      "text": "Sau ngày Sa-bát, khi ngày thứ nhất trong tuần vừa ló rạng, bà Ma-ri-a Mac-đa-la và một bà khác cũng tên là Ma-ri-a, đi viếng mộ… Thiên thần lên tiếng bảo các phụ nữ:“Tôi biết các bà tìm Đức Giê-su, Đấng bị đóng đanh. Người không có ở đây, vì Người đã chỗi dậy như Người đã nói",
+      "ref": "Mt 28,1.5-6"
+     },
      "qa": [
       {
        "id": "cap3_b45_q1",
@@ -5162,7 +5192,7 @@
       {
        "id": "cap3_b45_q5",
        "q": "Luật buộc nghỉ ngày Chúa nhật có mang ý nghĩa xã hội nào không?",
-       "a": "Luật này là một đóng góp quí báu cho sinh hoạt tinh thần của xã hội loài người, vì giúp mọi người có thÌ giờ để nghỉ ngơi và chăm lo đời sống gia đình, văn hóa, xã hội và tôn giáo.  2. YÊU NGƯỜI",
+       "a": "Luật này là một đóng góp quí báu cho sinh hoạt tinh thần của xã hội loài người, vì giúp mọi người có thì giờ để nghỉ ngơi và chăm lo đời sống gia đình, văn hóa, xã hội và tôn giáo. ",
        "ref": "GLCG.392"
       }
      ]
@@ -5279,7 +5309,7 @@
      "id": "cap3_b48",
      "num": 48,
      "part": 3,
-     "title": "Điều răn 06: Không làm sự",
+     "title": "Điều răn 06: Không làm sự dâm ô",
      "verse": {
       "text": "Anh em hãy tránh xa tội gian dâm. Mọi tội người ta phạm đều ở ngoài thân xác mình, còn kẻ gian dâm thì phạm đến chính thân xác mình. Hay anh em lại chẳng biết rằng thân xác anh em là Đền Thờ của Thánh Thần sao?",
       "ref": "1 Cr 6,18-19"
@@ -5609,6 +5639,7 @@
   },
   {
    "id": "tuyenhua",
+   "program": "tuyenhua",
    "title": "Tuyên hứa Vào Đời",
    "short": "Tuyên hứa",
    "ageGroup": "monDe",
@@ -5990,6 +6021,3790 @@
        "ref": ""
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "ht1",
+   "program": "hiepThong",
+   "title": "Thiếu nhi I · Năm 1",
+   "short": "HT1",
+   "ageGroup": "chienCon",
+   "ages": "7 tuổi",
+   "goal": "Chúa Giêsu muốn con đến với Chúa",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht1_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Chúa Giêsu muốn con đến với Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 10,13-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Chúa Giêsu tỏ cho con biết về Cha của Ngài",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 10,21-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Chúa Cha dựng nên trời đất và biển khơi",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,6-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Chúa Cha dựng nên Mặt Trời và Mặt Trăng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,14-18"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Chúa Cha dựng nên chim trời và cá biển",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,20-23"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Chúa Cha cho cây lớn lên và sinh hoa kết trái",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,11-13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Thiên Chúa dựng nên trời đất muôn vật",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 19(18),2-5a"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Chúa Cha cho con được làm người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,7"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Chúa Cha cho con biết suy nghĩ và yêu thương",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,26-27.31"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Chúa Cha ban cho con biết làm việc",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,15"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Chúa Cha cho con làm chủ Trái Đất",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,28"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Chúa cho con làm người, con cảm ơn Chúa!",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 8,2.4-10; 9,2"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Chúa Cha ban Chúa Giêsu cho chúng ta",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 3,16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Chúa Giêsu sinh ra ở Bê-lem",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,1-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Chúa Giêsu lớn lên ở Na-da-rét",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,41-52"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Chúa Giêsu yêu mến Chúa Cha hết lòng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,32-39"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Chúa Giêsu yêu thương hết mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 2,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Lạy Chúa Giêsu, con yêu mến Chúa!",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 18,2"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Chúa Giêsu là Mục Tử nhân lành",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 10,11-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Chúa Giêsu chịu chết trên thập giá vì yêu thương con",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 23,33-34.44-46"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Chúa Giêsu sống lại",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 20,19-23"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Chúa Giêsu ban Thánh Thần cho con",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 14,16-17.26"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Chúa Thánh Thần giúp con trở nên người con ngoan của Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,1-4"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht1_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Con chúc tụng Chúa luôn!",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "2 Cr 13,13"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht2",
+   "program": "hiepThong",
+   "title": "Thiếu nhi I · Năm 2",
+   "short": "HT2",
+   "ageGroup": "chienCon",
+   "ages": "8 tuổi",
+   "goal": "Chúa Giêsu mời con ở lại với Chúa",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht2_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Chúa Giêsu mời con ở lại với Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 1,35-39"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Chúa Giêsu cầu nguyện với Chúa Cha",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,32-39"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Chúa Giêsu tỏ cho con biết Chúa Cha dựng nên trời đất muôn vật",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 10,21-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Chúa Giêsu tỏ cho con biết Chúa Cha dựng nên con người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 10,1-9"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Chúa Giêsu tỏ cho con biết Chúa Cha yêu thương hết mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,43-48"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Chúa Giêsu tỏ cho con biết Chúa Cha chăm sóc hết mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 6,25-33"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Con cảm ơn Chúa Giêsu đã tỏ cho con biết Chúa Cha",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 125"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Chúa Giêsu được các Nhà Chiêm Tinh viếng thăm",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 2,22-32"
+     },
+     "qa": [],
+     "note": "Nguồn ghi tên bài này trùng với bài 9 và ký hiệu “Mt 2,22-32” (Mt 2 chỉ có 23 câu; có lẽ là Lc 2,22-32). Giáo lý viên cần xác minh."
+    },
+    {
+     "id": "ht2_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Chúa Giêsu được các Nhà Chiêm Tinh viếng thăm",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 2,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Chúa Giêsu được tiến dâng trong Đền Thờ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,23-32"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Chúa Giêsu ở lại trong Đền Thờ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,41-50"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Con yêu mến Chúa Giêsu, Đấng Cứu Độ con",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,1-52 & Mt 2,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Chúa Giêsu chịu phép Rửa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,9-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Chúa Giêsu kêu gọi các môn đệ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,16-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Chúa Giêsu dự tiệc cưới Ca-na",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 2,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Chúa Giêsu chữa lành người mù",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 10,46-52"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Chúa Giêsu tha thứ cho người tội lỗi",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 7,36-50"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Con ở lại trong tình yêu của Chúa",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Ga 15,9-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Chúa Giêsu bị chống đối",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 3,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Chúa Giêsu hiến mạng sống vì con",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 27,45-54"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Chúa Giêsu sống lại vinh hiển",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 21,1-14"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Chúa Giêsu ban Thánh Thần của Ngài cho con",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 16,7.13-14"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Chúa Thánh Thần làm cho con trở nên con Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 8,15-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht2_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Chúa đã tạo dựng, cứu chuộc và thánh hóa con",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 136"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht3",
+   "program": "hiepThong",
+   "title": "Thiếu nhi I · Năm 3",
+   "short": "HT3",
+   "ageGroup": "chienCon",
+   "ages": "9 tuổi",
+   "goal": "Con đến và ở lại với Chúa Giêsu",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht3_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Con sống theo gương Chúa Giêsu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 17,1-5"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Con yêu mến Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 22,34-40"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Con yêu mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 14,13-21"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Con thảo kính cha mẹ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,51-52"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Con tôn trọng và bảo vệ sự sống",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 10,7-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Con tôn trọng thân thể",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 6,19-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Con tôn trọng của cải Chúa ban",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Mt 25,14-30"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Con sống thành thật",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 18,33-40"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Con làm mất lòng Chúa khi không sống như Chúa dạy",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 15,1-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Con hối hận và xin Chúa thứ tha",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 15,20-24"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Con thú nhận tội lỗi",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 19,1-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Con đón nhận lòng thương xót và ơn tha thứ của Thiên Chúa",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Ga 8,3-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Chúa Giêsu cho con được tham dự vào Tiệc Thánh của Ngài",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 22,14-16.19-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Trong Thánh lễ, con tạ ơn Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 11,23-26"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Con dâng lễ với cộng đoàn",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,42.46-47"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Chúa Giêsu sống với chúng ta trong Thánh lễ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 24,13-35"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Chúa Giêsu ban Lời Chúa cho chúng ta",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 24,25-27"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Chúng ta đón nhận Lời Chúa",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Lc 11,27-28"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Chúng ta dâng lên Chúa bánh và rượu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 6,5-13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Chúa Giêsu dâng mình làm của lễ tạ ơn Chúa Cha",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 26,26-28"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Chúa Giêsu ban Mình và Máu Ngài cho chúng ta",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 6,53-58"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Nhờ Chúa Giêsu, chúng ta dâng mình làm của lễ tạ ơn Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cl 3,16b-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Chúng ta nên một với nhau nhờ kết hợp với Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 10,16-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht3_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Chúng ta được sai đi để mời gọi mọi người vào dự tiệc Nước Trời",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Lc 24,13-20.25-32"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht4",
+   "program": "hiepThong",
+   "title": "Thiếu nhi II · Năm 4",
+   "short": "HT4",
+   "ageGroup": "chungNhan",
+   "ages": "10 tuổi",
+   "goal": "Chúng ta là Dân Thiên Chúa",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht4_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Thiên Chúa muốn cứu độ mọi người nên chuẩn bị cho Ngài một dân",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Is 66,18b-21"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Áp-ra-ham làm cha của dân được tuyển chọn",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 12,1-5 và 17,1-8"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Thiên Chúa thử luyện lòng tin của ông Áp-ra-ham",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 22,1-14"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Thiên Chúa ban phúc lành cho ông I-xa-ác",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 26,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Gia-cóp để làm tổ phụ của 12 chi tộc Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 28,10-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Giu-se để cứu dân Ít-ra-en khỏi nạn đói",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 37,3-11; 45,3-7"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Thiên Chúa là Chúa của các Tổ phụ",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 105,5-6.8-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Thiên Chúa sai ông Mô-sê đi giải thoát dân Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Xh 3,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Thiên Chúa giải thoát dân Ít-ra-en ra khỏi Ai Cập",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Xh 12; 14,15-31"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Thiên Chúa ban Giao ước cho dân Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Xh 19,1-8"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Giô-suê để đưa dân Ít-ra-en vào Đất Hứa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Gs 1,1-2.5b-7; 6,6-16.20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Thiên Chúa là Đấng Cứu Độ chúng ta",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 18; Xh 14,15-31; Gs 1,1-12.6,16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Thiên Chúa ban cho ông Sam-sôn sức mạnh để cứu dân khỏi tay người Phi-li-tinh",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Tl 16,22-31"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Sa-mu-en để giúp dân quay về với Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Sm 3,1-10.19; 7,2-15"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Sa-un làm vua dân Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Sm 10,17-24"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Đa-vít làm vua để thống nhất vương quốc Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Sm 16,1b.5b-13; 2 Sm 5,1-3"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Thiên Chúa ban cho vua Sa-lô-môn sự khôn ngoan để cai trị dân Ít-ra-en",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 V 3,16-28"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Thiên Chúa là Mục Tử chăn dắt chúng ta",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 22(23)"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Ê-li-a làm ngôn sứ để làm chứng về Thiên Chúa duy nhất",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 V 18,20-39"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông I-sai-a làm ngôn sứ để loan báo Đấng Cứu Độ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Is 6,6-8; Is 9,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Giê-rê-mi-a để loan báo một Giao ước mới",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Gr 1,4-10; 31,31-34"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Ê-đê-ki-en làm ngôn sứ để củng cố niềm hy vọng cho dân bị lưu đày",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ed 3,1-4; 36,24-26"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Thiên Chúa chọn ông Gioan Tẩy Giả để chuẩn bị một dân sẵn sàng đón Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 1,8-25.3,1-18"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht4_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Chúng ta vui mừng vì luôn có Chúa đồng hành",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Xp 3,14-17"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht5",
+   "program": "hiepThong",
+   "title": "Thiếu nhi II · Năm 5",
+   "short": "HT5",
+   "ageGroup": "chungNhan",
+   "ages": "11 tuổi",
+   "goal": "Chúng ta là môn đệ Chúa Giêsu",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht5_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Chúa Giêsu rao giảng Nước Trời",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,14-15"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Chúa Giêsu quy tụ mọi người trong Nước Trời",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 4,23-25"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Chúa Giêsu giảng về Tám mối phúc thật",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,1-12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Chúa Giêsu kêu gọi các môn đệ và hình thành nhóm mười hai",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 3,13-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Chúa Giêsu huấn luyện các Tông đồ và sai các ông đi rao giảng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 6,6b-13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Chúa Giêsu đặt ông Phê-rô làm thủ lãnh các Tông đồ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 16,15-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Chúng ta tin và đón nhận Chúa Giêsu",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Ga 3,16-18"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Chúa Giêsu ban cho các Tông đồ điều răn mới",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 13,34-35"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Chúa Giêsu lập Bí tích Thánh Thể",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 22,14-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Chúa Giêsu chết trên Thánh giá",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 19,28-37"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Chúa Giêsu ban Thánh Thần của Ngài cho các Tông đồ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 20,19-23"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Chúng ta hạnh phúc được sống trong gia đình của Thiên Chúa",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Mt 28,16-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Các Tông đồ được tràn đầy Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Các Tông đồ mạnh dạn rao giảng Tin Mừng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,14a.22-24.36-38.41"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Các Tông đồ làm nhiều dấu lạ điềm thiêng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 5,12-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Các Tông đồ can đảm làm chứng cho Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 5,27-33"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Các Tông đồ đặt tay và ban Thánh Thần cho dân Sa-ma-ri",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 8,14-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Chúng ta yêu mến và vâng phục các vị lãnh đạo trong Hội Thánh",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Ga 13,20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Cộng đoàn tín hữu đầu tiên",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,42-47"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Các tín hữu chuyên cần nghe các Tông đồ giảng dạy",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,42a"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Các tín hữu siêng năng tham dự lễ bẻ bánh và cầu nguyện không ngừng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,42b.46"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Các tín hữu hợp nhất với nhau và để mọi sự là của chung",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,44"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Các tín hữu đầu tiên làm chứng cho Tin Mừng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,47"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht5_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Chúng ta yêu mến và hiệp nhất với mọi người trong Hội Thánh",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 33,2.12"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht6",
+   "program": "hiepThong",
+   "title": "Thiếu nhi II · Năm 6",
+   "short": "HT6",
+   "ageGroup": "chungNhan",
+   "ages": "12 tuổi",
+   "goal": "Chúng ta là chứng nhân Tin Mừng",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [],
+   "lessons": [
+    {
+     "id": "ht6_b01",
+     "num": 1,
+     "part": 0,
+     "title": "Chúng ta được làm con Thiên Chúa nhờ Bí tích Rửa tội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 3,21-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b02",
+     "num": 2,
+     "part": 0,
+     "title": "Chúng ta được tháp nhập vào Đức Kitô nhờ Bí tích Rửa tội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 4,14-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b03",
+     "num": 3,
+     "part": 0,
+     "title": "Chúng ta được tháp nhập vào Hội Thánh nhờ Bí tích Rửa tội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 12,12-13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b04",
+     "num": 4,
+     "part": 0,
+     "title": "Chúng ta sống trọn vẹn ơn làm con Thiên Chúa nhờ Bí tích Thêm sức",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 8,14-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b05",
+     "num": 5,
+     "part": 0,
+     "title": "Chúng ta được gắn bó mật thiết hơn với Chúa Giêsu nhờ Bí tích Thêm sức",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Pr 2,4-5.9-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b06",
+     "num": 6,
+     "part": 0,
+     "title": "Chúng ta được gắn bó mật thiết hơn với Hội Thánh nhờ Bí tích Thêm sức",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 12,4-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b07",
+     "num": 7,
+     "part": 0,
+     "title": "Chúng ta lãnh nhận Bí tích Thêm sức",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Cv 19,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b08",
+     "num": 8,
+     "part": 0,
+     "title": "Chúng ta sống trong Giáo xứ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,13-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b09",
+     "num": 9,
+     "part": 0,
+     "title": "Chúng ta sống trong Giáo phận",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 21,15-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b10",
+     "num": 10,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh tại Việt Nam",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 28,18-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b11",
+     "num": 11,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh toàn cầu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 16,16-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b12",
+     "num": 12,
+     "part": 0,
+     "title": "Chúng ta yêu mến và gắn bó với Hội Thánh",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 121"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b13",
+     "num": 13,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh hiệp nhất",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ep 4,1b-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b14",
+     "num": 14,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh duy nhất",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ep 4,15-16; 1 Pr 3,8-9"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b15",
+     "num": 15,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh thánh thiện",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,43-48"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b16",
+     "num": 16,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh Công giáo",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 10,14-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b17",
+     "num": 17,
+     "part": 0,
+     "title": "Chúng ta sống trong Hội Thánh tông truyền",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 10,1.5-7.40"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b18",
+     "num": 18,
+     "part": 0,
+     "title": "Chúng ta hạnh phúc được sống trong Hội Thánh",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Tv 15"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b19",
+     "num": 19,
+     "part": 0,
+     "title": "Cùng với Hội Thánh, chúng ta thờ phượng Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 12,1-2"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b20",
+     "num": 20,
+     "part": 0,
+     "title": "Cùng với Hội Thánh, chúng ta sống và loan báo Tin Mừng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 9,16-19.22-23"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b21",
+     "num": 21,
+     "part": 0,
+     "title": "Cùng với Hội Thánh, chúng ta sống ơn gọi nên thánh và góp phần thánh hóa trần gian",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ep 4,22-25.32"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b22",
+     "num": 22,
+     "part": 0,
+     "title": "Cùng với Hội Thánh, chúng ta mừng kính các Thánh và cầu nguyện cho các linh hồn",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 12,12-13.22-27"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b23",
+     "num": 23,
+     "part": 0,
+     "title": "Cùng với Hội Thánh, chúng ta mong đợi ngày Chúa lại đến",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Pr 4,7-11"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht6_b24",
+     "num": 24,
+     "part": 0,
+     "title": "Chúng ta tôn kính và yêu mến Mẹ Maria",
+     "kind": "review",
+     "verse": {
+      "text": "",
+      "ref": "Ga 19,26-27"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht7",
+   "program": "hiepThong",
+   "title": "Thiếu niên I · Năm 7",
+   "short": "HT7",
+   "ageGroup": "monDe",
+   "ages": "13 tuổi",
+   "goal": "",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Phúc được làm người"
+    },
+    {
+     "num": 2,
+     "title": "Phúc được làm con Chúa"
+    },
+    {
+     "num": 3,
+     "title": "Sống mỗi phúc làm người và làm con Chúa"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht7_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được sống trong một thế giới kỳ diệu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,1-25"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc được làm người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,26-27; 2,6-7"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc được làm người nam hay người nữ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,27; 2,18-25"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc được làm người cai quản muôn vật muôn loài",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,19-20a; 1,28-31"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc được làm con Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 8,14-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc được làm môn đệ của Chúa Giêsu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 3,13-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc được là đền thờ của Chúa Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1Cr 6,19-20"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc được là dân riêng của Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Pr 2,9-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc cho người hiền lành và khiêm nhường",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 11,29"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc cho người biết chấp nhận chính mình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 15,9-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc cho người biết tín thác vào Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Tv 62,2-3.6-9"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht7_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc cho người biết đón nhận anh chị em",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 10,25-37"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht8",
+   "program": "hiepThong",
+   "title": "Thiếu niên I · Năm 8",
+   "short": "HT8",
+   "ageGroup": "monDe",
+   "ages": "14 tuổi",
+   "goal": "",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Phúc được sống với người thân cận"
+    },
+    {
+     "num": 2,
+     "title": "Phúc được sống với Chúa"
+    },
+    {
+     "num": 3,
+     "title": "Sống mỗi phúc được hiệp thông với tha nhân"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht8_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được sống với cha mẹ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ep 6,1-4; x. Lc 2,51"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc được sống với anh chị em trong gia đình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 45,1-5"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc được sống với thầy cô",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cn 7,1-3"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc được sống với bạn bè",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Hc 6,5-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc được sống tình con thảo với Chúa Cha",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 18,16-33"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc được sống tình bạn với Chúa Giêsu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 15,12-15; x. Lc 24,13-33"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc được sống với Chúa Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Gl 5,16-17.25"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc được sống với anh chị em trong Giáo hội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ep 4,2-8.11-13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc cho người biết cần đến người khác",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1 Cr 12,12-27; x. Ga 21,15-23"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc cho người biết tôn trọng mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Gal 4,6-7"
+     },
+     "qa": [],
+     "note": "Ký hiệu “Gal 4,6-7” viết khác thường (thường là Gl) và trùng ký hiệu HT9 bài 4. Giáo lý viên cần xác minh."
+    },
+    {
+     "id": "ht8_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc cho người biết yêu thương mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,43-48"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht8_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc cho người biết phục vụ mọi người",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 10,42-45; x. Ga 13,12-15"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht9",
+   "program": "hiepThong",
+   "title": "Thiếu niên I · Năm 9",
+   "short": "HT9",
+   "ageGroup": "monDe",
+   "ages": "15 tuổi",
+   "goal": "",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Phúc được là người tự do"
+    },
+    {
+     "num": 2,
+     "title": "Phúc được sống trong sự tự do của người con Thiên Chúa"
+    },
+    {
+     "num": 3,
+     "title": "Sống mỗi phúc được là người tự do"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht9_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được là người tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,15-17; Hc 15,14"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc cho người biết chọn và làm điều thiện",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 3,1-7"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc cho người biết hoàn thiện bản thân",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 3,13-19 / x. Tv 119,1-8"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc cho người biết tôn trọng lề luật",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,17; Gl 4,6-7"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc cho người được Thiên Chúa giải thoát",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Xh 3,7-11; Đnl 30,15-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc cho người được Chúa Giêsu ban tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Gl 5,13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc cho người được tự do nhờ sống theo Thần Khí",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 8,14-16; x. Rm 8,5-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc cho người được tự do nhờ sự nâng đỡ của Giáo hội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 12,1-2; Ga 8,31-32.36"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc cho người biết sống theo lương tâm ngay thẳng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "2 Cr 1,12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc cho người biết vâng phục với sự tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Pl 2,6-8; Ga 4,34"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc cho người biết yêu thương với sự tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Rm 12,9-15; x. Ga 15,13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht9_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc cho người biết phục vụ với sự tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 13,12-15"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht10",
+   "program": "hiepThong",
+   "title": "Thiếu niên II · Năm 10",
+   "short": "HT10",
+   "ageGroup": "monDe",
+   "ages": "16 tuổi",
+   "goal": "Phúc được biết Chúa Giêsu",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Nhờ Chúa Giêsu, lớn lên trong đời sống nhân bản"
+    },
+    {
+     "num": 2,
+     "title": "Nhờ Chúa Giêsu, lớn lên trong đời sống đức tin"
+    },
+    {
+     "num": 3,
+     "title": "Học với Chúa Giêsu, nghệ thuật sống đẹp"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht10_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được biết mình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 9, 1-7; Mt 5,14-16"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc được sống thật với mình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 7,1-2.10.25-30; Mt 5,13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc được sống hết mình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 12,49-50; 9,57-62"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc được vượt lên chính mình",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 10,11.18; 12,25"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc được yêu thương",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,7-8.19; Mt 10,28-31"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc được cứu độ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1Ga 4,9-10; Ga 19,31-37"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc được lớn lên trong niềm vui",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 20,19-23; Cv 5,34-41"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc được cộng tác vào công trình thánh hóa của Chúa Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 20,19-23; Ep 4,22-24"
+     },
+     "qa": [],
+     "note": "Bảng nguồn chép bài này trùng nguyên văn với HT12 bài 7 (cả tên bài lẫn ký hiệu) — có thể là lỗi chép bảng. Giáo lý viên cần xác minh."
+    },
+    {
+     "id": "ht10_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc cho người khôn ngoan",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "1Cr 1,22-25-30-31; Mt 25,1-13"
+     },
+     "qa": [],
+     "note": "Ký hiệu “1Cr 1,22-25-30-31” giữ nguyên như nguồn (có lẽ là 1Cr 1,22-25.30-31). Giáo lý viên cần xác minh."
+    },
+    {
+     "id": "ht10_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc cho người công bằng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 20,1-16; 22,15-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc cho người can đảm",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 26,36-46; Lc 23,33-46"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht10_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc cho người tiết độ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 8,1-11; Mt 11,28-30"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht11",
+   "program": "hiepThong",
+   "title": "Thiếu niên II · Năm 11",
+   "short": "HT11",
+   "ageGroup": "monDe",
+   "ages": "17 tuổi",
+   "goal": "Phúc được theo Chúa Giêsu",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Theo Chúa Giêsu trên con đường hoàn thiện"
+    },
+    {
+     "num": 2,
+     "title": "Theo Chúa Giêsu trên con đường nên thánh"
+    },
+    {
+     "num": 3,
+     "title": "Theo Chúa Giêsu trên con đường phục vụ"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht11_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được sống cho người khác",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,32-39; Mt 8,18-22"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc được hiểu biết người hơn được người hiểu biết",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 4,5-26.39; Lc 19,1-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc được yêu mến người hơn được người mến yêu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 10,17-22; Mc 12,28-34"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc được an ủi người hơn được người ủi an",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 6,34-44; Lc 7,11-17"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc được nên hoàn thiện như Cha trên trời",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Hs 11,1-9; Mt 5,43-48"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc được nên bạn tâm giao của Chúa Giêsu",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 15,12-17; 21,15-19"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc được nên thánh nhờ Chúa Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,1-6; Mt 5,1-12a"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc được nên thánh trong cộng đoàn",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Cv 2,42-47; 1Pr 2,1-5.9-10"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc được kêu gọi hiến dâng và phục vụ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 13,1-15; Rm 12,4-8"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc được hiến dâng và phục vụ trong đời sống hôn nhân",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 2,18-25; Mt 19,3-9"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc được hiến dâng và phục vụ trong đời sống tu sĩ",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 19,9-12; 1Cr 7,32-35"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht11_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc được hiến dâng và phục vụ trong đời sống linh mục",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 3,13-19; Ga 17,11b-19"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "ht12",
+   "program": "hiepThong",
+   "title": "Thiếu niên II · Năm 12",
+   "short": "HT12",
+   "ageGroup": "monDe",
+   "ages": "18 tuổi",
+   "goal": "Phúc được dấn thân với Chúa Giêsu",
+   "source": "bộ sách giáo lý hiệp thông.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Dấn thân với Chúa Giêsu trong công ăn việc làm"
+    },
+    {
+     "num": 2,
+     "title": "Cộng tác với Chúa Giêsu trong công trình cứu độ"
+    },
+    {
+     "num": 3,
+     "title": "Cộng tác với Chúa Giêsu xây dựng Nước Trời"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "ht12_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Phúc được làm việc để thực hiện giấc mơ trong cuộc đời",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,32-34; Lc 12,49-50"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Phúc được làm việc để nuôi sống bản thân và hoàn thiện nhân cách",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 2,41-52"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Phúc được làm việc để nuôi sống gia đình và tham gia vào đời sống xã hội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mc 1,9-11; Mc 6,1-6"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Phúc được chọn và làm nghề hợp với tính cách và khả năng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 25,14-30; Lc 12,48b"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b05",
+     "num": 5,
+     "part": 2,
+     "title": "Phúc được cộng tác vào công trình sáng tạo của Chúa Cha",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "St 1,28-30; 1 Cr 3,6-9"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b06",
+     "num": 6,
+     "part": 2,
+     "title": "Phúc được cộng tác vào công trình cứu độ của Đức Kitô",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 6,27; Mt 16,24-26"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b07",
+     "num": 7,
+     "part": 2,
+     "title": "Phúc được cộng tác vào công trình thánh hóa của Chúa Thánh Thần",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 20,19-23; Ep 4,22-24"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b08",
+     "num": 8,
+     "part": 2,
+     "title": "Phúc được cộng tác vào công cuộc xây dựng Nước Trời của Giáo Hội",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 5,13-16; Pr 3,15-17"
+     },
+     "qa": [],
+     "note": "Ký hiệu “Pr 3,15-17” giữ nguyên như nguồn (có lẽ là 1 Pr 3,15-17). Giáo lý viên cần xác minh."
+    },
+    {
+     "id": "ht12_b09",
+     "num": 9,
+     "part": 3,
+     "title": "Phúc được góp phần xây dựng một xã hội chân thật",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Ga 18,37; Ga 3,19-21"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b10",
+     "num": 10,
+     "part": 3,
+     "title": "Phúc được góp phần xây dựng một xã hội tự do",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Lc 4,16-22; Gl 5,13"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b11",
+     "num": 11,
+     "part": 3,
+     "title": "Phúc được góp phần xây dựng một xã hội công bằng",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 22,15-21; Mt 7,12"
+     },
+     "qa": []
+    },
+    {
+     "id": "ht12_b12",
+     "num": 12,
+     "part": 3,
+     "title": "Phúc được góp phần xây dựng một xã hội yêu thương",
+     "kind": "lesson",
+     "verse": {
+      "text": "",
+      "ref": "Mt 20,1-15; 1Ga 3,18"
+     },
+     "qa": []
+    }
+   ]
+  },
+  {
+   "id": "honnhan",
+   "program": "honNhan",
+   "title": "Giáo lý Hôn Nhân",
+   "short": "Hôn Nhân",
+   "ageGroup": "monDe",
+   "ages": "Người lớn · dự bị hôn nhân",
+   "goal": "Bí tích Hôn Phối",
+   "source": "GIÁO LÝ HÔN NHÂN.docx",
+   "parts": [
+    {
+     "num": 1,
+     "title": "Ơn gọi hôn nhân"
+    },
+    {
+     "num": 2,
+     "title": "Gia đình là Hội Thánh tại gia"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "honnhan_b01",
+     "num": 1,
+     "part": 1,
+     "title": "Ơn gọi hôn nhân trong chương trình của Thiên Chúa",
+     "kind": "lesson",
+     "verse": {
+      "text": "Từ ban đầu Tạo Hoá đã dựng nên con người có nam có nữ và Ngài đã phán: “Vì thế, người nam sẽ bỏ cha mẹ mà kết hợp với vợ mình, và cả hai sẽ nên một huyết nhục”",
+      "ref": "Mt 19,4-5"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b01_q1",
+       "q": "Hôn nhân là gì?",
+       "a": "Hôn nhân là giao ước ký kết giữa một người nam và một người nữ, với đầy đủ tự do ưng thuận và ý thức trách nhiệm, để trở thành vợ chồng.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b01_q2",
+       "q": "Ai đã lập nên hôn nhân?",
+       "a": "Chính Thiên Chúa đã lập nên hôn nhân khi dựng nên loài người có nam có nữ, và mời gọi họ sống yêu thương.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b01_q3",
+       "q": "Yếu tố căn bản của hôn nhân là gì?",
+       "a": "Yếu tố căn bản của hôn nhân chính là tình yêu vì Hôn nhân được thiết lập do tình yêu và mục đích cuối cùng của Hôn nhân cũng chính là tình yêu.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b01_q4",
+       "q": "Hôn nhân có những mục đích nào?",
+       "a": "Hôn nhân có hai mục đích này:\n- Một là yêu thương và giúp đỡ lẫn nhau.\n- Hai là cộng tác với Thiên Chúa trong việc sinh sản và giáo dục con cái.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Tình yêu có gì khác với sự thu hút giữa nam và nữ?",
+      "Tình yêu cần thiết cho hôn nhân như thế nào?",
+      "Có thể lấy một người đồng thời lại yêu một người khác được không? Tại sao?"
+     ],
+     "prayer": "Lạy Chúa, chúng con cảm tạ Chúa vì đã cho chúng con sinh ra làm người nam, người nữ, mang hình ảnh của Chúa. Chúa còn ban tặng cho từng người chúng con một trái tim muốn yêu và khao khát được yêu để chúng con có thể yêu Chúa và yêu nhau.\nXin dạy chúng con biết yêu thương như Chúa đã yêu thương chúng con để chúng con ngày càng trở nên giống hình ảnh Chúa là Tình yêu. Amen."
+    },
+    {
+     "id": "honnhan_b02",
+     "num": 2,
+     "part": 1,
+     "title": "Hôn nhân Công giáo",
+     "kind": "lesson",
+     "verse": {
+      "text": "Bởi thế, người ta lìa bỏ cha mẹ mình mà kết hợp với vợ mình và cả hai nên một thân xác. Mầu nhiệm này thật lớn lao, tôi muốn nói về Đức Kitô và Hội Thánh.",
+      "ref": "Ep 5,31-32"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b02_q1",
+       "q": "Hôn nhân Công giáo là gì?",
+       "a": "Hôn nhân Công giáo là bí tích Chúa Giêsu đã lập, để kết hợp hai người tín hữu, một nam một nữ, thành vợ chồng trước mặt Thiên Chúa và Hội Thánh, cùng ban ơn giúp họ sống xứng đáng ơn gọi của mình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b02_q2",
+       "q": "Hôn nhân Công giáo có những đặc tính nào?",
+       "a": "Hôn nhân Công giáo có hai đặc tính này:\n- Một là đơn nhất, nghĩa là một vợ một chồng.\n- Hai là bất khả phân ly, nghĩa là trung thành yêu thương nhau trọn đời.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b02_q3",
+       "q": "Bí tích Hôn phối ban cho vợ chồng những ơn nào?",
+       "a": "Bí tích Hôn phối ban ơn giúp các đôi vợ chồng yêu thương nhau, như Đức Kitô đã yêu thương Hội Thánh, kiện toàn tình yêu tự nhiên, củng cố sự hiệp nhất bất khả phân ly và thánh hoá họ trong đời sống siêu nhiên.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Khi nhìn vào tình yêu Đức Kitô dành cho Hội Thánh, anh chị học được điều gì cho tình yêu của anh chị?",
+      "Trung thành với nhau đến chết phải chăng là một thách đố?",
+      "Ân sủng bí tích Hôn phối mang lại điều gì cho đời sống hôn nhân?"
+     ],
+     "prayer": "Lạy Chúa Giêsu, Chúa đã yêu thương Hội Thánh đến độ đã hiến mình vì Hội Thánh để Hội Thánh được xinh đẹp lộng lẫy, thánh thiện tinh tuyền. Chúng con đang đứng trước ngưỡng cửa ơn gọi hôn nhân và gia đình, xin cho chúng con biết đến với Chúa, lắng nghe Lời Chúa, nhìn ngắm mẫu gương của Chúa, để học biết yêu thương như Chúa. Xin đổ Thánh Thần Tình yêu của Chúa xuống trên chúng con để chúng con có đủ can đảm bước theo con đường Chúa đang mời gọi chúng con. Amen."
+    },
+    {
+     "id": "honnhan_b03",
+     "num": 3,
+     "part": 1,
+     "title": "Giáo luật về Bí tích Hôn phối",
+     "kind": "lesson",
+     "verse": {
+      "text": "Sự gì Thiên Chúa đã kết hợp, loài người không được phân ly",
+      "ref": "Mc 10,9"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b03_q1",
+       "q": "Để Bí tích Hôn phối thành sự phải có những điều kiện nào?",
+       "a": "Phải có bốn điều kiện này:\n- Một là một nam một nữ đã rửa tội.\n- Hai là có tự do kết hôn, không bị ép buộc cũng không bị ngăn trở bởi luật tự nhiên hoặc luật Hội Thánh\n- Ba là phải bày tỏ sự ưng thuận kết hôn.\n- Bốn là cử hành theo thể thức của Hội Thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b03_q2",
+       "q": "Ngăn trở hôn phối là gì?",
+       "a": "Ngăn trở hôn phối là những hoàn cảnh hoặc trường hợp làm cho cuộc hôn phối không thành sự hoặc bất hợp pháp.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b03_q3",
+       "q": "Có bao nhiêu ngăn trở hôn phối?",
+       "a": "Có 12 ngăn trở sau đây:\n- Một là chưa đủ tuổi kết hôn\n- Hai là bất lực, không thể sinh hoạt vợ chồng.\n- Ba là còn bị ràng buộc bởi hôn phối trước.\n- Bốn là khác tôn giáo.\n- Năm là chức thánh.\n- Sáu là khấn dòng.\n- Bảy là bắt cóc.\n- Tám là tội mưu sát phối ngẫu.\n- Chín là có họ máu.\n- Mười là có họ kết bạn.\n- Mười một là công hạnh.\n- Mười hai là pháp tộc.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b03_q4",
+       "q": "Khi mắc ngăn trở thì phải làm gì?",
+       "a": "Phải xin phép chuẩn. Tuy nhiên, có những ngăn trở Hội Thánh cũng không thể miễn chuẩn được, đó là các trường hợp:\n- Một là bất lực,\n- Hai là còn bị ràng buộc bởi hôn phối trước.\n- Ba là có họ máu theo hàng dọc.\n- Bốn là có họ máu hai bậc theo hàng ngang.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b03_q5",
+       "q": "Vì sao sự ưng thuận kết hôn là yếu tố cần thiết làm nên hôn nhân?",
+       "a": "Vì sự ưng thuận này nối kết hai vợ chồng lại với nhau và được thể hiện trọn vẹn khi hai người “trở nên một xương một thịt”. Không một quyền hành nào của loài người có thể thay thế sự ưng thuận này. Thiếu sự tự do này, cuộc hôn nhân sẽ không thành.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b03_q6",
+       "q": "Những trường hợp nào thiếu sự tự do ưng thuận kết hôn?",
+       "a": "Những trường hợp sau đây:\n- Một là không có đủ trí khôn.\n- Hai là thiếu trầm trọng trí phán đoán về những quyền lợi và nghĩa vụ chính yếu của hôn nhân.\n- Ba là vì tâm thần không thể đảm nhận những nghĩa vụ chính yếu của hôn nhân.\n- Bốn là vô tri, không biết hôn nhân là gì.\n- Năm là lầm lẫn về người, hoặc về phẩm cách của người phối ngẫu.\n- Sáu là lường gạt.\n- Bảy là giả vờ ưng thuận, nhưng thực sự không muốn.\n- Tám là ưng thuận với điều kiện về tương lai.\n- Chín là ưng thuận vì bạo lực hoặc vì sợ hãi.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Vì sao Hội Thánh lại có những điều luật về Hôn nhân? Đâu là mục đích của những điều luật đó?",
+      "Vì sao trong việc lập gia đình, Hội Thánh nhấn mạnh khía cạnh tự do ưng thuận?",
+      "Phải chăng Hội Thánh có thể miễn chuẩn mọi ngăn trở hôn phối? Tại sao?"
+     ],
+     "prayer": "Lạy Chúa, chúng con cảm tạ Chúa, vì Chúa hằng yêu thương chúng con. Xưa kia Chúa đã ban lề luật cho dân Israel, để giúp họ sống trung thành với giao ước, xứng đáng là dân Chúa. Chúa đã mời gọi chúng con bước vào đời sống hôn nhân và gia đình, để làm chứng cho tình yêu của Chúa, và Chúa đã ban cho chúng con Hội Thánh, để hướng dẫn chúng con. Xin giúp chúng con biết nghe theo lời giáo huấn của Hội Thánh, để cùng nhau xây dựng một gia đình hạnh phúc như ý Chúa muốn. Amen."
+    },
+    {
+     "id": "honnhan_b04",
+     "num": 4,
+     "part": 1,
+     "title": "Hôn nhân khác tôn giáo",
+     "kind": "lesson",
+     "verse": {
+      "text": "Nếu anh em nào có vợ ngoại mà người đó thuận ở với mình, thì chớ rẫy vợ. Và người vợ nào có chồng ngoại mà người đó thuận ở với mình, thì đừng bỏ chồng. Vì chồng ngoại được thánh hóa nhờ vợ, và vợ ngoại được thánh hóa nhờ người chồng có đạo.",
+      "ref": "1 Cr 7, 12-14"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b04_q1",
+       "q": "Tôn giáo có vai trò nào trong đời sống hôn nhân và gia đình?",
+       "a": "Tôn giáo có một vai trò rất quan trọng trong đời sống hôn nhân và gia đình, vì ảnh hưởng đến lối suy nghĩ, cách xử sự và việc giáo dục con cái.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b04_q2",
+       "q": "Hội Thánh có cho phép chuẩn để kết hôn với người ngoài Công giáo không?",
+       "a": "Có, với những điều kiện sau đây:\n- Một là hai người phải hiểu biết và chấp nhận những mục đích và đặc tính của hôn nhân.\n- Hai là bên Công giáo phải cam kết giữ đức tin của mình, bảo đảm cho con cái được rửa tội và giáo dục trong Hội Thánh Công giáo.\n- Ba là phải cho bên không Công giáo biết rõ những điều ấy.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b04_q3",
+       "q": "Khi kết hôn với người khác đạo, người tín hữu có thể gặp những nguy hiểm nào?",
+       "a": "Người tín hữu có thể gặp những nguy hiểm này:\n- Một là dễ trở nên nguội lạnh và bỏ đạo.\n- Hai là gia đình thường xuyên bất đồng và dễ tan vỡ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b04_q4",
+       "q": "Nếu lập gia đình với người khác đạo, bên Công giáo cần phải sống thế nào?",
+       "a": "Nếu lập gia đình với người khác đạo, bên Công giáo cần phải sống tốt đạo và trở nên chứng nhân Tin mừng cho con cái và người bạn đời.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Vì sao Hội Thánh quan tâm đặc biệt đến những cuộc hôn nhân khác đạo?",
+      "Theo anh chị hôn nhân hỗn hợp đem đến những thuận lợi và bất lợi nào?",
+      "Anh chị có những người bạn nào lập gia đình với người khác đạo không? Kinh nghiệm của họ thế nào?"
+     ],
+     "prayer": "Lạy Chúa, chúng con tin thật rằng mọi người đều được tạo dựng nên giống hình ảnh Chúa. Chúa đã mời gọi chúng con bước vào cuộc sống hôn nhân và gia đình, xin giúp chúng con khao khát xây dựng gia đình chúng con theo thánh ý Chúa. Xin nâng đỡ và củng cố tình yêu đầy những giới hạn của chúng con. Chúng con cầu nguyện cách riêng cho những anh chị lập gia đình với người không cùng một đức tin với mình. Xin gửi Thánh Thần Tình yêu đến liên kết họ, giúp họ vượt qua những khác biệt để họ có thể trở thành không những là người bạn đời, mà còn là người bạn đạo của nhau. Amen"
+    },
+    {
+     "id": "honnhan_b05",
+     "num": 5,
+     "part": 1,
+     "title": "Các thủ tục và nghi lễ Hôn phối",
+     "kind": "lesson",
+     "verse": {
+      "text": "Ta hãy vui mừng hoan hỉ, hãy tôn vinh Chúa! Vì này đã đến rồi, tiệc cưới Chiên Con, và hiền thê của Ngài đã trang điểm sẵn sàng. Và nàng được mặc trúc bâu rạng ngời tinh sạch.",
+      "ref": "Kh 19,7-8"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b05_q1",
+       "q": "Khi quyết định tiến tới hôn nhân, đôi bạn cần làm những thủ tục nào?",
+       "a": "Khi quyết định tiến tới hôn nhân, đôi bạn cần trình cha xứ để làm những việc này:\n- Một là làm tờ khai hôn phối.\n- Hai là được hướng dẫn về giáo lý hôn nhân.\n- Ba là rao hôn phối.\n- Bốn là quyết định ngày cử hành hôn lễ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b05_q2",
+       "q": "Về mặt dân sự, cần làm thủ tục nào?",
+       "a": "Về mặt dân sự, cần đăng ký kết hôn tại Uỷ ban Nhân Dân Phường hoặc Xã nơi cư ngụ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b05_q3",
+       "q": "Vì sao Hội Thánh buộc các tín hữu cử hành hôn phối theo nghi thức của Hội Thánh?",
+       "a": "Hội Thánh buộc các tín hữu cử hành hôn phối theo nghi thức của Hội Thánh vì bốn lý do này:\n- Một là vì Bí tích Hôn phối là hành vi phụng vụ.\n- Hai là vì Hôn nhân là một bậc sống trong Hội Thánh.\n- Ba là vì cần phải có sự chắc chắn về sự kết hôn nên buộc phải có người làm chứng.\n- Bốn là vì việc công khai bày tỏ sự ưng thuận sẽ giúp hai vợ chồng sống chung thuỷ với nhau.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b05_q4",
+       "q": "Nghi thức bí tích hôn phối gồm mấy phần?",
+       "a": "Nghi thức Bí tích Hôn phối gồm ba phần:\n- Một là thẩm vấn đôi hôn phối về sự tự do, về việc yêu thương và tôn trọng nhau và về việc đón nhận con cái Chúa ban.\n- Hai là trao đổi lời thề hứa.\n- Ba là làm phép và trao nhẫn cưới.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Xin anh chị đọc và chia sẻ với nhau lời thề hứa mà anh chị sẽ trao đổi với nhau:\n“Tôi là T., nhận anh (em) T. làm chồng (vợ), và hứa giữ lòng chung thủy với anh (em), khi thịnh vượng cũng như lúc gian nan, khi ốm đau cũng như lúc mạnh khỏe, để yêu thương và tôn trọng anh (em) suốt đời tôi”.",
+      "Xin anh chị đọc lại lời cầu nguyện cho đôi tân hôn trong Thánh lễ (sau Kinh Lạy Cha). Hội Thánh cầu nguyện cho họ những gì? Anh chị sẽ cố gắng thực hiện những điều đó trong đời sống hôn nhân và gia đình của mình như thế nào?"
+     ],
+     "prayer": "Lạy Chúa, khi tạo dựng loài người có nam có nữ, Chúa đã muốn cho cả hai nên một. Xin Chúa thương tuôn đổ ơn phúc dồi dào trên các đôi vợ chồng, giúp họ sống trọn tình vẹn nghĩa với nhau và biết mở rộng tình yêu thương đến mọi người, để làm chứng cho tình yêu thương vô biên của Chúa. Amen."
+    },
+    {
+     "id": "honnhan_b06",
+     "num": 6,
+     "part": 1,
+     "title": "Sống thời kỳ đính hôn",
+     "kind": "lesson",
+     "verse": {
+      "text": "Đây là ý muốn của Thiên Chúa, là anh em nên thánh: anh em phải xa lánh hẳn tà dâm! Mỗi người trong anh em phải biết làm chủ bản thân mình, trong sự thánh thiện và danh dự. Đừng buông theo dục tình đam mê, như dân ngoại không biết Thiên Chúa.",
+      "ref": "1Tx 4, 3-5"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b06_q1",
+       "q": "Tại sao phải có thời kỳ đính hôn?",
+       "a": "Phải có thời kỳ đính hôn:\n- Một là vì hôn nhân là việc rất quan trọng, ảnh hưởng đến hạnh phúc cả cuộc đời.\n- Hai là vì đôi bạn cần có thời gian để tìm hiểu về ý nghĩa, mục đích và những đòi hỏi của hôn nhân và gia đình Kitô giáo.\n- Ba là vì đôi bạn cần có cơ hội để tìm hiểu về bản thân và gia đình của nhau để xem có hợp với nhau hay không.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b06_q2",
+       "q": "Phải sống thời kỳ đính hôn như thế nào?",
+       "a": "Trong thời kỳ đính hôn, đôi bạn cần gia tăng cầu nguyện, tích cực học hỏi về đời sống hôn nhân và gia đình, chứng tỏ cho nhau một tình yêu chân thành, trong sạch và chung thủy.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Người Nga có câu: “Trước khi ra trận, hãy cầu nguyện một lần; trước khi xuống tàu, hãy cầu nguyện hai lần; trước khi kết hôn, hãy cầu nguyện ba lần.” Anh chị nghĩ gì về câu nói đó?",
+      "Ngày nay có khá nhiều cuộc hôn nhân bị đổ vỡ. Theo anh chị, đâu là những nguyên nhân chính?",
+      "Để yêu thương, không phải chỉ muốn là đủ, nhưng còn phải học cách yêu thương. Anh chị nghĩ gì về điều đó?"
+     ],
+     "prayer": "Lạy Chúa Thánh Thần, Chúa biết rõ tình yêu và thiện chí của chúng con. Chúng con đang sống thời kỳ đính hôn để chuẩn bị bước vào đời sống hôn nhân và gia đình. Chúng con rất cần được Chúa soi sáng và hướng dẫn, hầu biết tận dụng thời gian đính hôn này để học hỏi và tìm hiểu thật chu đáo; nhờ đó cuộc sống hôn nhân và gia đình của chúng con mai sau sẽ được thành công như ý Chúa muốn. Amen"
+    },
+    {
+     "id": "honnhan_b07",
+     "num": 7,
+     "part": 1,
+     "title": "Tình yêu vợ chồng",
+     "kind": "lesson",
+     "verse": {
+      "text": "“Giờ đây, lạy Chúa, Chúa biết không phải vì dục tình mà tôi cưới em này làm vợ, song chỉ vì muốn có con cái nối dòng, để danh Chúa được chúc tụng muôn đời”. Sara cũng nguyện rằng: “Lạy Chúa, xin thương xót chúng tôi, xin thương xót chúng tôi, xin cho hai chúng tôi được an khang trường thọ”",
+      "ref": "Tb 8, 7"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b07_q1",
+       "q": "Tình yêu vợ chồng có những đặc tính nào?",
+       "a": "Tình yêu vợ chồng có những đặc tính này là:\n- Một là kết hợp nên một.\n- Hai là trao hiến trọn vẹn.\n- Ba là chung thủy suốt đời.\n- Bốn là đón nhận con cái.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b07_q2",
+       "q": "Vợ chồng có những bổn phận nào?",
+       "a": "Người nam được mời gọi chu toàn bổn phận làm chồng và làm cha; người nữ được mời gọi chu toàn bổn phận làm vợ và làm mẹ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b07_q3",
+       "q": "Khuôn mẫu của tình yêu vợ chồng là gì?",
+       "a": "Khuôn mẫu của tình yêu vợ chồng chính là sự kết hợp giữa Đức Kitô và Hội Thánh.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Trong Kinh Hoà bình của thánh Phanxicô có câu: “Lạy Chúa, xin hãy dạy con: tìm an ủi người hơn được người ủi an, tìm hiểu biết người hơn được người hiểu biết, tìm yêu mến người hơn được người mến yêu. Vì chính khi hiến thân là khi được nhận lãnh. Chính lúc quên mình là lúc gặp lại bản thân. Vì chính khi thứ tha là khi được tha thứ...”. Anh Chị nghĩ sao nếu trong cuộc sống hôn nhân, cả hai vợ chồng đều cố gắng sống tinh thần trên?",
+      "Anh Chị nghĩ gì về câu nói sau đây của Đức Giáo Hoàng Gioan Phaolô II trong Tông huấn về Gia đình: “Ngày nay, làm chứng về giá trị cao quý của sự bất khả phân ly trong hôn nhân và của lòng chung thủy giữa hai vợ chồng là một trong những bổn phận quan trọng và cấp bách nhất của các đôi bạn Kitô hữu.” (x. số 20)"
+     ],
+     "prayer": "Lạy Chúa Giêsu, Chúa đã yêu thương Hội Thánh đến nỗi đổ máu ra thanh tẩy và làm cho Hội Thánh thành người mẹ sinh ra tất cả con cái Thiên Chúa. Xin giúp chúng con biết sống thông cảm, nhân hậu, khiêm tốn, hiền hòa và nhẫn nại đối với nhau; biết tha thứ cho nhau như Chúa đã tha thứ cho chúng con. Xin Chúa luôn ở bên chúng con, ban cho chúng con sức mạnh để chúng con có thể bước theo con đường yêu thương của Chúa cho đến cùng. Amen."
+    },
+    {
+     "id": "honnhan_b08",
+     "num": 8,
+     "part": 1,
+     "title": "Tính dục và hôn nhân",
+     "kind": "lesson",
+     "verse": {
+      "text": "Vợ không có quyền trên thân xác mình, nhưng là chồng; cũng vậy, chồng không có quyền trên thân xác mình, nhưng là vợ. Vợ chồng đừng từ chối nhau, trừ phi hai người đồng ý sống như vậy trong một thời gian, để chuyên lo cầu nguyện; rồi hai người lại ăn ở với nhau, kẻo vì hai người không tiết dục nổi mà Satan lợi dụng để cám dỗ",
+      "ref": "1 Cr 7,4-5"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b08_q1",
+       "q": "Tính dục là gì?",
+       "a": "Tính dục là khuynh hướng tự nhiên Thiên Chúa đặt nơi con người để tiếp xúc, gặp gỡ với người khác, dù là nam hay nữ, hoặc để người nam và người nữ yêu thương nhau hướng tới hôn nhân và gia đình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b08_q2",
+       "q": "Tính dục phục vụ cho tình yêu vợ chồng thế nào?",
+       "a": "Các hành vi tính dục giúp đem lại niềm hoan lạc cho đời sống vợ chồng và làm cho họ gắn bó nên một với nhau một cách sâu xa. Ngoài ra, còn giúp tình yêu vợ chồng mở ngỏ cho sự sống và diễn tả sự phong phú của Thiên Chúa, cũng như góp phần xây dựng nền văn minh tình yêu.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b08_q3",
+       "q": "Vợ chồng cần nắm vững những nguyên tắc luân lý nào trong đời sống tính dục?",
+       "a": "Vợ chồng cần nắm vững những nguyên tắc luân lý sau đây:\n- Một là các hành vi tính dục được thực hiện trong khuôn khổ hôn nhân đều chính đáng và cao quý.\n- Hai là luân lý Công giáo tôn trọng thân xác, nhưng không quá đề cao hành vi tính dục.\n- Ba là đời sống hôn nhân Công giáo phải là đời sống trong sạch và tiết độ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b08_q4",
+       "q": "Sự khiết tịnh trong đời sống hôn nhân là gì?",
+       "a": "Sự khiết tịnh trong đời sống hôn nhân là biết làm chủ giới tính, nhờ đó vợ chồng ăn ở với nhau một cách tiết độ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b08_q5",
+       "q": "Có những tội nào phạm đến đức khiết tịnh?",
+       "a": "Có những tội này là: dâm ô, thủ dâm, tà dâm, khiêu dâm, mại dâm và hiếp dâm.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b08_q6",
+       "q": "Có những tội nào xúc phạm đến phẩm giá hôn nhân?",
+       "a": "Có những tội này là: ngoại tình, ly dị, đa phu, đa thê, loạn luân, đồng tính luyến ái và tự do sống chung như vợ chồng.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Tình yêu không chấp nhận thử nghiệm, nhưng đòi hỏi hiến thân cho nhau trọn vẹn và dứt khoát. Anh chị nghĩ gì về điều đó?",
+      "Anh chị nghĩ thế nào về hiện tượng trong xã hội hiện nay: Tự do sống chung – nhiều bạn trẻ chung sống với nhau như vợ chồng mà không cần bất cứ một thủ tục kết hôn nào."
+     ],
+     "prayer": "Lạy Chúa, chúng con cám ơn Chúa đã tạo dựng nên chúng con có nam có nữ, để như người nam và người nữ chúng con yêu thương nhau và trở nên biểu tượng tình yêu của Chúa.\nBởi vì Chúa đã ban cho chúng con một thân xác để diễn tả tình yêu của chúng con: Lạy Chúa, chúng con cảm tạ Chúa.\nBởi vì Chúa đã ban cho chúng con một thân xác để chúng con nhận ra nhau, hiểu biết nhau và cùng chia sẻ vui buồn với nhau: Lạy Chúa, chúng con cảm tạ Chúa.\nBởi vì Chúa ban cho chúng con một thân xác để giúp chúng con kết hiệp trong tâm hồn trọn vẹn hơn: Lạy Chúa, chúng con cảm tạ Chúa.\nBởi vì Chúa đã ban cho chúng con một thân xác để chúng con ca tụng ngợi khen Chúa: Lạy Chúa, chúng con cảm tạ Chúa."
+    },
+    {
+     "id": "honnhan_b09",
+     "num": 9,
+     "part": 1,
+     "title": "Hoà hợp vợ chồng: Sự khác biệt giữa nam và nữ",
+     "kind": "lesson",
+     "verse": {
+      "text": "Anh em hãy hết lòng khiêm tốn, hiền hậu, nhẫn nại, chịu đựng nhau trong đức ái; hãy lo bảo vệ sự hợp nhất do Thần khí mang lại, lấy bình an hoà thuận làm giây ràng buộc.",
+      "ref": "Ep 4, 2-3"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b09_q1",
+       "q": "Giới tính là gì?",
+       "a": "Giới tính là tất cả những đặc điểm phân biệt người nam với người nữ.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b09_q2",
+       "q": "Giới tính ảnh hưởng thế nào trên con người?",
+       "a": "Giới tính ảnh hưởng trên toàn bộ con người, đặc biệt đối với đời sống tình cảm, khả năng yêu thương và truyền sinh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b09_q3",
+       "q": "Về phương diện tổng quát, người nam và người nữ khác nhau thế nào?",
+       "a": "Người nam và người nữ khác nhau không chỉ về vóc dáng bên ngoài, mà còn khác nhau về tâm tính, cách nhận thức và hành động.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b09_q4",
+       "q": "Về phương diện tâm lý, sự khác biệt giữa người nam và người nữ được diễn tả thế nào?",
+       "a": "Được diễn tả bằng năm định luật sau đây:\n- Một là ưu tiên.\n- Hai là phân cách.\n- Ba là chi tiết.\n- Bốn là bất đồng cảm.\n- Năm là thính giác.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b09_q5",
+       "q": "Vợ chồng phải làm thế nào để tạo sự hoà hợp?",
+       "a": "Để tạo sự hoà hợp, vợ chồng phải hiểu rõ những khác biệt của nhau, để cảm thông và nâng đỡ nhau trong cuộc sống.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Tình yêu là “thần dược” giúp cho hai người biến đổi để ngày càng hoàn thiện hơn. Tuy nhiên, sự biến đổi quan trọng nhất vẫn là biến đổi chính mình. Đâu là những khuyết điểm của bản thân mà Anh chị thấy cần khắc phục để có thể đem lại hạnh phúc cho nhau?",
+      "Tình yêu không mù quáng: Thấy yếu đuối của người yêu và cố sức gánh vác; thấy khả năng của người yêu và tế nhị khơi dậy. Anh chị nghĩ gì về điều này?",
+      "Làm thế nào để những khi gặp thử thách bên ngoài, làm ăn thua lỗ, vợ chồng có thể trở thành nguồn an ủi cho nhau, ngồi bên nhau như những tri kỷ. Trong thời gian chuẩn bị này, anh chị nên suy nghĩ với nhau và tìm ra đáp số cho bài toán này."
+     ],
+     "prayer": "Lạy Chúa, Chúa đã ban cho chúng con giới tính để chúng con có thể vận dụng mà gặp gỡ, yêu thương và hiệp thông với người khác. Xin giúp chúng con luôn ý thức rằng giới tính là một ân huệ Chúa ban, để chúng con biết làm chủ và sử dụng đúng theo ý Chúa muốn. Amen."
+    },
+    {
+     "id": "honnhan_b10",
+     "num": 10,
+     "part": 1,
+     "title": "Hoà hợp vợ chồng: Triển nở trong tình yêu",
+     "kind": "lesson",
+     "verse": {
+      "text": "Lòng mến tha thứ tất cả, tin tưởng tất cả, hy vọng tất cả, chịu đựng tất cả",
+      "ref": "1 Cr 13,7"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b10_q1",
+       "q": "Vợ chồng phải làm gì để tình yêu luôn được triển nở?",
+       "a": "Vợ chồng cần phải:\n- Một là tôn trọng lẫn nhau.\n- Hai là hy sinh cho nhau.\n- Ba là đối thoại, chia sẻ tâm tình với nhau.\n- Bốn là dành thời giờ cho nhau.\n- Năm là nói với nhau những lời âu yếm.\n- Sáu là làm tròn bổn phận vợ chồng.\n- Bảy là cầu nguyện với nhau và cho nhau.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Chúa sinh ra người nam và người nữ khác biệt với nhau về nhiều mặt, và Chúa lại muốn họ sống chung với nhau. Theo ý kiến của anh chị tại sao lại thế? Và vì mục đích gì?",
+      "Đâu là yếu tố quan trọng nhất mà anh chị cần đặc biệt quan tâm để giúp cho tình yêu của anh chị được triển nở?"
+     ],
+     "prayer": "Lạy Chúa, qua bí tích Hôn phối Chúa đã kết hợp hai người nam và nữ thành một gia đình duy nhất và bền vững, một cộng đoàn của sự sống và tình yêu. Xin giúp chúng con, là những người đang được Chúa mời gọi bước vào cuộc sống hôn nhân và gia đình, biết luôn cố gắng thực thi thánh ý Chúa bằng cách từ bỏ ý riêng cùng với những đam mê, tính hư, tật xấu, để hợp tác với Chúa và với người bạn đời trong việc xây dựng gia đình ngày càng triển nở hơn trong tình yêu của Chúa. Amen."
+    },
+    {
+     "id": "honnhan_b11",
+     "num": 11,
+     "part": 1,
+     "title": "Hoà hợp vợ chồng: Giải quyết những xung đột",
+     "kind": "lesson",
+     "verse": {
+      "text": "Chúa Giêsu giáng sinh trong hoàn cảnh sau đây: Mẹ Ngài là Maria đính hôn với Giuse, trước khi về chung sống với nhau, đã thụ thai bởi phép Chúa Thánh Thần. Giuse, bạn của bà là người công chính, không muốn tố cáo bà, định tâm lìa bỏ bà cách kín đáo.",
+      "ref": "Mt 1, 18-19"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b11_q1",
+       "q": "Vợ chồng cần có thái độ nào khi xảy ra xung đột?",
+       "a": "Vợ chồng cần giữ những nguyên tắc này:\n- Một là tự chủ.\n- Hai là có thiện chí muốn giải quyết.\n- Ba là đối thoại với nhau.\n- Bốn là chấp nhận khuyết điểm của mình.\n- Năm là cố gắng hàn gắn và làm lành.\n- Sáu là nhờ người làm trung gian hoà giải.\n- Bảy là cầu nguyện để biết cách giải quyết theo tinh thần của Chúa.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Khi xảy ra những bất đồng trong gia đình, trước tiên anh chị sẽ có thái độ nào? Ai trong anh chị sẽ là người đi bước trước để ngồi lại với nhau?",
+      "Khi xảy ra xung đột, anh chị sẽ đến với ai để nhờ làm trung gian hoà giải? Trung gian đó phải là người như thế nào?",
+      "Việc cầu nguyện đem lại gì cho tình yêu của anh chị? Anh chị có kinh nghiệm gì về việc cầu nguyện khi gặp những chuyện trục trặc với nhau?"
+     ],
+     "prayer": "KINH HOÀ BÌNH CỦA THÁNH PHANXICÔ\nLạy Chúa từ nhân, xin cho con biết mến yêu và phụng sự Chúa trong mọi người. Lạy Chúa, xin hãy dùng con như khí cụ bình an của Chúa.\nĐể con đem yêu thương vào nơi oán thù, đem thứ tha vào nơi lăng nhục, đem an hoà vào nơi tranh chấp, đem chân lý vào chốn lỗi lầm. Để con đem tin kính vào nơi nghi nan, chiếu trông cậy vào nơi thất vọng. Để con dọi ánh sáng vào nơi tối tăm, đem niềm vui đến chốn u sầu.\nLạy Chúa, xin hãy dạy con: tìm an ủi người hơn được người ủi an, tìm hiểu biết người hơn được người hiểu biết, tìm yêu mến người hơn được người mến yêu. Vì chính khi hiến thân là khi được nhận lãnh. Chính lúc quên mình là lúc gặp lại bản thân. Vì chính khi thứ tha là khi được tha thứ. Chính lúc chết đi là khi vui sống muôn đời.\nÔi Thần Linh thánh ái, xin mở rộng lòng con, xin thương ban xuống những ai lòng đầy thiện chí, ơn an bình."
+    },
+    {
+     "id": "honnhan_b12",
+     "num": 12,
+     "part": 1,
+     "title": "Sự phân ly vợ chồng",
+     "kind": "lesson",
+     "verse": {
+      "text": "Còn những ai đã kết hôn, thì tôi truyền –thật ra không phải tôi, mà là Chúa - là vợ không được bỏ chồng, và giả như đã bỏ chồng thì phải ở độc thân, hay phải làm hòa với chồng; và chồng cũng không được rẫy vợ.",
+      "ref": "1 Cr 7,10-11"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b12_q1",
+       "q": "Hôn nhân trọn vẹn và không trọn vẹn là thế nào?",
+       "a": "Hôn nhân trọn vẹn là hôn nhân đã thành sự, đã là một bí tích và đã ăn ở với nhau. Còn hôn nhân không trọn vẹn là khi thiếu một trong ba điều trên.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q2",
+       "q": "Hội Thánh có quyền tháo gỡ những cuộc hôn nhân đã trọn vẹn không?",
+       "a": "Hội Thánh không có quyền tháo gỡ những cuộc hôn nhân đã trọn vẹn, vì đó là luật Thiên Chúa.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q3",
+       "q": "Hội Thánh có quyền tháo gỡ những cuộc hôn nhân nào?",
+       "a": "Hội Thánh có quyền tháo gỡ những những cuộc hôn nhân không trọn vẹn, trong những trường hợp sau:\n- Một là hôn nhân giữa hai người Công giáo, hoặc một người Công giáo và một người không Công giáo, đã thành sự nhưng chưa ăn ở với nhau.\n- Hai là hôn nhân tự nhiên giữa hai người chưa được rửa tội. Đây là trường hợp thuộc “đặc ân thánh Phaolô”.\n- Ba là có những cuộc hôn nhân vốn đã không thành sự ngay từ đầu, vì mắc phải một hoặc nhiều ngăn trở như đã kể ở trên.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q4",
+       "q": "Ly thân là gì?",
+       "a": "Ly thân là khi hai người không còn chung sống với nhau, nhưng vẫn là vợ chồng.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q5",
+       "q": "Hội Thánh có thể cho ly thân không?",
+       "a": "Trong một số trường hợp đặc biệt, Hội Thánh có thể cho ly thân.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q6",
+       "q": "Những người đã ly thân có được phép kết hôn với người khác nữa không?",
+       "a": "Không, vì họ vẫn là vợ chồng trước mặt Thiên Chúa.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q7",
+       "q": "Hội Thánh có thái độ nào đối với những đôi vợ chồng đã ly dị và tái hôn?",
+       "a": "Trung thành với lời dạy của Đức Kitô, Hội Thánh không chấp nhận việc ly dị, và cũng không công nhận hôn nhân mới là thành sự.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b12_q8",
+       "q": "Hội Thánh mong ước gì nơi họ?",
+       "a": "Hội Thánh ân cần mời gọi họ lắng nghe Lời Chúa, tham dự thánh lễ, cầu nguyện, thực thi bác ái, giáo dục con cái trong đức tin và sớm hoán cải.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Trong gia đình hay dòng họ anh chị có cặp vợ chồng đang lục đục với nhau, anh chị phải làm gì để giúp họ vượt qua giai đoạn khủng hoảng này?",
+      "Đối với những gia đình anh chị quen biết mà đã ly thân hay ly dị, Hội Thánh đề nghị anh chị làm gì để giúp đỡ họ, và bằng kinh nghiệm riêng, anh chị thấy đâu là việc cần phải làm ngay để nâng đỡ họ?",
+      "Đối với con cái của những gia đình bà con, bạn bè đã ly thân hay ly dị, anh chị có cách gì để giúp đỡ các cháu sống đạo và trở nên người tốt cho gia đình và xã hội không?"
+     ],
+     "prayer": "Lạy Chúa, Chúa đã mời gọi chúng con sống giao ước tình yêu của Chúa qua đời sống hôn nhân và gia đình, để chúng con được hạnh phúc. Chúa cũng muốn chúng con trung thành sống yêu thương hiệp nhất trong gia đình để nói lên tình yêu trung thành của Chúa dành cho mọi người. Nhưng vì yếu hèn, chúng con đã bóp méo hình ảnh yêu thương nhân hậu của Chúa, khi chúng con làm cho gia đình rạn nứt và đổ vỡ. Xin Chúa thương ban ơn trợ giúp, ban Thánh Thần Tình Yêu đến để Ngài sửa lại những lệch lạc trong đòi sống gia đình và dùng lửa tình yêu của Ngài liên kết gia đình chúng con nên một. Amen."
+    },
+    {
+     "id": "honnhan_b13",
+     "num": 13,
+     "part": 2,
+     "title": "Gia đình là Hội Thánh tại gia",
+     "kind": "lesson",
+     "verse": {
+      "text": "Anh em là dòng giống được tuyển chọn, là hàng tư tế vương giả, là dân tộc thánh thiện, dân riêng của Chúa, để rao giảng quyền năng của Đấng đã gọi anh em ra khỏi tối tăm mà vào ánh sáng kỳ diệu của Người.",
+      "ref": "1Pr 2, 9"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b13_q1",
+       "q": "Tại sao gia đình Kitô hữu được gọi là Hội Thánh tại gia?",
+       "a": "Gia đình Kitô hữu được gọi là Hội Thánh tại gia vì được tham dự vào sự sống và sứ mạng của Hội Thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b13_q2",
+       "q": "Gia đình Kitô hữu tham dự vào sự sống của Hội Thánh như thế nào?",
+       "a": "Cũng như Hội Thánh, gia đình Kitô hữu được mời gọi sống mầu nhiệm hiệp thông của Thiên Chúa Ba Ngôi, đón nhận và thông truyền ơn cứu rỗi.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b13_q3",
+       "q": "Gia đình Kitô hữu tham dự vào sứ mạng của Hội Thánh như thế nào?",
+       "a": "Cũng như Hội Thánh, gia đình Kitô hữu được mời gọi trở nên một cộng đồng tin và loan báo Tin mừng, đối thoại với Thiên Chúa và phục vụ con người.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Tại sao “Gia đình lại được gọi là Hội Thánh tại gia”? Giữa gia đình và Hội Thánh có liên hệ như thế nào?",
+      "Hội Thánh một cách cụ thể chính là giáo xứ của anh chị. Anh chị đã tham dự và đóng góp vào đời sống của giáo xứ như thế nào? Đâu là những trở ngại khiến anh chị đứng ngoài lề giáo xứ?"
+     ],
+     "prayer": "Lạy Thánh Gia Nadarét, là gương mẫu của đời sống thánh thiện, công bình và yêu thương, xin cho gia đình chúng con trở nên nơi đào tạo nhân đức, trong hiền hòa, phục vụ và cầu nguyện.\nXin cho chúng con biết cố gắng xây dựng gia đình thành nơi an ủi giữa cuộc đời đầy thử thách. Xin cho chúng con biết làm cho mọi người trong gia đình được thăng tiến, để góp phần vào việc phát triển xã hội và cộng tác trong việc xây dựng Giáo hội.\nXin Ba Đấng luôn hiện diện trong gia đình chúng con, khi vui cũng như lúc buồn, khi làm việc cũng như lúc nghỉ ngơi, khi lo âu cũng như lúc hy vọng, khi sinh con cũng như lúc có kẻ qua đời, để dù gặp phải những thăng trầm của cuộc sống, chúng con vẫn luôn chúc tụng Chúa, cho đến ngày được sum họp với Ba Đấng trong Nước Trời. Amen"
+    },
+    {
+     "id": "honnhan_b14",
+     "num": 14,
+     "part": 2,
+     "title": "Linh đạo hôn nhân và gia đình",
+     "kind": "lesson",
+     "verse": {
+      "text": "Ý muốn của Thiên Chúa là anh em nên thánh",
+      "ref": "1 Tx 4, 3"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b14_q1",
+       "q": "Nên thánh là gì?",
+       "a": "Nên thánh là “sống hoàn thiện như Cha trên trời”, trở nên giống Đức Kitô bằng cách sống yêu thương và chu toàn bổn phận.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b14_q2",
+       "q": "Những ai trong Hội Thánh được mời gọi nên thánh?",
+       "a": "Mọi Kitô hữu đều có bổn phận nên thánh trong bậc sống của mình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b14_q3",
+       "q": "Linh đạo hôn nhân và gia đình là gì?",
+       "a": "Linh đạo hôn nhân và gia đình là con đường nên thánh dành cho những người sống bậc hôn nhân và gia đình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b14_q4",
+       "q": "Linh đạo hôn nhân và gia đình hệ tại ở điểm nào?",
+       "a": "Linh đạo Hôn nhân và gia đình hệ tại ở Tình Yêu, lấy Tình yêu của Thiên Chúa đối với con người và Tình yêu của Đức Kitô đối với Hội Thánh làm khuôn mẫu.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b14_q5",
+       "q": "Linh đạo hôn nhân và gia đình được gợi hứng từ đâu?",
+       "a": "Theo Tông huấn Gia đình, “Linh đạo hôn nhân và gia đình phải được gợi hứng từ các chủ đề về Sáng tạo, Giao ước, Thập giá, Phục sinh và dấu hiệu bí tích.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b14_q6",
+       "q": "Để thực hành linh đạo hôn nhân và gia đình, đôi vợ chồng cần sống thế nào?",
+       "a": "Để thực hành linh đạo hôn nhân và gia đình, đôi vợ chồng cần có:\n- Một là tình yêu sáng tạo để sinh sản và giáo dục con cái.\n- Hai là tình yêu trung thành để sống lời cam kết hôn nhân mỗi ngày một trọn vẹn hơn.\n- Ba là tình yêu hi sinh để vui nhận vác thánh giá hàng ngày.\n- Bốn là canh tân đời sống, làm chứng và loan báo Tin Mừng.\n- Năm là siêng năng cầu nguyện và lãnh nhận các bí tích.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Một người vợ tâm sự: “Từ khi hiểu biết Chúa Giêsu nhiều hơn và tình yêu của Ngài bắt đầu thấm sâu vào đời con, đã có một sự thay đổi rất lớn trong quan hệ của con với chồng. Có thể nói con như yêu anh ấy một lần nữa sau 15 năm kết bạn với nhau. Mọi ước mơ trong lòng và mọi khát vọng thiêng liêng của con đã đơm bông kết trái”. Anh chị nghĩ thế nào về điều này?",
+      "Theo anh chị, con đường nên thánh trong gia đình có phải là con đường giúp cho gia đình anh chị đạt được hạnh phúc không? Đâu là yếu tố nòng cốt làm cho gia đình được hạnh phúc?",
+      "Nhìn vào gương Thánh Gia, anh chị học được điều gì cho gia đình mình?"
+     ],
+     "prayer": "Lạy Chúa, Chúa đã muốn chúng con làm thành một gia đình Công giáo, một cộng đoàn yêu thương, để trở nên dấu chỉ tình thương của Chúa giữa lòng cuộc đời. Xin cho mọi người trong gia đình chúng con sốt sắng thờ phượng, kính mến Chúa và hết lòng hoà thuận thương yêu nhau.\nXin cho chúng con nhiệt thành sống đức tin, hôm sớm cầu nguyện chung với nhau làm cho gia đình trở thành một đền thờ sống động của Chúa, siêng năng tham dự phụng vụ, chuyên cần học hỏi Lời Chúa và đem ra thực hành.\nTrong lúc gia đình chúng con vất vả làm việc, gặp vui mừng hay thử thách, xin cho chúng con biết luôn luôn tin tưởng vào sự quan phòng của Chúa.\nĐối với những gia đình chung quanh, xin cho chúng con biết thật lòng yêu mến, sẵn sàng chia sẻ vật chất cũng như tinh thần, nhất là chia sẻ Tin mừng tình thương của Chúa cho họ.\nLạy Chúa, chúng con xin dâng gia đình chúng con cho Chúa, chúng con nguyện sống theo gương Thánh Gia mỗi ngày. Xin chúc lành cho mỗi người trong gia đình chúng con, có mặt cũng như vắng mặt, còn sống hay đã qua đời, hầu bây giờ chúng con trở nên ánh sáng tình thương của Chúa, và ngày sau được sum họp với nhau bên Chúa muôn đời. Amen."
+    },
+    {
+     "id": "honnhan_b15",
+     "num": 15,
+     "part": 2,
+     "title": "Các bí tích trong đời sống Hôn nhân và gia đình",
+     "kind": "lesson",
+     "verse": {
+      "text": "Các tín hữu chuyên cần tham dự những buổi giáo lý của các tông đồ, hiệp thông huynh đệ, bẻ bánh và cầu nguyện. Hằng ngày họ hợp nhất một lòng một ý cùng nhau ở trong đền thờ, bẻ bánh ở nhà, họ dùng bữa cách vui vẻ đơn sơ.",
+      "ref": "Cv 2,42.46"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b15_q1",
+       "q": "Các bí tích giúp ích gì cho đời sống Hôn nhân và gia đình?",
+       "a": "Các bí tích, đặc biệt là bí tích Hôn phối, Thánh Thể và Hoà giải thánh hoá tình yêu vợ chồng, ban nhiều ơn sủng giúp họ chu toàn trách nhiệm đối với nhau và đối với con cái.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q2",
+       "q": "Ai được quyền cử hành Bí tích Rửa tội?",
+       "a": "Bình thường là Giám mục, Linh mục và phó tế, nhưng khi khẩn cấp thì bất cứ ai cũng có thể cử hành, miễn là làm theo ý muốn và cách thức của Hội Thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q3",
+       "q": "Trong trường hợp khẩn cấp, phải rửa tội như thế nào?",
+       "a": "Phải lấy nước lã, là nước tự nhiên, không pha thứ gì vào, như nước sông, nước biển, nước giếng, nước mưa, rồi đổ trên đầu kẻ chịu phép Rửa tội và đọc: (tên thánh) ta rửa con, nhân danh Cha và Con và Thánh Thần.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q4",
+       "q": "Gia đình Kitô hữu sống bí tích Thêm sức như thế nào?",
+       "a": "Gia đình Kitô hữu sống bí tích Thêm sức bằng cách lo cho mọi người nhiệt thành sống đức tin, để trở nên nhân chứng của Đức Kitô và góp phần xây dựng Hội Thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q5",
+       "q": "Vì sao gia đình Kitô hữu phải năng lãnh nhận Bí tích Hoà giải?",
+       "a": "Nhờ Bí tích Hoà giải, mọi người nhận ra những lỗi phạm của mình và đón nhận lòng khoan dung của Thiên Chúa, nhờ đó sẽ dễ sống hoà hợp và tha thứ cho nhau.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q6",
+       "q": "Vì sao gia đình Kitô hữu phải năng lãnh nhận Bí tích Thánh Thể?",
+       "a": "Vì Bí tích Thánh Thể là nguồn mạch tình yêu và là sức sống nuôi dưỡng, củng cố và đổi mới tình yêu của đời sống hôn nhân và gia đình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q7",
+       "q": "Cha mẹ có bổn phận nào đối với ơn thiên triệu của con cái?",
+       "a": "Cha mẹ phải thận trọng giúp đỡ con cái nhận biết ơn gọi. Nếu thấy chúng có ơn thiên triệu thì phải lo nuôi dưỡng ơn thiên triệu ấy.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b15_q8",
+       "q": "Bí tích Xức dầu bệnh nhân có liên hệ nào đối với đời sống hôn nhân và gia đình?",
+       "a": "Bí tích Xức dầu bệnh nhân nhắc nhở ta quan tâm đến những người đau yếu, bằng cách lo cho họ lãnh nhận bí tích này, để được ơn Chúa nâng đỡ. Đồng thời quan tâm đến những người già cả trong gia đình và lối xóm, bằng cách giúp đỡ và chăm sóc họ, đặc biệt là những người neo đơn.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Bí tích Hoà giải và bí tích Thánh Thể đem lại cho gia đình anh chị những ơn ích nào?",
+      "Tương quan giữa bí tích Rửa tội và bí tích Hôn phối?"
+     ],
+     "prayer": "Lạy Chúa, Chúa đã dùng bí tích Hôn phối liên kết chúng con nên duyên vợ chồng. Xin thương đổ ơn thánh Chúa xuống trên gia đình chúng con, để chúng con trở thành dấu chỉ sự hiện diện của Chúa cho nhau và cho mọi người. Amen."
+    },
+    {
+     "id": "honnhan_b16",
+     "num": 16,
+     "part": 2,
+     "title": "Cầu nguyện trong gia đình",
+     "kind": "lesson",
+     "verse": {
+      "text": "Hãy dùng những bài thánh vịnh, thánh thi và thánh ca do Thần Khí linh hứng mà đối đáp với nhau và ca tụng Chúa hết lòng anh em. Trong mọi hoàn cảnh và mọi sự, hãy nhân danh Đức Giêsu Kitô, Chúa chúng ta, mà cảm tạ Thiên Chúa là Cha.",
+      "ref": "Ep 5,19-20"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b16_q1",
+       "q": "Cầu nguyện là gì?",
+       "a": "Cầu nguyện là nâng tâm hồn lên cùng Chúa, để thờ lạy, cảm tạ, xin Ngài tha thứ mọi tội lỗi và ban cho ta các ơn lành hồn xác.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q2",
+       "q": "Tại sao ta phải cầu nguyện?",
+       "a": "Ta phải cầu nguyện vì Chúa Giêsu đã truyền dạy, hơn nữa, đời sống thiêng liêng cần được nuôi dưỡng và phát triển bằng sự cầu nguyện.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q3",
+       "q": "Có mấy hình thức cầu nguyện trong gia đình?",
+       "a": "Có hai hình thức:\n- Một là cầu nguyện chung.\n- Hai là cầu nguyện riêng.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q4",
+       "q": "Ta phải có tâm tình nào khi cầu nguyện?",
+       "a": "Khi cầu nguyện ta phải có tâm tình khiêm nhường và thống hối.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q5",
+       "q": "Vì sao việc cầu nguyện chung trong gia đình là quan trọng?",
+       "a": "Việc cầu nguyện trong gia đình là quan trọng, vì nó giúp ta kết hiệp với Chúa và với nhau, tạo cho gia đình một bầu khí yêu thương và thánh thiện, giúp chuẩn bị việc cử hành phụng vụ ở nhà thờ và kéo dài phụng vụ ấy ngay trong gia đình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q6",
+       "q": "Việc cầu nguyện chung và cầu nguyện riêng liên quan với nhau thế nào?",
+       "a": "Việc cầu nguyện chung và cầu nguyện riêng nâng đỡ và bổ túc cho nhau. Nhờ cầu nguyện chung, ta sẽ quen cầu nguyện riêng, đồng thời nếu mọi người trong gia đình năng cầu nguyện riêng, thì giờ kinh chung sẽ càng tốt đẹp.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b16_q7",
+       "q": "Mỗi giờ kinh chung trong gia đình thường gồm mấy yếu tố?",
+       "a": "Mỗi giờ kinh chung trong gia đình thường gồm năm yếu tố này:\n- Một là Lời Chúa\n- Hai là lời ca.\n- Ba là lời kinh.\n- Bốn là lời cầu.\n- Năm là sự thinh lặng.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Mẹ Têrêsa Calcutta nói: “Gia đình nào cầu nguyện chung với nhau, gia đình đó sẽ bền vững”. Anh chị nghĩ thế nào về câu nói trên?",
+      "Theo anh chị, nên tổ chức giờ kinh tối trong gia đình như thế nào?",
+      "Lên chương trình một giờ kinh tối cho gia đình dài khoảng 15-20 phút. Trao đổi với những người khác."
+     ],
+     "prayer": "Lạy Thiên Chúa toàn năng, chúng con cảm tạ Chúa đã yêu thương dựng nên chúng con để chúng con được sống hạnh phúc bên Chúa mãi mãi. Xin cho gia đình chúng con biết quý trọng những giờ phút quây quần bên Chúa. Xin Chúa liên kết chúng con nên một trong tình yêu, ngõ hầu mai sau gia đình chúng con sẽ được đoàn tụ bên Chúa mãi mãi trên Nước Trời. Chúng con cầu xin nhờ Đức Kitô, Chúa chúng con. Amen"
+    },
+    {
+     "id": "honnhan_b17",
+     "num": 17,
+     "part": 2,
+     "title": "Sinh con có trách nhiệm",
+     "kind": "lesson",
+     "verse": {
+      "text": "Hiền thê bạn trong cửa trong nhà, khác nào cây nho đầy hoa trái; và bầy con tựa những cây ô-liu mơn mởn, xúm xít tại bàn ăn. Đó chính là phúc lộc Chúa dành cho kẻ kính sợ Người",
+      "ref": "Tv 128, 3-4"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b17_q1",
+       "q": "Sinh sản có trách nhiệm nghĩa là gì?",
+       "a": "Sinh sản có trách nhiệm nghĩa là khi sinh con, cha mẹ phải lo nuôi dưỡng, giáo dục, để chúng nên người. Bởi vậy vợ chồng cần suy xét cẩn thận để có quyết định đúng đắn và phù hợp trong việc sinh con.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q2",
+       "q": "Vì sao cần phải sinh sản có trách nhiệm?",
+       "a": "Vì sinh sản có trách nhiệm, vừa thi hành đúng ý định của Thiên Chúa, vừa đáp ứng đòi hỏi của tình yêu vợ chồng, để đem lại lợi ích cho gia đình, xã hội và Hội Thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q3",
+       "q": "Để sinh sản có trách nhiệm, vợ chồng Kitô hữu phải có thái độ nào?",
+       "a": "Vợ chồng Kitô hữu phải có những thái độ sau đây:\n- Một là phải biết làm chủ bản năng tính dục.\n- Hai là phải biết tôn trọng lẫn nhau.\n- Ba là phải biết rõ hoàn cảnh cụ thể của mình để cùng nhau quyết định sinh con hay tạm ngừng.\n- Bốn là phải dùng cách thức tự nhiên.\n- Năm là phải biết tin tưởng vào Chúa để sẵn sàng đón nhận những đứa con ngoài ý muốn.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q4",
+       "q": "Cách thức ngừa thai tự nhiên là gì?",
+       "a": "Cách thức ngừa thai tự nhiên là tiết dục định kỳ, vợ chồng kiêng cữ trong thời kỳ người vợ dễ dàng thụ thai. Khi có lý do chính đáng, vợ chồng được quyền sử dụng cách thức này.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q5",
+       "q": "Có những phương pháp nào giúp xác định được ngày trứng rụng?",
+       "a": "Có hai phương pháp này:\n- Một là dựa vào chu kỳ kinh nguyệt, được gọi là phương pháp Ogino.\n- Hai là dựa vào hiện tượng chất nhờn, được gọi là phương pháp Billings.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q6",
+       "q": "Cách thức ngừa thai nhân tạo là gì?",
+       "a": "Cách thức ngừa thai nhân tạo là trực tiếp làm cho khả năng sinh sản ra vô hiệu hoặc làm cho diễn tiến truyền sinh bị ngăn chặn hay không thể đạt kết quả. Người Công giáo không được sử dụng cách thức này.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q7",
+       "q": "Để thực hiện cách thức ngừa thai nhân tạo người ta thường dùng những phương pháp nào?",
+       "a": "Đối với nam giới gồm có: thắt ống dẫn tinh, dùng bao cao su, xuất tinh ra ngoài, dùng thuốc diệt tinh trùng. Đối với nữ giới gồm có: thắt ống dẫn trứng, thuốc tránh thai (uống, tiêm hoặc cấy dưới da), dụng cụ như vòng xoắn, màng ngăn.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b17_q8",
+       "q": "Phá thai có tội hay không?",
+       "a": "Phá thai là tội rất nặng vì đây là tội giết người.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Theo anh chị, ngày nay sự sống con người đang được tôn trọng hay đang bị đe dọa?",
+      "Anh chị nghĩ gì về quan niệm của người bình dân Việt Nam: “Trời sinh voi, trời sinh cỏ”?",
+      "Theo anh chị, việc tự nguyện tiết dục định kỳ trong đời sống hôn nhân sẽ giúp làm thăng tiến hay sẽ gây phương hại cho tình yêu vợ chồng?"
+     ],
+     "prayer": "Lạy Mẹ Maria, bình minh của thế giới mới, Mẹ của mỗi người chúng con,\nchúng con giao phó cho Mẹ vấn đề sự sống.\nÔi lạy Mẹ, xin hãy nhìn xem hằng hà sa số trẻ em mà người ta không cho ra đời,\nnhững người nghèo với cuộc sống gian khổ,\nnhững người già và những bệnh nhân bị giết,\ndo sự vô tâm hoặc do một thứ thương hại dối trá.\nXin làm cho những ai tin vào Con của Mẹ\nbiết loan báo cho những người thời đại này Tin mừng sự sống với sự xác quyết và lòng yêu thương.\nXin cho họ được ơn đón nhận Tin mừng sự sống như một hồng ân luôn mới mẻ,\ncho họ niềm vui cử hành hồng ân ấy với lòng biết ơn trong suốt cuộc đời họ,\nvà lòng can đảm làm chứng cho Tin mừng sự sống cách bền bỉ và tích cực,\nđể cùng với tất cả mọi người thiện chí,\nxây dựng nền văn minh chân lý và tình yêu,\nhầu chúc tụng và tôn vinh Thiên Chúa,\nĐấng Tạo Hóa hằng yêu thương sự sống. Amen"
+    },
+    {
+     "id": "honnhan_b18",
+     "num": 18,
+     "part": 2,
+     "title": "Giáo dục con cái",
+     "kind": "lesson",
+     "verse": {
+      "text": "Có con cái ư? Hãy dạy dỗ và uốn nắn chúng ngay thuở còn thơ.",
+      "ref": "Hc 7,23"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b18_q1",
+       "q": "Vì sao giáo dục con cái là bổn phận quan trọng nhất của cha mẹ?",
+       "a": "Vì cha mẹ được cộng tác với Thiên Chúa trong việc tạo nên những con người mới, những người con của Thiên Chúa. Bổn phận này không ai thay thế được.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b18_q2",
+       "q": "Phải giáo dục con cái những gì?",
+       "a": "Ngay từ lúc con cái còn tấm bé, cha mẹ đã phải cho chúng một nền giáo dục nhân bản, đồng thời còn phải cho chúng một nền giáo dục Công giáo, giúp chúng trở thành những Kitô hữu trưởng thành.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b18_q3",
+       "q": "Làm sao để việc giáo dục đạt kết quả tốt?",
+       "a": "Để đạt kết quả tốt trong việc giáo dục con cái, cha mẹ cần phải:\n- Một là đồng tâm nhất trí với nhau.\n- Hai là nêu gương trước những gì mình muốn truyền đạt.\n- Ba là tạo bầu khí yêu thương trong gia đình.\n- Bốn là tìm hiểu con cái.\n- Năm là kiên nhẫn trong việc giáo dục.\n- Sáu là cầu nguyện cho con cái.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Anh chị có suy nghĩ gì về việc sử dụng đòn vọt trong việc dạy bảo con cái?",
+      "Đâu là những thái độ “bất cập” trong việc giáo dục con cái mà cha mẹ thường hay mắc phải?",
+      "Muốn thành công trong việc giáo dục con cái, đối với anh chị, điều nào là quan trọng nhất?"
+     ],
+     "prayer": "Lạy thánh Giuse và Mẹ Maria, xưa kia ở Nadarét, hai Đấng đã được diễm phúc đón nhận Con Thiên Chúa làm con của mình. Hai Đấng đã chu toàn bổn phận làm cha làm mẹ trong việc nuôi dưỡng, giáo dục và tặng ban cho nhân loại một người con tuyệt vời là Chúa Giêsu. Ngày hôm nay chúng con cũng muốn nhìn vào gương Thánh Gia để xây dựng gia đình chúng con. Chúng con muốn đóng góp cho xã hội những người công dân tốt và cho Hội Thánh những Kitô hữu thánh thiện. Xin giúp chúng con ngay từ bây giờ biết chuẩn bị cho mình những khả năng cần thiết trong việc nuôi dưỡng và giáo dục những đứa con mà Chúa sẽ gửi đến cho chúng con sau này. Ước chi chúng con sẽ cố gắng hoàn thiện hơn từng ngày để trở thành những người cha người mẹ tốt lành và gương mẫu. Amen"
+    },
+    {
+     "id": "honnhan_b19",
+     "num": 19,
+     "part": 2,
+     "title": "Đạo hiếu",
+     "kind": "lesson",
+     "verse": {
+      "text": "Ai không biết lo lắng đến người thân và nhất là gia quyến mình, thì nó đã chối bỏ đức tin, và còn tệ hơn là người không tin.",
+      "ref": "1Tm 5,8"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b19_q1",
+       "q": "Tại sao con cái phải hiếu thảo đối với cha mẹ?",
+       "a": "Vì cha mẹ là những người cộng tác với Thiên Chúa trong việc sinh thành, nuôi dưỡng và giáo dục ta nên người. Ngoài ra, đây còn là điều răn Chúa đã truyền dạy.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b19_q2",
+       "q": "Con cái biểu lộ lòng hiếu thảo với cha mẹ như thế nào?",
+       "a": "Con cái bày tỏ lòng hiếu thảo qua những việc sau đây:\n- Một là khi các ngài còn sống thì phải yêu mến, tôn kính, vâng lời, chăm sóc và giúp đỡ.\n- Hai là khi các ngài qua đời phải lo an táng, cầu nguyện và xin lễ.\n- Ba là anh chị em trong nhà cần hoà thuận yêu thương nhau, noi gương cha mẹ để nên lành thánh.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b19_q3",
+       "q": "Ta cần cư xử thế nào với họ hàng đôi bên?",
+       "a": "Ta phải kính trọng và yêu mến mọi người trong gia tộc; năng lui tới và giúp đỡ theo khả năng mình.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Có người nói: “Theo đạo Chúa là bỏ ông bà”. Anh chị trả lời thế nào?",
+      "Anh chị đã biết gì về cha mẹ, anh chị em và họ hàng của bạn mình?"
+     ],
+     "prayer": "Lạy Thiên Chúa là Cha chúng con, Cha đã muốn biểu lộ tình Cha yêu thương chúng con qua tấm lòng yêu thương của người cha người mẹ trần thế. Cha còn muốn rằng, sau Cha, chúng con phải tôn kính cha mẹ vì các ngài đã có công sinh thành và dưỡng dục chúng con nên người. Xin Cha chúc lành, nâng đỡ và ban mọi ơn lành hồn xác cho cha mẹ chúng con. Xin giúp chúng con luôn biết biết lấy tình yêu mà đáp lại tình yêu của các ngài bằng cách sống hiếu thảo, yêu mến, tôn kính, vâng lời và phụng dưỡng các ngài.\nXin cho các ngài, ngay ở đời này tìm thấy niềm hạnh phúc được phục vụ Cha và yêu mến Cha. Và xin cho chúng con một ngày kia được sum họp với nhau trên Nước Trời. Amen"
+    },
+    {
+     "id": "honnhan_b20",
+     "num": 20,
+     "part": 2,
+     "title": "Những ngày lễ của gia đình",
+     "kind": "lesson",
+     "verse": {
+      "text": "Ngọt ngào tốt đẹp lắm thay, anh em được sống vui vầy bên nhau.",
+      "ref": "Tv 133,1"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b20_q1",
+       "q": "Những ngày lễ của gia đình mang ý nghĩa gì?",
+       "a": "Những ngày lễ của gia đình là dịp để mọi người quây quần bên nhau trong tình yêu thương hiệp nhất, vun xới thêm tình nghĩa, duy trì những nét đẹp truyền thống của gia đình mình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b20_q2",
+       "q": "Đối với các dịp lễ của gia đình, ta nên tổ chức thế nào?",
+       "a": "Ta nên tổ chức đơn sơ, vừa phù hợp với nét đẹp của văn hoá dân tộc, vừa biểu lộ được đức tin Kitô giáo của mình.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Ngày lễ nào trong gia đình đã để lại trong anh chị dấu ấn sâu đậm nhất?",
+      "Những ngày lễ giỗ trong gia đình anh chị được tổ chức thế nào?",
+      "Anh chị đã làm gì khi đến ngày sinh nhật hoặc ngày lễ bổn mạng của cha mẹ, hoặc anh chị em trong gia đình?"
+     ],
+     "prayer": "Lạy Chúa,\nCha đã làm cho chúng con thành một gia đình.\nChúng con cần đến nhau\nChúng con yêu thương nhau.\nChúng con tha thứ cho nhau.\nChúng con làm việc với nhau.\nChúng con vui đùa có nhau\nChúng con cầu nguyện bên nhau.\nCùng với nhau chúng con lắng nghe Lời Chúa\nCùng với nhau chúng con lớn lên trong Đức Kitô\nCùng với nhau chúng con yêu thương mọi người chung quanh\nCùng với nhau chúng con phụng thờ Chúa\nCùng với nhau chúng con hy vọng Nước Trời.\nLạy Chúa,\nĐó là những điều chúng con ước nguyện,\nXin giúp chúng con đạt tới\nnhờ Đức Giêsu Kitô, Chúa chúng con. Amen."
+    },
+    {
+     "id": "honnhan_b21",
+     "num": 21,
+     "part": 2,
+     "title": "Gia đình và xã hội",
+     "kind": "lesson",
+     "verse": {
+      "text": "Sự sáng của các con cũng phải chiếu giải ra trước mặt thiên hạ, để họ xem thấy việc lành của các con mà ngợi khen Cha các con trên trời.",
+      "ref": "Mt 5,16"
+     },
+     "qa": [
+      {
+       "id": "honnhan_b21_q1",
+       "q": "Gia đình nắm giữ vai trò nào đối với xã hội?",
+       "a": "Gia đình chính là tế bào đầu tiên và sống động của xã hội.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b21_q2",
+       "q": "Xã hội có trách nhiệm thế nào đối với gia đình?",
+       "a": "Xã hội cần phải quan tâm đến việc bảo vệ, củng cố và thăng tiến các giá trị đời sống gia đình.",
+       "ref": ""
+      },
+      {
+       "id": "honnhan_b21_q3",
+       "q": "Gia đình góp phần xây dựng xã hội bằng cách nào?",
+       "a": "Gia đình góp phần xây dựng xã hội bằng cách tuân giữ luật pháp quốc gia, cộng tác trong những công việc chung để phát triển đất nước, giáo dục con cái trở nên người hữu ích và góp phần xây dựng nền văn minh tình thương.",
+       "ref": ""
+      }
+     ],
+     "reflect": [
+      "Trong Tông huấn về Gia đình, Đức Thánh Cha Gioan Phaolô II nói: “Tương lai của nhân loại sẽ đến qua gia đình”. Anh chị nghĩ sao về điều này? Gia đình của anh chị có trách nhiệm gì đối với tương lai của đất nước và của gia đình nhân loại?",
+      "Thư mục vụ năm 2002 của HĐGM VN, trong phần kết luận đã viết như sau: “Một gia đình Kitô hữu thực sự tốt đẹp không thể chỉ đóng kín trong những sinh hoạt riêng tư, nhưng cần mở rộng mối quan hệ với những gia đình chung quanh, để kính trọng yêu thương, trao đổi học hỏi và quan tâm giúp đỡ, góp phần phát triển nền văn minh tình thương”. Gia đình của anh chị sẽ góp phần xây dựng nền văn minh tình thương như thế nào?"
+     ],
+     "prayer": "Lạy Thánh Gia Nadarét là gương mẫu của đời sống thánh thiện, công bình và yêu thương, xin cho gia đình chúng con trở nên nơi đào tạo nhân đức, trong hiền hoà, phục vụ và cầu nguyện. Xin cho chúng con xây dựng gia đình thành niềm an ủi cho cuộc đời đầy thử thách. Xin cho chúng con biết làm cho mọi người trong gia đình đều được thăng tiến để góp phần vào việc phát triển xã hội, và cộng tác trong việc xây dựng Hội Thánh. Amen"
     }
    ]
   }

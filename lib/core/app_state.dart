@@ -194,7 +194,7 @@ class AppState extends ChangeNotifier {
     // Lên cấp (cap1 → cap2 → cap3): giữ nguyên vườn, album, câu đã thuộc; hẹn "lễ lớn lên" ở lần mở Hôm nay kế tiếp.
     final pr = progressOf(p.id);
     final last = pr.extra['lastLevel'] as String?;
-    if (last != null && last != p.levelId && levelRank(p.levelId) > levelRank(last)) {
+    if (last != null && last != p.levelId && sameTrack(last, p.levelId) && levelRank(p.levelId) > levelRank(last)) {
       pr.extra['growUp'] = {'from': last, 'to': p.levelId};
     }
     pr.extra['lastLevel'] = p.levelId;
@@ -270,6 +270,14 @@ class AppState extends ChangeNotifier {
     if (i >= 0) return i;
     final m = RegExp(r'^ht(\d+)$').firstMatch(levelId);
     return m == null ? -1 : 10 + int.parse(m.group(1)!);
+  }
+
+  /// Hai cấp cùng một chương trình (Hồng Ân + Tuyên hứa, hoặc Hiệp Thông) — chỉ khi đó mới có "lễ lớn lên".
+  static bool sameTrack(String a, String b) {
+    bool ht(String id) => id.startsWith('ht');
+    final ra = levelRank(a), rb = levelRank(b);
+    if (ra < 0 || rb < 0) return false;
+    return ht(a) == ht(b);
   }
 
   /// Lễ lớn lên đang chờ (from, to) — hiện một lần rồi xoá bằng [finishGrowUp].

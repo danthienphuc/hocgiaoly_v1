@@ -104,7 +104,7 @@ class PlayGenerator {
     final out = <String>[];
     final lv = Content.i.level(levelId);
     for (final l in lv?.lessons ?? const <Lesson>[]) {
-      final sources = [if (l.verse != null) l.verse!.text, for (final q in l.qa) cleanText(q.a)];
+      final sources = [if (l.hasVerseText) l.verse!.text, for (final q in l.qa) cleanText(q.a)];
       for (final s in sources) {
         for (final w in words(s)) {
           final core = _core(w);
@@ -237,6 +237,7 @@ class PlayGenerator {
 }
 
 /// Các bài dùng để chơi: một bài, hoặc các bài đã học của cấp hiện tại (ít nhất 3 bài).
+/// Bỏ qua bài không có hỏi–đáp và không có văn bản câu Lời Chúa (vd. khung bài Hiệp Thông).
 List<Lesson> playLessons({String? lessonId}) {
   if (lessonId != null) {
     final l = Content.i.lesson(lessonId);
@@ -245,20 +246,24 @@ List<Lesson> playLessons({String? lessonId}) {
       final lv = Content.i.level(l.levelId);
       final idx = lv?.lessons.indexOf(l) ?? -1;
       if (lv != null && idx >= 0) {
-        return lv.lessons.sublist(max(0, idx - 2), min(lv.lessons.length, idx + 2));
+        return memoLessons(lv.lessons.sublist(max(0, idx - 2), min(lv.lessons.length, idx + 2)));
       }
-      return [l];
+      return memoLessons([l]);
     }
   }
   final s = AppState.i;
   final lv = s.level;
   if (lv == null) return const [];
-  final done = lv.lessons.where((l) => s.progress.lessonsDone.contains(l.id)).toList();
+  final pool = memoLessons(lv.lessons);
+  final done = pool.where((l) => s.progress.lessonsDone.contains(l.id)).toList();
   if (done.length >= 3) return done;
   final cur = s.currentLesson;
-  final idx = cur == null ? 0 : max(0, lv.lessons.indexOf(cur));
-  return lv.lessons.take(max(idx + 1, 3)).toList();
+  final idx = cur == null ? 0 : max(0, pool.indexOf(cur));
+  return pool.take(max(idx + 1, 3)).toList();
 }
+
+/// Có câu đố nào để chơi không (cấp / bài có hỏi–đáp hoặc câu Lời Chúa).
+bool canPlay({String? lessonId}) => playLessons(lessonId: lessonId).isNotEmpty;
 
 // ───────────────────────────── Màn chơi ─────────────────────────────
 
@@ -298,6 +303,8 @@ class _QuickPlayScreenState extends State<QuickPlayScreen> with TickerProviderSt
   final Set<String> _reviewed = {};
 
   bool get _timed => !AppState.i.group.isKid;
+
+  late final bool _playable = canPlay(lessonId: widget.lessonId);
 
   @override
   void initState() {
@@ -399,7 +406,9 @@ class _QuickPlayScreenState extends State<QuickPlayScreen> with TickerProviderSt
             ),
         ],
       ),
-      bottomNavigationBar: _phase == _Phase.intro && QuickPlayScreen.playedToday < QuickPlayScreen.maxPerDay
+      bottomNavigationBar: _phase == _Phase.intro &&
+              QuickPlayScreen.playedToday < QuickPlayScreen.maxPerDay &&
+              _playable
           ? SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -428,6 +437,16 @@ class _QuickPlayScreenState extends State<QuickPlayScreen> with TickerProviderSt
   Widget _intro(BuildContext context, AgeGroup g) {
     final played = QuickPlayScreen.playedToday;
     final enough = played >= QuickPlayScreen.maxPerDay;
+    if (!_playable) {
+      return ListView(key: const ValueKey('intro'), padding: const EdgeInsets.all(16), children: [
+        EmptyHint(
+          emoji: '📖',
+          text: g.isTeen
+              ? 'Phần này chưa có hỏi–đáp hay câu Lời Chúa để chơi.'
+              : 'Bài này chưa có câu đố. ${g.youCap} đọc Lời Chúa cùng bố mẹ nhé!',
+        ),
+      ]);
+    }
     return ListView(key: const ValueKey('intro'), padding: const EdgeInsets.all(16), children: [
       Center(
         child: AnimatedAsset('star',

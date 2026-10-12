@@ -16,17 +16,18 @@ import 'learn_widgets.dart';
 import 'memorize_screen.dart';
 import 'quick_play.dart';
 
-/// Bài có câu Lời Chúa của tuần: bài đang học, hoặc bài gần nhất sau đó có câu Lời Chúa.
+/// Bài có câu Lời Chúa của tuần: bài đang học, hoặc bài gần nhất sau đó có câu Lời Chúa (có văn bản).
+/// Trả về null nếu cấp không có câu Lời Chúa nào (vd. khung bài Hiệp Thông chỉ có ký hiệu).
 Lesson? weeklyVerseLesson() {
   final s = AppState.i;
   final cur = nextLesson();
-  if (cur?.verse != null && cur!.verse!.text.isNotEmpty) return cur;
+  if (cur != null && cur.hasVerseText) return cur;
   final lv = s.level;
   if (lv == null) return null;
   final idx = cur == null ? 0 : lv.lessons.indexOf(cur);
   for (var k = 0; k < lv.lessons.length; k++) {
     final l = lv.lessons[(idx.clamp(0, lv.lessons.length - 1) + k) % lv.lessons.length];
-    if (l.verse != null && l.verse!.text.isNotEmpty) return l;
+    if (l.hasVerseText) return l;
   }
   return null;
 }
@@ -77,9 +78,16 @@ class WeeklyVerseScreen extends StatelessWidget {
     final les = lessonId != null ? Content.i.lesson(lessonId!) : weeklyVerseLesson();
     final v = les?.verse;
     if (les == null || v == null || v.text.isEmpty) {
-      return const AppPage(
-          title: 'Câu Lời Chúa của tuần',
-          children: [EmptyHint(emoji: '📖', text: 'Chưa có câu Lời Chúa cho cấp này.')]);
+      // Cấp chỉ có ký hiệu Kinh Thánh (khung Hiệp Thông): mời đọc đoạn của bài đang học.
+      final ref = (lessonId != null ? Content.i.lesson(lessonId!) : nextLesson())?.scriptureRef ?? '';
+      return AppPage(title: 'Câu Lời Chúa của tuần', children: [
+        EmptyHint(
+          emoji: '📖',
+          text: ref.isEmpty
+              ? 'Chưa có câu Lời Chúa cho cấp này.'
+              : 'Cấp này chưa có văn bản câu Lời Chúa để học thuộc.\nMở Kinh Thánh đọc đoạn $ref cùng ${g.isTeen ? 'gia đình' : 'bố mẹ'} nhé.',
+        ),
+      ]);
     }
     final id = verseId(les);
     final memorized = AppState.i.progress.memorized.contains(id);

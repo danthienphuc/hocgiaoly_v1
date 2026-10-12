@@ -44,9 +44,11 @@ class Content {
       read('seasons.json'),
       read('explore.json'),
       read('family.json'),
+      read('lesson_extras.json'),
     ]);
+    final extras = Map<String, dynamic>.from(results[7]['lessons'] as Map? ?? const {});
     levels = (results[0]['levels'] as List? ?? const [])
-        .map((e) => Level.fromJson(Map<String, dynamic>.from(e as Map)))
+        .map((e) => Level.fromJson(mergeLessonExtras(Map<String, dynamic>.from(e as Map), extras)))
         .toList();
     prayers = (results[1]['prayers'] as List? ?? const [])
         .map((e) => Prayer.fromJson(Map<String, dynamic>.from(e as Map)))
@@ -70,6 +72,13 @@ class Content {
     }
     _loaded = true;
   }
+
+  /// Các cấp của một chương trình ('hongAn' | 'hiepThong' | 'honNhan' | 'tuyenhua'), theo thứ tự trong lessons.json.
+  /// 'hongAn' gồm cả ngân hàng hỏi–đáp Tuyên hứa (cùng bộ Hồng Ân).
+  List<Level> levelsFor(String program) => [
+        for (final l in levels)
+          if (l.program == program || (program == 'hongAn' && l.program == 'tuyenhua')) l,
+      ];
 
   Level? level(String id) {
     for (final l in levels) {
@@ -129,11 +138,41 @@ class Content {
   }
 
   /// Toàn bộ câu Lời Chúa trong các thủ bản (dùng cho "hái lộc", widget…).
-  List<(Verse, Lesson)> get allVerses => [for (final l in levels) ...versesFor(l.id)];
+  /// Không gồm Giáo lý Hôn Nhân (nội dung dành cho người lớn).
+  List<(Verse, Lesson)> get allVerses => [
+        for (final l in levels)
+          if (l.program != 'honNhan') ...versesFor(l.id),
+      ];
 
   List<Mission> missionsFor(AgeGroup g) => daily.missions.where((m) => m.groups.contains(g)).toList();
 
   bool hasAsset(String path) => bundledAssets.contains(path);
+}
+
+/// Gộp "Quyết tâm sống" tự soạn (assets/content/lesson_extras.json — bản nháp, cần GLV duyệt) vào bài
+/// khi trường gốc trống; giữ nguyên dữ liệu thủ bản nếu đã có.
+Map<String, dynamic> mergeLessonExtras(Map<String, dynamic> level, Map<String, dynamic> extras) {
+  if (extras.isEmpty) return level;
+  final lessons = level['lessons'];
+  if (lessons is! List) return level;
+  level['lessons'] = [
+    for (final raw in lessons)
+      () {
+        final les = Map<String, dynamic>.from(raw as Map);
+        final add = extras[les['id']];
+        if (add is Map) {
+          for (final key in const ['practice', 'homework']) {
+            final cur = les[key];
+            final v = add[key];
+            if ((cur == null || (cur is String && cur.trim().isEmpty)) && v is String && v.trim().isNotEmpty) {
+              les[key] = v;
+            }
+          }
+        }
+        return les;
+      }(),
+  ];
+  return level;
 }
 
 String mmdd(DateTime d) => '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

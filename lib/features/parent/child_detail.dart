@@ -23,7 +23,11 @@ ChildProfile? findProfile(String id) {
   return null;
 }
 
-String programLabel(String program) => program == 'hiepThong' ? 'Hiệp Thông' : 'Hồng Ân';
+String programLabel(String program) => switch (program) {
+      'hiepThong' => 'Hiệp Thông',
+      'honNhan' => 'Hôn Nhân',
+      _ => 'Hồng Ân',
+    };
 
 String levelShort(ChildProfile p) {
   final lv = Content.i.level(p.levelId);

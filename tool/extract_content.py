@@ -6,11 +6,15 @@ Chạy một lần mỗi khi tài liệu gốc thay đổi (chỉ cần Python 3
     python3 -I tool/extract_content.py
 
 Đầu vào  : .ref/giao-ly/THỦ BẢN *.docx, .ref/giao-ly/GIÁO ÁN ĐẾN BÀN TIỆC THÁNH.docx,
-           assets/raws/data.json (ngân hàng hỏi–đáp Tuyên hứa / Rước lễ Trọng thể)
+           assets/raws/data.json (ngân hàng hỏi–đáp Tuyên hứa / Rước lễ Trọng thể),
+           .ref/giao-ly/bộ sách giáo lý hiệp thông.docx (khung chương trình Hiệp Thông HT1–HT12),
+           .ref/giao-ly/GIÁO LÝ HÔN NHÂN.docx (21 bài Giáo lý Hôn Nhân)
 Đầu ra   : assets/content/lessons.json, assets/content/prayers.json
 
 Nguyên tắc: chép NGUYÊN VĂN câu hỏi–đáp, câu Lời Chúa và kinh; script chỉ tách cấu trúc,
-không diễn giải lại nội dung.
+không diễn giải lại nội dung. Bộ Hiệp Thông chỉ có tên bài + ký hiệu Kinh Thánh (không chép văn bản
+Kinh Thánh). Phần "Quyết tâm sống" tự soạn cho cấp II, III nằm riêng ở assets/content/lesson_extras.json
+(bản nháp, không do script này sinh).
 """
 from __future__ import annotations
 
@@ -91,6 +95,26 @@ def docx_lines(path: Path) -> list[str]:
     return lines
 
 
+def docx_paragraphs(path: Path) -> list[list[str]]:
+    """Như docx_lines nhưng giữ ngắt dòng mềm (<w:br/>) — mỗi đoạn là danh sách các dòng.
+
+    Dùng cho tài liệu mới (Hôn Nhân, Hiệp Thông); docx_lines giữ nguyên cách cũ để id hỏi–đáp
+    của ba cấp Hồng Ân không đổi.
+    """
+    with zipfile.ZipFile(path) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    out: list[list[str]] = []
+    for p in re.findall(r"<w:p[ >].*?</w:p>", xml, flags=re.S):
+        p = re.sub(r"<w:tab/>", "<w:t>\t</w:t>", p)
+        p = re.sub(r"<w:br[^>]*/>", "<w:t>\n</w:t>", p)
+        text = html.unescape("".join(re.findall(r"<w:t(?: [^>]*)?>(.*?)</w:t>", p, flags=re.S)))
+        text = unicodedata.normalize("NFC", text)
+        rows = [x.strip() for x in text.split("\n") if x.strip()]
+        if rows:
+            out.append(rows)
+    return out
+
+
 def clean(s: str) -> str:
     s = s.replace("\t", " ").replace(" ", " ")
     s = re.sub(r"\s+", " ", s).strip()
@@ -113,7 +137,15 @@ PART = re.compile(r"^PHẦN\s+(IV|III|II|I)\b\s*:?\s*(.*)$")
 CHAPTER = re.compile(r"^CHƯƠNG\s+([IV\d]+)\s*:?\s*(.*)$", re.I)
 TOC_PART = re.compile(r"^Phần\s+(IV|III|II|I)\s*:\s*(.*)$")
 QUESTION = re.compile(r"^H\s*\.\s*(.*)$")
-REF_AT_END = re.compile(r"\(\s*((?:GLCG|GLTĐ|GLHTCG|x\.)[^()]*)\)\s*$")
+# Tiêu đề mục viết HOA dính ở cuối câu đáp (lỗi dàn trang thủ bản cấp III).
+SECTION_TAIL = re.compile(r"\s+((?:\d+\.\s*)?[A-ZĐÂÊÔƠƯĂ][A-ZĐÀ-Ỹ ]{6,})$")
+# Lỗi gõ hiển nhiên trong thủ bản Hồng Ân (ghi rõ để người duyệt kiểm tra lại).
+HB_FIXES = {
+    "trongkinh": "trong kinh",
+    "thÌ giờ": "thì giờ",
+    "Giê-suKi-tô": "Giê-su Ki-tô",
+}
+REF_AT_END = re.compile(r"\(?\s*((?:GLCG|GLTĐ|GLHTCG|x\.)[^()]*)\)\s*$")
 SKIP = ("Ä TÌM BÀI", "TÌM BÀI", "+ + +")
 
 
@@ -129,8 +161,41 @@ def sentence_case_from_toc(body_title: str, toc_title: str | None) -> str:
         if ratio > 0.75:
             return toc
     if body.isupper():
-        return body[:1] + body[1:].lower()
+        low = body[:1] + body[1:].lower()
+        for name in ("Thiên Chúa", "Chúa Giê-su", "Chúa"):
+            low = re.sub(r"(?<!\w)" + re.escape(name.lower()) + r"(?!\w)", name, low)
+        return low
     return body
+
+
+def _is_upper_word(w: str) -> bool:
+    return any(c.isalpha() for c in w) and w == w.upper()
+
+
+def split_glued_verse(title_raw: str) -> tuple[str, str]:
+    """Tách câu Lời Chúa bị dính sau tiêu đề VIẾT HOA. Trả về (tiêu đề, phần câu Lời Chúa hoặc "")."""
+    words = title_raw.split()
+    if len(title_raw) < 60 or len(words) < 6:
+        return title_raw, ""
+    first = next((i for i, w in enumerate(words) if _is_upper_word(w)), None)
+    if first is None:
+        return title_raw, ""
+    last = first
+    i = first + 1
+    while i < len(words):
+        if _is_upper_word(words[i]):
+            last = i
+            i += 1
+            continue
+        # Cho phép một từ thường xen giữa hai cụm VIẾT HOA (vd. "THÁNH THỂ và THÁNH LỄ").
+        if i + 1 < len(words) and _is_upper_word(words[i + 1]):
+            i += 1
+            continue
+        break
+    rest = " ".join(words[last + 1:])
+    if len(words) - last - 1 < 4 or not re.search(r"[“”\"]|\([^()]*\d[^()]*\)\s*$", rest):
+        return title_raw, ""
+    return " ".join(words[: last + 1]), rest
 
 
 def parse_handbook(level: dict) -> tuple[list[dict], list[dict], list[str]]:
@@ -144,7 +209,13 @@ def parse_handbook(level: dict) -> tuple[list[dict], list[dict], list[str]]:
             part_titles.setdefault(ROMAN[m.group(1)], PART_NAMES.get(norm_key(m.group(2)), clean(m.group(2))))
         m = HEADER.match(ln)
         if m and m.group(1)[0].isdigit():
-            title = re.split(r"\s{2,}|\t", m.group(2).strip())[0]
+            chunks = re.split(r"\s{2,}|\t", m.group(2).strip())
+            title = chunks[0]
+            for nxt in chunks[1:]:
+                if nxt[:1].islower():
+                    title += " " + nxt
+                else:
+                    break
             toc_titles.setdefault(str(int(re.sub(r"\D", "", m.group(1)))), title)
 
     try:
@@ -202,6 +273,10 @@ def parse_handbook(level: dict) -> tuple[list[dict], list[dict], list[str]]:
             i += 1
         title_raw = " ".join(title_parts)
         verse_lines: list[str] = []
+        # Tiêu đề VIẾT HOA dính liền câu Lời Chúa trên cùng một dòng (vd. "TỔ CHỨC HỘI THÁNH Người hỏi lần thứ ba: …").
+        title_raw, glued = split_glued_verse(title_raw)
+        if glued:
+            verse_lines.append(glued)
         if title_raw.rstrip().endswith(tuple(OPEN_Q)):
             title_raw = title_raw.rstrip()[:-1]
             verse_lines.append("“")
@@ -244,7 +319,16 @@ def parse_handbook(level: dict) -> tuple[list[dict], list[dict], list[str]]:
                     text += "\n" + p
                 else:
                     text += ("\n" if text.endswith(":") else " ") + p
-            item["a"] = text.strip()
+            text = text.strip()
+            while True:
+                hm = SECTION_TAIL.search(text)
+                if not hm or hm.group(1) != hm.group(1).upper():
+                    break
+                text = text[: hm.start()].rstrip()
+            for bad, good in HB_FIXES.items():
+                text = text.replace(bad, good)
+                item["q"] = item["q"].replace(bad, good)
+            item["a"] = text
             item["id"] = f"{level['id']}_b{int(num):02d}_q{n}"
 
         title = sentence_case_from_toc(re.sub(r"\s*:\s*", " : ", title_raw), toc_titles.get(num))
@@ -366,6 +450,334 @@ def attach_practices(lessons: list[dict], practices: list[tuple[str, str, str]])
     return n
 
 
+# ───────────────────────────── Giáo lý Hôn Nhân ─────────────────────────────
+
+HN_FILE = "GIÁO LÝ HÔN NHÂN.docx"
+HN_LESSON = re.compile(r"^Bài\s*(\d+)\s*\.\s*(.+)$")
+HN_PART = re.compile(r"^PHẦN\s+(MỘT|HAI)\s*:")
+HN_END = re.compile(r"^Lời kết\b")
+HN_SECTION = re.compile(r"^\d+\s*\.?\s*(GHI NHỚ|GỢI Ý SUY NGHĨ|SUY NGHĨ|CẦU NGUYỆN)\s*:?\s*(.*)$")
+HN_QUESTION = re.compile(r"^\d+\s*\.\s*H\s*\.\s*(.*)$")
+HN_PARTS = [{"num": 1, "title": "Ơn gọi hôn nhân"}, {"num": 2, "title": "Gia đình là Hội Thánh tại gia"}]
+FOOTNOTE = re.compile(r"\s*\[\d+\]")
+BULLET_WORDS = r"(?:Một|Hai|Ba|Bốn|Năm|Sáu|Bảy|Tám|Chín|Mười)(?:\s+(?:một|hai))?\s+là\b"
+# Lỗi đánh máy hiển nhiên trong phần trích của tài liệu gốc (ghi rõ để người duyệt kiểm tra lại).
+HN_FIXES = {
+    "cuộc phôn phối": "cuộc hôn phối",
+    "hành vi phụng vu.": "hành vi phụng vụ.",
+    "chắc chắén": "chắc chắn",
+    "sẽù": "sẽ",
+    "họï": "họ",
+    "thờ laỵ": "thờ lạy",
+    "Calcuttta": "Calcutta",
+}
+_hn_fixed: set[str] = set()
+
+
+def hn_text(s: str) -> str:
+    """Làm sạch một dòng trích: bỏ chú thích [n], khoảng trắng thừa, sửa lỗi đánh máy đã liệt kê."""
+    s = clean(FOOTNOTE.sub("", s))
+    for bad, good in HN_FIXES.items():
+        if bad in s:
+            s = s.replace(bad, good)
+            _hn_fixed.add(bad)
+    return s
+
+
+def split_ref(text: str) -> tuple[str, str]:
+    """Tách ký hiệu Kinh Thánh trong ngoặc ở cuối ("… (Mt 19,4-5)." → ("…", "Mt 19,4-5")).
+
+    Hỗ trợ ngoặc lồng nhau như "(Tv 19(18),2-5a)".
+    """
+    t = text.rstrip().rstrip(".").rstrip()
+    if not t.endswith(")"):
+        return text.strip(), ""
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] == ")":
+            depth += 1
+        elif t[i] == "(":
+            depth -= 1
+            if depth == 0:
+                inner = t[i + 1:-1]
+                if not re.search(r"\d", inner):
+                    return text.strip(), ""
+                return t[:i].strip(), clean(inner)
+    return text.strip(), ""
+
+
+def strip_outer_quotes(s: str) -> str:
+    s = s.strip()
+    if s.startswith("“") and s.count("“") == 1 and s.count("”") == 1 and s.rstrip(".").endswith("”"):
+        return s.rstrip(".")[1:-1].strip()
+    return s
+
+
+def join_answer(parts: list[str]) -> str:
+    """Ghép các dòng trả lời; mỗi ý "- Một là…" xuống dòng (giữ nguyên chữ)."""
+    lines: list[str] = []
+    for p in parts:
+        # Ý liệt kê dính liền trên một dòng: "…này:- Một là….- Hai là…"
+        p = re.sub(r"\s*-\s*(?=" + BULLET_WORDS + ")", "\n- ", p)
+        lines.extend(x.strip() for x in p.split("\n") if x.strip())
+    text = ""
+    for ln in lines:
+        if ln.startswith(("-", "–")):
+            ln = "- " + ln.lstrip("-– ").strip()
+            text += ("\n" if text else "") + ln
+        elif not text:
+            text = ln
+        else:
+            text += ("\n" if text.endswith(":") else " ") + ln
+    return text.strip()
+
+
+def parse_hon_nhan() -> tuple[list[dict], list[str]]:
+    paras = docx_paragraphs(REF / HN_FILE)
+    lessons: list[dict] = []
+    anomalies: list[str] = []
+    part = 0
+    cur: dict | None = None
+    for para in paras:
+        head = clean(para[0])
+        if HN_PART.match(head):
+            part += 1
+            cur = None
+            continue
+        if HN_END.match(head):
+            cur = None
+            continue
+        m = HN_LESSON.match(head) if len(para) == 1 else None
+        if m:
+            title = re.sub(r"\s*:\s*", ": ", clean(m.group(2))).strip(" .")
+            cur = {"num": int(m.group(1)), "part": part, "title": title, "intro": [], "sections": {}, "sec": None}
+            lessons.append(cur)
+            continue
+        if cur is None:
+            continue
+        for raw in para:
+            ln = clean(raw)
+            sm = HN_SECTION.match(ln)
+            if sm:
+                key = {"GHI NHỚ": "qa", "CẦU NGUYỆN": "prayer"}.get(sm.group(1), "reflect")
+                cur["sec"] = key
+                cur["sections"].setdefault(key, [])
+                if sm.group(2).strip():
+                    cur["sections"][key].append(sm.group(2).strip())
+                continue
+            if re.match(r"^\[\d+\]", ln):  # chú thích cuối bài → hết phần cầu nguyện
+                cur["sec"] = "footnotes"
+                continue
+            if cur["sec"] is None:
+                cur["intro"].append(raw)
+            elif cur["sec"] != "footnotes":
+                cur["sections"][cur["sec"]].append(raw)
+        if cur["sec"] is None:
+            cur["intro"].append(None)  # ranh giới đoạn (để lấy câu Lời Chúa mở đầu)
+
+    out: list[dict] = []
+    for les in lessons:
+        num = les["num"]
+        lid = f"honnhan_b{num:02d}"
+        # Câu Lời Chúa mở đầu: đoạn đầu tiên (hoặc hai đoạn) cho tới ký hiệu trong ngoặc.
+        verse_lines: list[str] = []
+        for x in les["intro"]:
+            if x is None:
+                if verse_lines and split_ref(hn_text(" ".join(verse_lines)))[1]:
+                    break
+                if len(verse_lines) > 12:
+                    break
+                continue
+            verse_lines.append(x)
+        verse_text, verse_ref = split_ref(hn_text(" ".join(verse_lines)))
+        verse_text = strip_outer_quotes(verse_text)
+        if not verse_ref:
+            anomalies.append(f"{lid}: không tách được ký hiệu câu Lời Chúa mở đầu")
+
+        # Hỏi–đáp mục "GHI NHỚ".
+        qa: list[list] = []
+        nums: list[int] = []
+        for raw in les["sections"].get("qa", []):
+            ln = hn_text(raw)
+            qm = HN_QUESTION.match(ln)
+            if qm:
+                nums.append(int(re.match(r"\d+", ln).group()))  # type: ignore[union-attr]
+                rest = qm.group(1)
+                tm = re.search(r"(?<=[?:.])\s*T\s*\.\s*", rest)
+                if tm:
+                    qa.append([rest[: tm.start()].strip(), [rest[tm.end():].strip()]])
+                else:
+                    qa.append([rest.strip(), []])
+                continue
+            if not qa:
+                continue
+            tm = re.match(r"^T\s*\.\s*(.*)$", ln)
+            if tm:
+                qa[-1][1].append(tm.group(1))
+            elif qa[-1][1]:
+                qa[-1][1].append(ln)
+            else:
+                qa[-1][0] += " " + ln
+        if nums and nums != list(range(1, len(nums) + 1)):
+            anomalies.append(f"{lid}: số thứ tự câu hỏi trong nguồn là {nums} (giữ nguyên các câu, đánh số lại)")
+        qa_out = [
+            {"id": f"{lid}_q{n}", "q": q.strip(), "a": join_answer(a), "ref": ""}
+            for n, (q, a) in enumerate(((q, a) for q, a in qa if a), 1)
+        ]
+
+        # Gợi ý suy nghĩ: mỗi mục "N. …" là một câu; dòng tiếp theo không đánh số thuộc mục trước.
+        reflect: list[str] = []
+        for raw in les["sections"].get("reflect", []):
+            ln = hn_text(raw)
+            for piece in re.split(r"(?<=[?.!”\"])\s*(?=\d+\s*\.\s+\S)", ln):
+                pm = re.match(r"^\d+\s*\.\s*(.*)$", piece)
+                if pm:
+                    reflect.append(pm.group(1).strip())
+                elif reflect:
+                    reflect[-1] += "\n" + piece
+                else:
+                    reflect.append(piece)
+
+        prayer = "\n".join(hn_text(x) for x in les["sections"].get("prayer", []) if hn_text(x)).strip()
+        if not qa_out:
+            anomalies.append(f"{lid}: không có hỏi–đáp")
+        if not prayer:
+            anomalies.append(f"{lid}: không có lời cầu nguyện")
+        if not reflect:
+            anomalies.append(f"{lid}: không có gợi ý suy nghĩ")
+        lesson = {
+            "id": lid,
+            "num": num,
+            "part": les["part"],
+            "title": les["title"],
+            "kind": "lesson",
+            "verse": {"text": verse_text, "ref": verse_ref} if verse_text else None,
+            "qa": qa_out,
+            "reflect": reflect,
+            "prayer": prayer or None,
+        }
+        out.append(lesson)
+    return out, anomalies
+
+
+# ───────────────────────────── Khung bộ Hiệp Thông ─────────────────────────────
+
+HT_FILE = "bộ sách giáo lý hiệp thông.docx"
+HT_STAGES = [
+    # (tên giai đoạn, hồ sơ lứa tuổi, số bài mỗi năm)
+    ("Thiếu nhi I", "chienCon", 24),
+    ("Thiếu nhi II", "chungNhan", 24),
+    ("Thiếu niên I", "monDe", 12),
+    ("Thiếu niên II", "monDe", 12),
+]
+HT_PART_NUM = {"MỘT": 1, "HAI": 2, "BA": 3}
+# Lỗi / điểm khả nghi của bảng nguồn — giữ nguyên tên và ký hiệu như nguồn, ghi chú cho GLV kiểm tra.
+HT_NOTES = {
+    ("ht2", 8): "Nguồn ghi tên bài này trùng với bài 9 và ký hiệu “Mt 2,22-32” (Mt 2 chỉ có 23 câu; "
+                "có lẽ là Lc 2,22-32). Giáo lý viên cần xác minh.",
+    ("ht10", 8): "Bảng nguồn chép bài này trùng nguyên văn với HT12 bài 7 (cả tên bài lẫn ký hiệu) — "
+                 "có thể là lỗi chép bảng. Giáo lý viên cần xác minh.",
+    ("ht10", 9): "Ký hiệu “1Cr 1,22-25-30-31” giữ nguyên như nguồn (có lẽ là 1Cr 1,22-25.30-31). "
+                 "Giáo lý viên cần xác minh.",
+    ("ht8", 10): "Ký hiệu “Gal 4,6-7” viết khác thường (thường là Gl) và trùng ký hiệu HT9 bài 4. "
+                 "Giáo lý viên cần xác minh.",
+    ("ht12", 8): "Ký hiệu “Pr 3,15-17” giữ nguyên như nguồn (có lẽ là 1 Pr 3,15-17). Giáo lý viên cần xác minh.",
+}
+# Viết hoa lại danh từ riêng sau khi đổi tiêu đề VIẾT HOA sang chữ thường (thứ tự: cụm dài trước).
+PROPER = [
+    "Bí tích Thêm sức", "Dân Thiên Chúa", "Thiên Chúa", "Chúa Giêsu", "Chúa Cha", "Đấng Cứu Độ", "Hội Thánh",
+    "Mẹ Maria", "Nước Trời", "Lời Chúa", "Tin Mừng", "Mục Tử", "Tổ phụ", "Giêsu", "Chúa", "Maria",
+]
+
+
+def sentence_case_vi(s: str) -> str:
+    s = clean(s)
+    if s != s.upper():
+        return s
+    low = s[:1] + s[1:].lower()
+    for name in PROPER:
+        low = re.sub(r"(?<!\w)" + re.escape(name.lower()) + r"(?!\w)", name, low)
+    return low[:1].upper() + low[1:]
+
+
+def parse_hiep_thong() -> list[dict]:
+    lines = [clean(x) for x in docx_lines(REF / HT_FILE)]
+    stop = next((i for i, ln in enumerate(lines) if ln.startswith("BÁO CÁO")), len(lines))
+    starts = [i for i, ln in enumerate(lines[:stop]) if "CHƯƠNG TRÌNH GIÁO LÝ THIẾU" in ln]
+    if len(starts) != len(HT_STAGES):
+        raise SystemExit(f"Bảng Hiệp Thông: tìm thấy {len(starts)} chương trình, cần {len(HT_STAGES)}")
+    levels: list[dict] = []
+    year = 0
+    for si, start in enumerate(starts):
+        stage, group, per_year = HT_STAGES[si]
+        block = lines[start + 1: starts[si + 1] if si + 1 < len(starts) else stop]
+        ages = [m.group(1) for ln in block if (m := re.match(r"^NĂM\b.*\((\d+)\s*TUỔI\)$", ln))]
+        themes = ["", "", ""]
+        cols: list[dict] = [{"parts": [], "lessons": []} for _ in range(3)]
+        part = 0
+        i = 0
+        while i < len(block):
+            ln = block[i]
+            if ln.lower() == "chủ đề":
+                themes = [sentence_case_vi(x) for x in block[i + 1: i + 4]]
+                i += 4
+                continue
+            pm = re.match(r"^PHẦN\s+(MỘT|HAI|BA)$", ln)
+            if pm:
+                part = HT_PART_NUM[pm.group(1)]
+                for c in range(3):
+                    cols[c]["parts"].append({"num": part, "title": sentence_case_vi(block[i + 1 + c])})
+                i += 4
+                continue
+            if re.fullmatch(r"\d+", ln):
+                num = int(ln)
+                nxt = block[i + 1: i + 7]
+                if "(" not in nxt[0] and len(nxt) > 1 and re.match(r"^\d?\s?[A-ZĐ][a-zđ]*\s?\d", nxt[1]):
+                    cells = [(nxt[2 * c], nxt[2 * c + 1]) for c in range(3)]  # tên bài / ký hiệu ở hai ô riêng
+                    i += 7
+                else:
+                    cells = [split_ref(x) for x in nxt[:3]]
+                    i += 4
+                for c, (title, ref) in enumerate(cells):
+                    cols[c]["lessons"].append((num, part, title, ref))
+                continue
+            i += 1
+        for c in range(3):
+            year += 1
+            lid = f"ht{year}"
+            lessons = []
+            for num, part_no, title, ref in cols[c]["lessons"]:
+                review = title == title.upper()
+                les = {
+                    "id": f"{lid}_b{num:02d}",
+                    "num": num,
+                    "part": part_no,
+                    "title": sentence_case_vi(title),
+                    "kind": "review" if review else "lesson",
+                    "verse": {"text": "", "ref": ref},
+                    "qa": [],
+                }
+                note = HT_NOTES.get((lid, num))
+                if note:
+                    les["note"] = note
+                lessons.append(les)
+            if len(lessons) != per_year or [x["num"] for x in lessons] != list(range(1, per_year + 1)):
+                raise SystemExit(f"{lid}: đọc được {len(lessons)} bài, cần {per_year}")
+            levels.append({
+                "id": lid,
+                "program": "hiepThong",
+                "title": f"{stage} · Năm {year}",
+                "short": f"HT{year}",
+                "ageGroup": group,
+                "ages": f"{ages[c]} tuổi" if c < len(ages) else "",
+                "goal": themes[c],
+                "source": HT_FILE,
+                "parts": cols[c]["parts"],
+                "lessons": lessons,
+            })
+    return levels
+
+
 def main() -> int:
     if not REF.exists():
         print(f"Không thấy thư mục tài liệu gốc: {REF}", file=sys.stderr)
@@ -395,6 +807,7 @@ def main() -> int:
         print(f"  {lv['id']}: {len(lessons)} bài, {qa_count} câu hỏi–đáp, {len(prayers)} kinh")
         levels_out.append({
             "id": lv["id"],
+            "program": "hongAn",
             "title": lv["title"],
             "short": lv["short"],
             "ageGroup": lv["age_group"],
@@ -417,6 +830,7 @@ def main() -> int:
         tuyen_hua.append({"id": f"tuyenhua_q{n}", "q": q, "a": "\n".join(clean(x) for x in a.split("\n")), "ref": ""})
     levels_out.append({
         "id": "tuyenhua",
+        "program": "tuyenhua",
         "title": "Tuyên hứa Vào Đời",
         "short": "Tuyên hứa",
         "ageGroup": "monDe",
@@ -434,6 +848,39 @@ def main() -> int:
         }],
     })
     print(f"  tuyenhua: {len(tuyen_hua)} câu hỏi–đáp")
+
+    # Bộ Hiệp Thông: khung 12 năm (tên bài + ký hiệu Kinh Thánh, chưa có hỏi–đáp).
+    ht_levels = parse_hiep_thong()
+    for lv in ht_levels:
+        reviews = sum(1 for x in lv["lessons"] if x["kind"] == "review")
+        notes = sum(1 for x in lv["lessons"] if x.get("note"))
+        print(f"  {lv['id']}: {len(lv['lessons'])} bài ({reviews} bài ôn/cử hành, {notes} ghi chú nguồn)"
+              f" · {lv['title']} · {lv['ageGroup']}")
+    levels_out.extend(ht_levels)
+    print(f"  Hiệp Thông: {sum(len(lv['lessons']) for lv in ht_levels)} bài / {len(ht_levels)} năm")
+
+    # Giáo lý Hôn Nhân: 21 bài, hỏi–đáp "Ghi nhớ" + gợi ý suy nghĩ + lời cầu nguyện.
+    hn_lessons, hn_anomalies = parse_hon_nhan()
+    levels_out.append({
+        "id": "honnhan",
+        "program": "honNhan",
+        "title": "Giáo lý Hôn Nhân",
+        "short": "Hôn Nhân",
+        "ageGroup": "monDe",
+        "ages": "Người lớn · dự bị hôn nhân",
+        "goal": "Bí tích Hôn Phối",
+        "source": HN_FILE,
+        "parts": HN_PARTS,
+        "lessons": hn_lessons,
+    })
+    print(f"  honnhan: {len(hn_lessons)} bài, {sum(len(x['qa']) for x in hn_lessons)} câu hỏi–đáp, "
+          f"{sum(len(x['reflect']) for x in hn_lessons)} gợi ý suy nghĩ, "
+          f"{sum(1 for x in hn_lessons if x['prayer'])} lời cầu nguyện, "
+          f"{sum(1 for x in hn_lessons if x['verse'])} câu Lời Chúa")
+    for a in hn_anomalies:
+        print(f"    ! {a}")
+    if _hn_fixed:
+        print(f"    ~ sửa lỗi đánh máy nguồn: {', '.join(sorted(_hn_fixed))}")
 
     (OUT / "lessons.json").write_text(
         json.dumps({"version": 1, "levels": levels_out}, ensure_ascii=False, indent=1), encoding="utf-8")
