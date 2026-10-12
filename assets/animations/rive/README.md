@@ -21,6 +21,7 @@ khung hình đã xem bằng mắt. `test/rive_assets_test.dart` kiểm tra file 
 miễn **giữ đúng tên file và tên state machine `State Machine 1`** (nhớ kiểm tra giấy phép, ghi công trong màn
 "Giới thiệu"). Lưu ý gói Flutter `rive` 0.13.x chỉ đọc định dạng 7; xuất từ editor mới cần kiểm tra lại.
 
-**Để app dùng Rive** phải cài gói Flutter `rive` (^0.13.20) và thay `lib/ui/anim/rive_slot.dart` bằng bản dùng
-`RiveAnimation.asset`. Khi chưa cài, widget `AnimatedAsset` tự dùng bản Lottie (`../lottie/<tên>.json`),
-rồi đến hoạt cảnh vẽ bằng code. Thứ tự ưu tiên: `rive/<tên>.riv` → `lottie/<tên>.json` → vẽ bằng code.
+**App dùng Rive ở đâu:** gói Flutter `rive` 0.13.20 (`lib/ui/anim/rive_slot.dart`) chạy trên **Android**.
+Bản web/PWA và `flutter test` bỏ qua Rive (rive_common tải WASM từ CDN lúc chạy → mất offline; test thiếu thư viện native)
+và dùng bản Lottie (`../lottie/<tên>.json`), rồi đến hoạt cảnh vẽ bằng code. Trong lúc file Rive đang nạp cũng hiện bản Lottie.
+Thứ tự ưu tiên: `rive/<tên>.riv` → `lottie/<tên>.json` → vẽ bằng code.

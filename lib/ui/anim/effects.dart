@@ -22,22 +22,18 @@ class AnimatedAsset extends StatelessWidget {
   Widget build(BuildContext context) {
     final rivePath = 'assets/animations/rive/$name.riv';
     final lottiePath = 'assets/animations/lottie/$name.json';
-    Widget child;
-    final rive = Content.i.hasAsset(rivePath) ? buildRive(rivePath, stateMachine: stateMachine) : null;
-    if (rive != null) {
-      child = rive;
-    } else if (Content.i.hasAsset(lottiePath)) {
-      child = Lottie.asset(
-        lottiePath,
-        repeat: repeat,
-        fit: BoxFit.contain,
-        frameRate: FrameRate.max,
-        errorBuilder: (_, __, ___) => fallback,
-      );
-    } else {
-      child = fallback;
-    }
-    return SizedBox(width: width, height: height, child: child);
+    final Widget nonRive = Content.i.hasAsset(lottiePath)
+        ? Lottie.asset(
+            lottiePath,
+            repeat: repeat,
+            fit: BoxFit.contain,
+            frameRate: FrameRate.max,
+            errorBuilder: (_, __, ___) => fallback,
+          )
+        : fallback;
+    // Rive nạp bất đồng bộ: trong lúc nạp (hoặc nếu file hỏng) hiện bản Lottie / vẽ bằng code.
+    final rive = Content.i.hasAsset(rivePath) ? buildRive(rivePath, stateMachine: stateMachine, placeholder: nonRive) : null;
+    return SizedBox(width: width, height: height, child: rive ?? nonRive);
   }
 }
 

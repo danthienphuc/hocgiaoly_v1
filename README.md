@@ -83,13 +83,15 @@ Chưa có `key.properties` thì bản release ký bằng khoá debug.
 |---|---|
 | Trích lại bài học + kinh từ thủ bản (`.ref/giao-ly/*.docx`) | `python3 -I tool/extract_content.py` |
 | Sinh lại 10 hoạt cảnh Lottie gốc | `python3 -I tool/make_lottie.py` |
+| Sinh lại 5 hoạt cảnh Rive gốc | `python3 -I tool/make_rive.py` |
 | Sinh manifest cập nhật nội dung (OTA, #49) | `python3 -I tool/make_ota_manifest.py` |
 
 - Nội dung soạn tay (`assets/content/saints|daily|seasons|explore|family.json`) là **bản nháp — cần giáo lý viên / cha xứ duyệt** trước khi phát hành công khai.
 - Thủ bản Hồng Ân Huấn Giáo cần **xin phép Ban Giáo lý Giáo phận Xuân Lộc** trước khi phát hành ngoài phạm vi giáo xứ.
 - Quy trình soạn & duyệt: [idea/10-quy-trinh-noi-dung.md](idea/10-quy-trinh-noi-dung.md).
 
-**Hoạt cảnh Rive:** thả file `.riv` vào `assets/animations/rive/` (xem README trong thư mục đó). App tự chọn Rive → Lottie → hoạt cảnh vẽ bằng code.
+**Hoạt cảnh:** 5 hoạt cảnh Rive (`assets/animations/rive/`, sinh bằng `tool/make_rive.py`) chạy trên Android; bản web dùng Lottie để giữ offline.
+App tự chọn Rive → Lottie → hoạt cảnh vẽ bằng code. Có thể thay bằng file `.riv` vẽ tay, giữ đúng tên file và tên state machine.
 
 ## Cấu trúc mã nguồn
 

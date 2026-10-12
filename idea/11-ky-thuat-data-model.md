@@ -168,7 +168,7 @@ python3 -I tool/extract_content.py   # chỉ cần Python 3, không cần thư v
 | Lớp | Cách làm |
 |---|---|
 | Lottie | 10 file tự sinh bằng `tool/make_lottie.py` (dove, sparkle, heart, check, sunrise, star, bell, bloom, candle, leaf) — có test đọc được (`test/lottie_test.dart`) |
-| Rive | Khe cắm sẵn: thả `assets/animations/rive/<tên>.riv` + cài gói `rive` (xem `assets/animations/rive/README.md`, `lib/ui/anim/rive_slot.dart`) |
+| Rive | 5 file tự sinh bằng `tool/make_rive.py` (angel, dove, candle, sparkle, bloom; mỗi file có state machine `State Machine 1`), đã kiểm bằng runtime Rive chính thức. Gói `rive` 0.13.20 chỉ dùng trên Android (`lib/ui/anim/rive_slot.dart`); web bỏ qua vì rive_common tải WASM từ CDN lúc chạy |
 | Vẽ bằng code | Vườn nho (`garden.dart`), nến, vòng thở, Thiên Thần Nhỏ, lật thẻ 3D, nền trôi, pháo giấy (`effects.dart`, `confetti.dart`) |
 | Hiệu ứng giao diện | `flutter_animate` (xuất hiện lần lượt, nảy, lắc), chuyển trang mềm (`SoftPageTransitionsBuilder`) |
 

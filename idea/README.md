@@ -4,17 +4,40 @@
 >
 > Thư mục này viết đầy đủ kế hoạch *"Học giáo lý & gắn kết đức tin hằng ngày cho trẻ"* (đã duyệt), gồm các tính năng **#57–#110**. Câu hỏi trung tâm: vì sao một em **tự** mở app mỗi ngày, học bằng nhiều cách, nhớ được lâu, và hình thành thói quen cầu nguyện **ngoài đời thật**.
 
-## Trạng thái triển khai (12/10/2026)
+## Trạng thái triển khai (13/10/2026)
 
-Toàn bộ #57–#110 đã có trong app Flutter. Chi tiết kỹ thuật ở [11-ky-thuat-data-model.md](11-ky-thuat-data-model.md).
+Toàn bộ #57–#110 đã có trong app Flutter, cùng phần giáo lý viên, quản trị và đồng bộ lớp (#17–#49, #99 giỏ hoa lớp).
+Chi tiết kỹ thuật: [11-ky-thuat-data-model.md](11-ky-thuat-data-model.md) và [13-dong-bo-glv-quan-tri.md](13-dong-bo-glv-quan-tri.md).
 
 **Kiểm chứng:**
-- `dart analyze`: 0 vấn đề.
-- `flutter test`: 365/365 test qua, chạy ở 3 hồ sơ, cỡ màn 390×844 và 360×740.
-- Build được APK release và bản web/PWA.
+- `dart analyze lib test`: 0 vấn đề.
+- `flutter test`: 707/707 test qua, chạy ở 3 hồ sơ, cỡ màn 390×844 và 360×740.
+- `node --test backend/apps_script/test/`: 90/90 test qua (mã Apps Script thật chạy với Google giả lập).
+- Build được APK release (ký bằng khoá riêng, tách theo ABI) và bản web/PWA; đã chạy thử trên máy ảo Android 15 (onboarding, trang chủ, hoạt cảnh Rive, đăng nhập GLV và điểm danh qua máy chủ mô phỏng).
 
 | Nhóm | Tính năng | Mã nguồn |
 |---|---|---|
+| Hồ sơ lứa tuổi, nhiều hồ sơ/1 máy, giới hạn thời gian | §2, #108 | `lib/core/age_group.dart`, `lib/features/onboarding`, `lib/features/parent`, `lib/features/wellbeing` |
+| Phút Gặp Chúa, ý nguyện, lọ biết ơn, nhật ký | #80, #83, #84, #64 | `lib/features/encounter`, `lib/features/pray` |
+| Học & ghi nhớ, kinh nguyện, Rung Chuông Vàng | #57 (truyện ở Khám phá), #66, #68–#79, #104 | `lib/features/learn`, `lib/features/prayers`, `lib/features/classroom` |
+| Chuẩn bị bí tích, karaoke đọc theo, cây 7 ơn, câu vè | #58–#60, #65, #73, #74, #86–#88 | `lib/features/kids_extras` |
+| Lời nhắc, widget | #81, #85–#90 | `lib/core/notifications.dart`, `lib/core/home_widget_service.dart`, `android/` |
+| Mùa phụng vụ | #91–#97, #12 | `lib/core/liturgy.dart`, `lib/features/seasons` |
+| Khích lệ | #98–#103, #105 | `lib/features/rewards` |
+| Khám phá, gia đình | #57–#65, #67, #106–#110 | `lib/features/explore`, `lib/features/family` |
+| Giáo lý viên | #17–#30, #46 | `lib/features/teacher` |
+| Quản trị xứ đoàn | #31–#36, #48 | `lib/features/admin` |
+| Lớp của con, nhắc theo giáo xứ, giỏ hoa lớp, video, OTA | #36–#45, #48, #49, #99, #15 | `lib/features/parent_class`, `lib/core/ota` |
+| Đồng bộ (Google Sheet + Apps Script) | idea/13 | `lib/core/sync`, `backend/apps_script` |
+
+**Chưa làm, hoặc mới có phần khung:**
+- Apps Script mới chạy với Google giả lập và máy chủ mô phỏng, **chưa thử trên Google thật**.
+- Bộ Hiệp Thông: mới có khung 216 bài (tên bài + ký hiệu), chưa có hỏi–đáp.
+- Tin Mừng hằng ngày theo lịch phụng vụ: cần quyền bản dịch.
+- Danh sách video đã duyệt (`media.json`) và địa chỉ cập nhật nội dung (OTA) đang để trống.
+- Mọi nội dung soạn tay vẫn là bản nháp, cần duyệt.
+
+---|---|---|
 | Hồ sơ lứa tuổi, nhiều hồ sơ/1 máy | §2, #108 | `lib/core/age_group.dart`, `lib/features/onboarding`, `lib/features/parent` |
 | Phút Gặp Chúa, ý nguyện, lọ biết ơn, nhật ký | #80, #83, #84, #64 | `lib/features/encounter`, `lib/features/pray` |
 | Học & ghi nhớ, kinh nguyện, Rung Chuông Vàng | #57 (truyện ở Khám phá), #66, #68–#79, #104 | `lib/features/learn`, `lib/features/prayers`, `lib/features/classroom` |

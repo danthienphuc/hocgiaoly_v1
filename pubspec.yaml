@@ -30,6 +30,7 @@ dependencies:
   http: ^1.6.0
   crypto: ^3.0.7
   barcode: ^2.2.9
+  rive: ^0.13.20
 
 dev_dependencies:
   flutter_test:
