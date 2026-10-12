@@ -145,6 +145,28 @@ HB_FIXES = {
     "thÌ giờ": "thì giờ",
     "Giê-suKi-tô": "Giê-su Ki-tô",
 }
+# Dính chữ trong nguồn, gặp ở mọi trường (câu Lời Chúa, bài đọc…), sửa lần cuối trên toàn bộ dữ liệu.
+TEXT_FIXES = {
+    "Giê-suKi-tô": "Giê-su Ki-tô",
+    "Thần.A-men": "Thần. A-men",
+    "Thánh Kinh.Cả": "Thánh Kinh. Cả",
+    "(Th.Giê-rô-ni-mô)": "(Th. Giê-rô-ni-mô)",
+}
+
+
+def fix_all_text(v):
+    """Áp TEXT_FIXES cho mọi chuỗi trong dữ liệu (giữ nguyên cấu trúc, id)."""
+    if isinstance(v, str):
+        for bad, good in TEXT_FIXES.items():
+            v = v.replace(bad, good)
+        return v
+    if isinstance(v, list):
+        return [fix_all_text(x) for x in v]
+    if isinstance(v, dict):
+        return {k: fix_all_text(x) for k, x in v.items()}
+    return v
+
+
 REF_AT_END = re.compile(r"\(?\s*((?:GLCG|GLTĐ|GLHTCG|x\.)[^()]*)\)\s*$")
 SKIP = ("Ä TÌM BÀI", "TÌM BÀI", "+ + +")
 
@@ -882,6 +904,8 @@ def main() -> int:
     if _hn_fixed:
         print(f"    ~ sửa lỗi đánh máy nguồn: {', '.join(sorted(_hn_fixed))}")
 
+    levels_out = fix_all_text(levels_out)
+    all_prayers = fix_all_text(all_prayers)
     (OUT / "lessons.json").write_text(
         json.dumps({"version": 1, "levels": levels_out}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "prayers.json").write_text(
