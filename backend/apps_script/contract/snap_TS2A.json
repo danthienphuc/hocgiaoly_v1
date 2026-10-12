@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "d": {
+    "ver": "ad2bc39674d4",
+    "lop": {
+      "ma": "TS2A",
+      "ten": "Thêm Sức 2A",
+      "ma_khoi": "TS",
+      "level_id": "cap2",
+      "lich_hoc": "CN 09:30-10:45",
+      "phong": "Phòng 5",
+      "ngay_bi_tich": "2027-05-23",
+      "glv": "Maria Nguyễn Thị Ngọc"
+    },
+    "lich": [
+      {
+        "ngay": "2026-10-18",
+        "loai": "hoc",
+        "tieu_de": "Bài 6 — Chúa Thánh Thần",
+        "pham_vi": "TS",
+        "bai": "cap2_b06",
+        "ghi_chu": ""
+      },
+      {
+        "ngay": "2026-10-25",
+        "loai": "han_nop",
+        "tieu_de": "Nộp bản sao giấy Rửa Tội",
+        "pham_vi": "TS2A",
+        "bai": "",
+        "ghi_chu": "Nộp cho GLV lớp"
+      },
+      {
+        "ngay": "2027-05-23",
+        "loai": "bi_tich",
+        "tieu_de": "Thêm Sức",
+        "pham_vi": "TS",
+        "bai": "",
+        "ghi_chu": ""
+      }
+    ],
+    "yNguyen": [
+      {
+        "id": "yn001",
+        "ngay": "2026-10-11",
+        "noi_dung": "Cầu cho các bạn trong lớp đang ốm mau khoẻ.",
+        "het_han": "2026-10-31"
+      }
+    ],
+    "bangTin": [
+      {
+        "id": "bt002",
+        "ngay": "2026-10-10",
+        "het_han": "2026-10-26",
+        "tieu_de": "Họp phụ huynh khối Thêm Sức",
+        "noi_dung": "Sau Thánh Lễ thiếu nhi Chúa Nhật 25/10 tại hội trường giáo xứ.",
+        "link": "",
+        "anh": "",
+        "ghim": false
+      }
+    ],
+    "gioHoa": {
+      "tong": 35,
+      "theoLoai": {
+        "prayer": 23,
+        "mass": 2,
+        "sacrifice": 1,
+        "deed": 2,
+        "rosary": 4,
+        "memorize": 1,
+        "lesson": 2
+      },
+      "nguoiGop4Tuan": 6,
+      "hien": true
+    },
+    "buoi": [
+      "2026-09-13",
+      "2026-09-20",
+      "2026-09-27",
+      "2026-10-04",
+      "2026-10-11"
+    ],
+    "xemDiem": true,
+    "hs": {
+      "17f82a1c77bc4de1": "1.QKoRAxQTBqMu-roo.LNN1wuGWPHz5TeYq4qkDruYHoBuoFLX5JmA6MQfQCRxeV9z4RVgu3QjbST03bdhKlnxuEFh31uaPKVS6BnLkZyf1HFKrHaHBphgKQkoqpLETn_h1SkfwBpljQ5dGhvWZxzBrgNRpmw.ox3y1NyEQedR07yhDDjG9w",
+      "1db1847d67196cda": "1.H4shpV-D04kFVYr-.OW9dj_QsXjZxROmtYHmTS4yj15BCVXnoH2v2uv_cuVcU5Uufqd0F4BK4sZbXlbLDLcRZ1QBQpB7YxmUFfjQdwCNszqDuRz5F2ExcOadbN9GURMjxX6hVqa8NR1EYkvU3U-ZlARjv-g._juGSJG6zs9Dxy96rijLDg",
+      "2fc192351b85e644": "1.3hmekQUPh2FKlYwa.PkbWGnbK-3xKGoOWb575Jv9GHAeltmcmQzIOnRi9nRan4MyzYs_VkLGjQArzUeRTFCCvoFxhuENZLO82XflJ39NEzsVpwWgSQySO3JjhpfbI7p6ftgqJ2GIaz2x7KH_4aalsTNS_74TSFsu6KbYjt7jrzJTDomu2f8jOQZeRmEPIWdxZPIvUUDoN.WJnPFGDCT4tdy40ZEczzYA",
+      "6621784643ab6805": "1.4BThbtwGsSqHHej-.Pi3dxd_rvkc8zRm0ycfrt8IHWlW67xLTtKFssaJyDx9S2BUZesH87xDmD6Wm1VCi3eCn9XYzv15GEYzKvpylbigtCmtF14ZiIYe3nyGieN20R8c.dIYeBa6TJF6BCtlDR9cCWg",
+      "94a3031f656476f6": "1.fXl3H4qELTjYxKcN.8VIg0GVwf9-nuDrCFPfoDgj7asRvJSJvQfYRkpok5XlkKpLtoT-Twkdh2i9-n6FDgASOUrlngTcpGN2Pa4vPIPlQQNB04Tv-2II6ABybKrs9SW4pgOKvzBz6vdJWLxtC0rcANSw48WEIUnjonIUWo5GtxpY.fjpYpG0j8mIsMjXTtunmqw",
+      "a3143c96d5944edb": "1.aDZSmsVXsrVHFZAa.TDqBJYSKKy3AZbyaL47yW8VuwIP6eexPw1iobqjzHlzb3PR5V2oh9YTul7fXem7--f-Hlvvca-Ee8j2x3vtz4Gavgh98x4ErZQYP0m8YgDdMQHs1myNfKxneO3-oEA.ekmDvSWYXVWhBgzAgQCuOQ",
+      "a3422ddfe85e934d": "1.8at0jD7mA1ychTlP.A7HyFrh1q-Ipn-U4i2dpVvOOZonhO8ZRn3jTuqQ_2uqbXuhGHfyYenj-QbSnTOIiXuQ7PGprEyBgCkUwCAZ9XyNrMyqmNPsZKmkAJfZqN6pik5NWhMeuwItGrJJEVTTfN5MCMARo697auDvdZFBR79KlvTiishFH4dzHFuiPDHB0iJkIKXFucBs.jBLbC85Ud9QdS_n0a4N1rw",
+      "c5c95e40947e930b": "1.rifxqOVZKWbE4s9V.sShH7VHNrzHh13Nm3stf055dMujHqUTBY-Hec5Xceh4t2u7IlZC-nFvlHL0YuLP31hHxvF5wm0xdhgX9lCgESXadKGV80qx8MFMTOx4gy7SynVAHt2Ojx6k.Dz7TFJCv0cT6OhC2rpi01A",
+      "d444376b436da2fe": "1.E9pYIsTU2wcDrVF_.JPUYA6h3u5brPfDiJuWvWzUOvL5D5l7LzpoI10XmYVmOkTYNBK202prdYPEGLIFEdnoTNhGqtlq4Du5qemZwku_rIufVcEcS41VF6TKUCJLojMoMYSnVcE6FhNRBToyj5oZcipXqzlYrrsnaMqkcpkk8JkfVtzD94F66QwxDZrA.acZ2zvDCDtBpmKPYPP0rgg"
+    }
+  },
+  "sv": 23
+}

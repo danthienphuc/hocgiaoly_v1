@@ -1,0 +1,191 @@
+{
+  "request": {
+    "api": 1,
+    "app": "2.0.0",
+    "a": "batch",
+    "t": "<token GLV01>",
+    "p": {
+      "ops": [
+        {
+          "cid": "c0ntract0000att2",
+          "a": "att.put",
+          "ts": 1791853170000,
+          "p": {
+            "lop": "TS2A",
+            "ngay": "2026-10-11",
+            "buoi": "hoc",
+            "items": [
+              {
+                "hs": "HS0009",
+                "tt": "P"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000att1",
+          "a": "att.put",
+          "ts": 1791853140000,
+          "p": {
+            "lop": "TS2A",
+            "ngay": "2026-10-13",
+            "buoi": "khac",
+            "items": [
+              {
+                "hs": "HS0001",
+                "tt": "C",
+                "cach": "tay"
+              },
+              {
+                "hs": "HS0002",
+                "tt": "V"
+              },
+              {
+                "hs": "HS0003",
+                "tt": "C",
+                "cach": "qr"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000bad1",
+          "a": "att.put",
+          "p": {
+            "lop": "TS2A",
+            "ngay": "2026-10-11",
+            "buoi": "hoc",
+            "items": [
+              {
+                "hs": "HS0011",
+                "tt": "C"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000bad2",
+          "a": "att.put",
+          "p": {
+            "lop": "TS2B",
+            "ngay": "2026-10-11",
+            "buoi": "hoc",
+            "items": [
+              {
+                "hs": "HS0011",
+                "tt": "C"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000bad3",
+          "a": "score.put",
+          "p": {
+            "lop": "TS2A",
+            "items": [
+              {
+                "hs": "HS0001",
+                "loai": "mieng",
+                "dot": "2026-10-11",
+                "diem": "11"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000bad4",
+          "a": "att.put",
+          "p": {
+            "lop": "TS2A",
+            "ngay": "2027-12-01",
+            "buoi": "hoc",
+            "items": [
+              {
+                "hs": "HS0001",
+                "tt": "C"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "x",
+          "a": "att.put",
+          "p": {}
+        },
+        {
+          "cid": "c0ntract0000bad5",
+          "a": "journal.put",
+          "p": {}
+        }
+      ]
+    }
+  },
+  "response": {
+    "ok": true,
+    "d": {
+      "results": [
+        {
+          "cid": "c0ntract0000att2",
+          "ok": true,
+          "seq": 27
+        },
+        {
+          "cid": "c0ntract0000att1",
+          "ok": true,
+          "dup": true,
+          "seq": 24
+        },
+        {
+          "cid": "c0ntract0000bad1",
+          "ok": false,
+          "err": {
+            "code": "VALIDATION",
+            "msg": "Học sinh HS0011 không thuộc lớp TS2A."
+          }
+        },
+        {
+          "cid": "c0ntract0000bad2",
+          "ok": false,
+          "err": {
+            "code": "FORBIDDEN",
+            "msg": "Bạn không phụ trách lớp TS2B."
+          }
+        },
+        {
+          "cid": "c0ntract0000bad3",
+          "ok": false,
+          "err": {
+            "code": "VALIDATION",
+            "msg": "Điểm phải từ 0 đến 10."
+          }
+        },
+        {
+          "cid": "c0ntract0000bad4",
+          "ok": false,
+          "err": {
+            "code": "VALIDATION",
+            "msg": "Ngày 2027-12-01 nằm ngoài năm học."
+          }
+        },
+        {
+          "cid": "x",
+          "ok": false,
+          "err": {
+            "code": "BAD_REQUEST",
+            "msg": "Thiếu mã thao tác (cid)."
+          }
+        },
+        {
+          "cid": "c0ntract0000bad5",
+          "ok": false,
+          "err": {
+            "code": "BAD_REQUEST",
+            "msg": "Thao tác không hỗ trợ: journal.put"
+          }
+        }
+      ]
+    },
+    "sv": 27
+  }
+}

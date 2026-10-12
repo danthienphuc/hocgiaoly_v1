@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "d": {
+    "ver": "7e93521e3f89",
+    "ten_xu": "Giáo xứ Thánh Giuse (mẫu)",
+    "nam_hoc": "2026-2027",
+    "ngay_bat_dau": "2026-09-06",
+    "ngay_ket_thuc": "2027-05-30",
+    "lichLe": [
+      {
+        "thu": "CN",
+        "gio": "05:30",
+        "ten": "Lễ sáng sớm",
+        "doi_tuong": "",
+        "dia_diem": "Nhà thờ chính"
+      },
+      {
+        "thu": "CN",
+        "gio": "07:30",
+        "ten": "Lễ thiếu nhi",
+        "doi_tuong": "Thiếu nhi",
+        "dia_diem": "Nhà thờ chính"
+      },
+      {
+        "thu": "CN",
+        "gio": "17:30",
+        "ten": "Lễ chiều Chúa Nhật",
+        "doi_tuong": "",
+        "dia_diem": "Nhà thờ chính"
+      },
+      {
+        "thu": "T2",
+        "gio": "05:00",
+        "ten": "Lễ ngày thường",
+        "doi_tuong": "",
+        "dia_diem": "Nhà nguyện"
+      },
+      {
+        "thu": "T7",
+        "gio": "18:00",
+        "ten": "Lễ vọng Chúa Nhật",
+        "doi_tuong": "",
+        "dia_diem": "Nhà thờ chính"
+      }
+    ],
+    "lich": [
+      {
+        "ngay": "2026-09-06",
+        "loai": "hoc",
+        "tieu_de": "Khai giảng năm học giáo lý",
+        "pham_vi": "all",
+        "bai": "",
+        "ghi_chu": "Thánh Lễ khai giảng 7:30"
+      },
+      {
+        "ngay": "2026-11-01",
+        "loai": "le_trong",
+        "tieu_de": "Lễ Các Thánh Nam Nữ",
+        "pham_vi": "all",
+        "bai": "",
+        "ghi_chu": ""
+      },
+      {
+        "ngay": "2026-12-20",
+        "loai": "nghi",
+        "tieu_de": "Nghỉ học mừng Giáng Sinh",
+        "pham_vi": "all",
+        "bai": "",
+        "ghi_chu": "Học lại 10/01"
+      },
+      {
+        "ngay": "2027-01-10",
+        "loai": "thi",
+        "tieu_de": "Kiểm tra học kỳ I",
+        "pham_vi": "all",
+        "bai": "",
+        "ghi_chu": ""
+      }
+    ],
+    "bangTin": [
+      {
+        "id": "bt001",
+        "ngay": "2026-10-01",
+        "het_han": "2026-10-31",
+        "tieu_de": "Tháng Mân Côi",
+        "noi_dung": "Mời các em cùng gia đình lần chuỗi Mân Côi mỗi tối trong tháng Mười.",
+        "link": "",
+        "anh": "",
+        "ghim": true
+      }
+    ],
+    "taiNguyen": [
+      {
+        "id": "tn001",
+        "bai": "cap2_b06",
+        "loai": "youtube",
+        "ma": "aBcDeFgHiJk",
+        "tieu_de": "Chúa Thánh Thần là ai? (phim hoạt hình)",
+        "lua_tuoi": "chungNhan"
+      }
+    ],
+    "congKhai": {
+      "cha_xu": "Lm. Phêrô Nguyễn Văn Mẫu",
+      "truong_ban": "Giuse Trần Văn Quản",
+      "lien_he": "0900 000 000 (Ban Giáo lý — số giả)",
+      "pwa_url": "",
+      "le_buoc": [
+        "12-25",
+        "08-15",
+        "11-01"
+      ],
+      "bible_url_template": "",
+      "nguon_noi_dung": "",
+      "qr_cua_nha_tho": true,
+      "app_toi_thieu": "2.0.0",
+      "khoi": [
+        {
+          "ma_khoi": "XL",
+          "ten_khoi": "Xưng Tội – Rước Lễ",
+          "chuong_trinh": "hongAn",
+          "level_id": "cap1",
+          "bi_tich": "Rước Lễ Lần Đầu"
+        },
+        {
+          "ma_khoi": "TS",
+          "ten_khoi": "Thêm Sức",
+          "chuong_trinh": "hongAn",
+          "level_id": "cap2",
+          "bi_tich": "Thêm Sức"
+        }
+      ]
+    }
+  },
+  "sv": 23
+}

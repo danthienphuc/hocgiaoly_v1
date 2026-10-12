@@ -1,0 +1,163 @@
+{
+  "_note": "Sinh bởi tools/gen_vectors.mjs (node:crypto). GAS (src/20_crypto.js) và Dart (lib/core/sync/seal.dart) phải khớp.",
+  "formula": {
+    "norm": "viết hoa, bỏ '-'/khoảng trắng, O→0, I/L→1; ^[0-9A-HJKMNP-TV-Z]{12}$",
+    "K": "HMAC_SHA256(key=utf8(norm), msg=\"hgl1|\"+p+\"|\"+ma_lop)",
+    "id16": "hex(K(\"id\"))[0..16]",
+    "seal": "ks_i=HMAC(K(\"enc\"), nonce‖u32be(i)); ct=utf8(pt) XOR ks; tag=HMAC(K(\"mac\"), nonce‖ct)[0..16]; \"1.\"+b64url(nonce)+\".\"+b64url(ct)+\".\"+b64url(tag)",
+    "checkinProof": "hex(HMAC(K(\"chk\"), ngay+\"|\"+door))[0..32]"
+  },
+  "norm": [
+    {
+      "in": "k7m2-qx9a-b3cd",
+      "out": "K7M2QX9AB3CD"
+    },
+    {
+      "in": "TABP 5FP9 V37E",
+      "out": "TABP5FP9V37E"
+    },
+    {
+      "in": "oil0-oil0-oil0",
+      "out": "011001100110"
+    },
+    {
+      "in": "tabp5fp9v37e",
+      "out": "TABP5FP9V37E"
+    },
+    {
+      "in": "ABCDEFGHJKMU",
+      "out": null
+    },
+    {
+      "in": "ABC",
+      "out": null
+    },
+    {
+      "in": "TABP5FP9V37E1",
+      "out": null
+    },
+    {
+      "in": "",
+      "out": null
+    }
+  ],
+  "seal": [
+    {
+      "code": "TABP5FP9V37E",
+      "lop": "TS2A",
+      "pt": "{\"n\":\"Maria Nguyễn Thị An\",\"a\":\"CCCCC\",\"m\":[\"2026-10-04\",\"2026-10-11\"],\"s\":[[\"mieng\",\"2026-10-04\",8]],\"hk\":\"T\"}",
+      "nonce": "HyYtNDtCSVBXXmVs",
+      "id16": "2fc192351b85e644",
+      "sealed": "1.HyYtNDtCSVBXXmVs.PO2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA.JkXXHjRysMVvg_LeMK1M4Q"
+    },
+    {
+      "code": "EQA9BP5GD8H1",
+      "lop": "TS2A",
+      "pt": "",
+      "nonce": "PkVMU1phaG92fYSL",
+      "id16": "d444376b436da2fe",
+      "sealed": "1.PkVMU1phaG92fYSL..KHqo4sYD3WxqYu3a3W3P1A"
+    },
+    {
+      "code": "9TGCWCVS1JWN",
+      "lop": "TS2A",
+      "pt": "Mot khoi dung 32 byte!!!!!!!!!!!",
+      "nonce": "XWRrcnmAh46VnKOq",
+      "id16": "a3422ddfe85e934d",
+      "sealed": "1.XWRrcnmAh46VnKOq.WgomON0gtolt8NWjjXizeoZInmpELZEZb-08TaJZ4rE.gNEToT7ptLbbmSDi2J_M6A"
+    },
+    {
+      "code": "HQ31MRJJ225H",
+      "lop": "TS2A",
+      "pt": "Mot khoi dung 64 byte!!!!!!!!!!!Mot khoi dung 64 byte!!!!!!!!!!!",
+      "nonce": "fIOKkZifpq20u8LJ",
+      "id16": "c5c95e40947e930b",
+      "sealed": "1.fIOKkZifpq20u8LJ.BiexXi2wPlwhOOTctn3-2Ko8_BR78SLXr8-R-vV4E-b3tD1fhzFMNYqLpFuUB9LPwK3Rrj9Q6h3qKsea5ztfDA.5no4MPtSdvXHzWyzEI5TXQ"
+    },
+    {
+      "code": "7ZXG8JEE4CB8",
+      "lop": "TS2B",
+      "pt": "Chúa ở cùng con 🙏 — Kinh Lạy Cha, Kinh Kính Mừng, Kinh Sáng Danh, lặp lại nhiều lần cho dài hơn 64 byte.",
+      "nonce": "m6KpsLe-xczT2uHo",
+      "id16": "856cfbd4d68e9aea",
+      "sealed": "1.m6KpsLe-xczT2uHo.srikHDMXYGgUCBqevuilgMQLVZW_c0tmaEYd0yRsfkE9y00CYBM59CDVKgn-6IrbdOgPrhi8dNLMvuXm9EMGYJdSweWU9L1uruqV2ZT0QIYCorlhir2toBd9FhoNHCIuHJFAwr4F_22XDPPv0ryXTU-Wf1cjfUHFq4aECmIRExnv.Qi3eRxoSB96a6nLIp4huvA"
+    },
+    {
+      "code": "99P4AA926TVA",
+      "lop": "XL1A",
+      "pt": "{\"n\":\"Giuse\",\"a\":\"-\",\"m\":[]}",
+      "nonce": "usHIz9bd5Ovy-QAH",
+      "id16": "8ca09ec8ababc031",
+      "sealed": "1.usHIz9bd5Ovy-QAH.y3SrnGoakLbG01flNOMxZ-7-XvX8EqxSUuQz7g.kj3S45XjNksvaqiE6N-NSw"
+    }
+  ],
+  "reject": [
+    {
+      "why": "sửa 1 bit bản mã",
+      "code": "TABP5FP9V37E",
+      "lop": "TS2A",
+      "sealed": "1.HyYtNDtCSVBXXmVs.Pe2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA.JkXXHjRysMVvg_LeMK1M4Q"
+    },
+    {
+      "why": "sai mã cá nhân",
+      "code": "EQA9BP5GD8H1",
+      "lop": "TS2A",
+      "sealed": "1.HyYtNDtCSVBXXmVs.PO2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA.JkXXHjRysMVvg_LeMK1M4Q"
+    },
+    {
+      "why": "sai lớp",
+      "code": "TABP5FP9V37E",
+      "lop": "TS2B",
+      "sealed": "1.HyYtNDtCSVBXXmVs.PO2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA.JkXXHjRysMVvg_LeMK1M4Q"
+    },
+    {
+      "why": "sai phiên bản",
+      "code": "TABP5FP9V37E",
+      "lop": "TS2A",
+      "sealed": "2.HyYtNDtCSVBXXmVs.PO2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA.JkXXHjRysMVvg_LeMK1M4Q"
+    },
+    {
+      "why": "thiếu phần",
+      "code": "TABP5FP9V37E",
+      "lop": "TS2A",
+      "sealed": "1.HyYtNDtCSVBXXmVs.PO2OQghjN5D0sZGZTXZUn5k4as9OxDkuNgZ14gXPzuAY5Qc3VMvpI2YcmSl-P31phOysqdVDtWAikSgjQ0Io0DWDiJMo6E5oMekTRGmUQ5Q1y-jLBWCpF5bWmgRUZOBiHXhzX4WyNRfMtP4t1vXvBDBiPA"
+    }
+  ],
+  "checkin": [
+    {
+      "code": "TABP5FP9V37E",
+      "lop": "TS2A",
+      "ngay": "2026-10-11",
+      "door": "Ab3-_x",
+      "proof": "feef144c339621b0a6ac7efdd7c7fb2b"
+    }
+  ],
+  "pin": [
+    {
+      "salt": "seedGLV01",
+      "pin": "246810",
+      "pepper": "pepper-test",
+      "iter": 500,
+      "hash": "f8a15b0c4f3a89a092c4981a83e464ad51a5d3875178ee2796152a67cc747c8c"
+    },
+    {
+      "salt": "S4LT",
+      "pin": "000000",
+      "pepper": "",
+      "iter": 500,
+      "hash": "2c987911e1e285205ad1ad86febfb5eb9620a7df5b96fc43d9c7783e96960482"
+    }
+  ],
+  "token": [
+    {
+      "payload": {
+        "m": "GLV01",
+        "r": "glv",
+        "e": 0,
+        "x": 1797037200
+      },
+      "secret": "secret-test",
+      "token": "eyJtIjoiR0xWMDEiLCJyIjoiZ2x2IiwiZSI6MCwieCI6MTc5NzAzNzIwMH0.w0LhnCzm4A4k5MejqbDaK9aDMCoqR8-V"
+    }
+  ]
+}

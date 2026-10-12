@@ -1,0 +1,96 @@
+{
+  "request": {
+    "api": 1,
+    "app": "2.0.0",
+    "a": "batch",
+    "t": "<token GLV01>",
+    "p": {
+      "ops": [
+        {
+          "cid": "c0ntract0000att1",
+          "a": "att.put",
+          "ts": 1791853140000,
+          "p": {
+            "lop": "TS2A",
+            "ngay": "2026-10-13",
+            "buoi": "khac",
+            "items": [
+              {
+                "hs": "HS0001",
+                "tt": "C",
+                "cach": "tay"
+              },
+              {
+                "hs": "HS0002",
+                "tt": "V"
+              },
+              {
+                "hs": "HS0003",
+                "tt": "C",
+                "cach": "qr"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract000score",
+          "a": "score.put",
+          "ts": 1791853150000,
+          "p": {
+            "lop": "TS2A",
+            "items": [
+              {
+                "hs": "HS0001",
+                "loai": "1t",
+                "dot": "2026-10-13",
+                "diem": "8.5",
+                "ghiChu": ""
+              },
+              {
+                "hs": "HS0002",
+                "loai": "hanh_kiem",
+                "dot": "HK1",
+                "diem": "K"
+              }
+            ]
+          }
+        },
+        {
+          "cid": "c0ntract0000int1",
+          "a": "intention.put",
+          "ts": 1791853160000,
+          "p": {
+            "lop": "TS2A",
+            "id": "yn-contract-1",
+            "noiDung": "Cầu cho ông bà của các bạn trong lớp.",
+            "ngay": "2026-10-13",
+            "hetHan": "2026-10-31"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "ok": true,
+    "d": {
+      "results": [
+        {
+          "cid": "c0ntract0000att1",
+          "ok": true,
+          "seq": 24
+        },
+        {
+          "cid": "c0ntract000score",
+          "ok": true,
+          "seq": 25
+        },
+        {
+          "cid": "c0ntract0000int1",
+          "ok": true,
+          "seq": 26
+        }
+      ]
+    },
+    "sv": 26
+  }
+}

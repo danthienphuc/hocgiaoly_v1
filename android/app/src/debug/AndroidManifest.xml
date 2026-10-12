@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- CHỈ bản debug: cho phép http:// để thử với máy chủ mô phỏng (backend/apps_script/dev, 10.0.2.2:8787).
+         Bản release vẫn chỉ dùng https (Apps Script). -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>

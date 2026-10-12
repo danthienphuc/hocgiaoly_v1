@@ -1,0 +1,123 @@
+{
+  "_note": "Ví dụ phản hồi lỗi thật của máy chủ. NETWORK do client tự sinh (mất mạng / quá 25 giây).",
+  "retryable": [
+    "RATE_LIMITED",
+    "LOCK_TIMEOUT",
+    "QUOTA",
+    "SERVER",
+    "NETWORK"
+  ],
+  "codes": [
+    "BAD_REQUEST",
+    "VALIDATION",
+    "AUTH_REQUIRED",
+    "AUTH_EXPIRED",
+    "AUTH_REVOKED",
+    "FORBIDDEN",
+    "NOT_FOUND",
+    "VERSION_UNSUPPORTED",
+    "SETUP_REQUIRED",
+    "RATE_LIMITED",
+    "LOCK_TIMEOUT",
+    "QUOTA",
+    "SERVER",
+    "NETWORK"
+  ],
+  "cases": {
+    "AUTH_REQUIRED": {
+      "ok": false,
+      "err": {
+        "code": "AUTH_REQUIRED",
+        "msg": "Cần đăng nhập giáo lý viên."
+      }
+    },
+    "AUTH_REVOKED": {
+      "ok": false,
+      "err": {
+        "code": "AUTH_REVOKED",
+        "msg": "Phiên đăng nhập không còn hiệu lực. Vui lòng đăng nhập lại."
+      }
+    },
+    "FORBIDDEN": {
+      "ok": false,
+      "err": {
+        "code": "FORBIDDEN",
+        "msg": "Bạn không phụ trách lớp TS2B."
+      }
+    },
+    "NOT_FOUND": {
+      "ok": false,
+      "err": {
+        "code": "NOT_FOUND",
+        "msg": "Mã lớp không đúng, đã được đổi, hoặc dữ liệu lớp chưa sẵn sàng. Xin phiếu liên kết mới từ giáo lý viên."
+      }
+    },
+    "VERSION_UNSUPPORTED": {
+      "ok": false,
+      "err": {
+        "code": "VERSION_UNSUPPORTED",
+        "msg": "Ứng dụng cần cập nhật để kết nối với máy chủ giáo xứ."
+      }
+    },
+    "BAD_REQUEST": {
+      "ok": false,
+      "err": {
+        "code": "BAD_REQUEST",
+        "msg": "Thao tác không hỗ trợ: khong.co"
+      }
+    },
+    "VALIDATION": {
+      "ok": false,
+      "err": {
+        "code": "VALIDATION",
+        "msg": "Mã PIN gồm đúng 6 chữ số."
+      }
+    },
+    "RATE_LIMITED": {
+      "ok": false,
+      "err": {
+        "code": "RATE_LIMITED",
+        "msg": "Vừa tải dữ liệu lớp xong, thử lại sau 30 giây.",
+        "retry": 30
+      }
+    },
+    "LOCK_TIMEOUT": {
+      "ok": false,
+      "err": {
+        "code": "LOCK_TIMEOUT",
+        "msg": "Máy chủ đang bận, sẽ tự gửi lại sau giây lát.",
+        "retry": 5
+      }
+    },
+    "QUOTA": {
+      "ok": false,
+      "err": {
+        "code": "QUOTA",
+        "msg": "Máy chủ giáo xứ đã nhận quá nhiều yêu cầu hôm nay, sẽ tự gửi lại sau.",
+        "retry": 3600
+      }
+    },
+    "SERVER": {
+      "ok": false,
+      "err": {
+        "code": "SERVER",
+        "msg": "Máy chủ gặp lỗi, sẽ tự thử lại sau.",
+        "retry": 30
+      }
+    },
+    "AUTH_EXPIRED": {
+      "ok": false,
+      "err": {
+        "code": "AUTH_EXPIRED",
+        "msg": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."
+      }
+    },
+    "SETUP_REQUIRED": {
+      "ok": false,
+      "err": {
+        "code": "SETUP_REQUIRED",
+        "msg": "Máy chủ giáo xứ chưa cài đặt xong (admin cần chạy caiDatLanDau)."
+      }
+    }
+  }
+}
