@@ -21,7 +21,7 @@
 
 ```
 lib/
-├── main.dart                  nạp Content + AppState + định dạng ngày tiếng Việt → runApp → lập lịch nhắc
+├── main.dart                  nạp Content + AppState + định dạng ngày → nội dung OTA đã cài → đăng ký module → runApp → lập lịch nhắc
 ├── app.dart                   MaterialApp: theme theo hồ sơ + màu áo lễ, tiếng Việt, cỡ chữ, lớp ăn mừng
 ├── core/                      LÕI — không phụ thuộc giao diện
 │   ├── age_group.dart         3 hồ sơ 🐑🕊️🔥 (= "AgeProfile" trong kế hoạch)
@@ -35,6 +35,10 @@ lib/
 │   ├── speech.dart            đọc to bằng TTS hệ điều hành (#5)
 │   ├── notifications.dart     lời nhắc thánh thiện cục bộ (#85–#90)
 │   ├── home_widget_service.dart  widget "Lời Chúa hôm nay" Android (#81)
+│   ├── hooks.dart             điểm cắm cho module (thẻ trang chủ, mục menu, khu phụ huynh, bài học…)
+│   ├── pdf_kit.dart           PDF tiếng Việt, in, chia sẻ, CSV có BOM
+│   ├── ota/                   cập nhật nội dung qua mạng (#49) — xem idea/13 §5
+│   ├── sync/                  lõi đồng bộ lớp với Google Sheet (#17–#48) — xem idea/13 §4
 │   └── demo.dart              chế độ xem thử trên web (?demo=1|2|3&tab=0..4)
 ├── ui/
 │   ├── theme.dart             token màu, kích thước chạm, chuyển trang mềm
@@ -49,7 +53,14 @@ lib/
     ├── learn/ prayers/ classroom/   tab "Học", kinh nguyện, Rung Chuông Vàng (#57…#79, #104)
     ├── rewards/ seasons/      tab "Vườn nho", mùa phụng vụ (#91–#105)
     ├── explore/ family/       tab "Khám phá", gia đình (#57–#67, #106–#110)
-    └── parent/ settings/      khu phụ huynh (#108), cài đặt lời nhắc
+    ├── parent/ settings/      khu phụ huynh (#108), cài đặt lời nhắc
+    ├── wellbeing/             giới hạn thời gian dùng, nhắc nghỉ (#108)
+    ├── kids_extras/           chuẩn bị bí tích, karaoke đọc theo, cây 7 ơn, câu vè, chuông tự tạo…
+    ├── sync_setup/            cài máy chủ giáo xứ (quét QR / dán địa chỉ)
+    ├── teacher/               khu giáo lý viên (#17–#30, #46)
+    ├── admin/                 quản trị xứ đoàn (#31–#36, #48, QR cửa nhà thờ)
+    └── parent_class/          "Lớp của con", liên kết lớp, giỏ hoa lớp, nhắc theo giáo xứ, video, OTA (#36–#49, #99)
+backend/apps_script/           Apps Script gắn Google Sheet + test Node + máy chủ mô phỏng (idea/13)
 tool/
 ├── extract_content.py         .docx thủ bản → assets/content/lessons.json + prayers.json (nguyên văn)
 └── make_lottie.py             sinh 10 file Lottie gốc → assets/animations/lottie/
@@ -81,7 +92,8 @@ Kế hoạch gọi là `AgeProfile` gắn vào `Level`; trong code là enum `Age
 
 | File | Nguồn | Trạng thái |
 |---|---|---|
-| `lessons.json` | **Sinh tự động** từ 3 thủ bản Hồng Ân (`.ref/giao-ly/THỦ BẢN *.docx`) + `assets/raws/data.json` (Tuyên hứa) | Nguyên văn — 133 bài + bộ Tuyên hứa, 709 câu hỏi–đáp |
+| `lessons.json` | **Sinh tự động** từ 3 thủ bản Hồng Ân (`.ref/giao-ly/THỦ BẢN *.docx`) + `assets/raws/data.json` (Tuyên hứa) + tài liệu Hôn Nhân + bảng "bộ sách" Hiệp Thông | Hồng Ân: 133 bài nguyên văn + bộ Tuyên hứa (709 hỏi–đáp) · Hôn Nhân: 21 bài, 90 hỏi–đáp · Hiệp Thông HT1–12: 216 bài **chỉ có khung** (tên bài + ký hiệu) · tổng 799 hỏi–đáp |
+| `lesson_extras.json`, `kids_extras.json`, `activities.json`, `glv_training.json`, `media.json` | Quyết tâm sống cấp II–III, câu vè, xét mình theo tuổi; kho sinh hoạt; 17 bài huấn luyện GLV (trích .ref); danh sách video đã duyệt (đang trống) | Phần trích là nguyên văn; phần soạn là **bản nháp** |
 | `prayers.json` | **Sinh tự động** từ mục "Những kinh cần thuộc" của 3 thủ bản | Nguyên văn — 30 kinh + 20 mầu nhiệm Mân Côi |
 | `saints.json`, `daily.json`, `seasons.json`, `explore.json`, `family.json` | Soạn tay theo tài liệu `idea/` | **Bản nháp — cần GLV / cha xứ duyệt** (khoá `"status"` ở đầu file) |
 
@@ -194,9 +206,8 @@ Xem thử nhanh bản web: mở `…/?demo=1` (🐑), `?demo=2` (🕊️), `?dem
 
 | Hạng mục | Tình trạng |
 |---|---|
-| Bộ Hiệp Thông | Chưa có nội dung bài; hồ sơ chọn Hiệp Thông dùng tạm bài Hồng Ân cùng lứa tuổi |
+| Bộ Hiệp Thông | Có khung 216 bài HT1–12 (tên bài + ký hiệu từ bảng "bộ sách"), chưa có hỏi–đáp — cần thủ bản Hiệp Thông |
 | Tin Mừng hằng ngày theo lịch phụng vụ | Chưa có bản văn (cần quyền bản dịch); "Lời Chúa hôm nay" dùng câu Lời Chúa nguyên văn đầu các bài thủ bản |
-| Đồng bộ lớp (🟡) | Chưa làm — cần Apps Script (GĐ3) |
-| Rive | Đã có khe cắm; cần cài gói `rive` khi mạng tới pub.dev ổn định và thêm file `.riv` |
+| Đồng bộ lớp (🟡) | Đã làm (idea/13). Apps Script mới chạy qua test Node + máy chủ mô phỏng, **chưa thử trên Google thật** |
 | Thông báo trên iPhone (PWA) | Không có — giới hạn của PWA miễn phí |
 | Nội dung soạn tay | Toàn bộ là bản nháp, cần duyệt trước khi phát hành công khai; thủ bản cần xin phép Ban Giáo lý GP Xuân Lộc |

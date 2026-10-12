@@ -1,7 +1,7 @@
 # 13 — Thiết kế phần Giáo lý viên, Quản trị & Đồng bộ lớp (#17–#46, #48, #49, #99, #15, #7, #54)
 
 > Quay về [README.md](README.md) · Phần 1: [../idea.md](../idea.md) §0 (P1–P4, cảnh báo service account), §3.2–§3.5, §4.
-> Trạng thái: **thiết kế đã chốt, đang triển khai** (13/10/2026). Mọi chi phí vẫn là 0 đồng.
+> Trạng thái: **đã triển khai** (13/10/2026) — Apps Script + lõi đồng bộ + khu GLV + quản trị + phần gia đình; kiểm chứng bằng test Node, test Dart và máy chủ mô phỏng, **chưa chạy trên Google thật**. Mọi chi phí vẫn là 0 đồng.
 
 ## 0. Quyết định chính
 

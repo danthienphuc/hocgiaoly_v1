@@ -54,7 +54,8 @@ void registerFamilyModule() {
   Hooks.rootListenables.add(ContentUpdater.i.revision);
   unawaited(() async {
     try {
-      await ContentUpdater.i.applyAtStartup();
+      // main.dart thường đã nạp trước khung hình đầu; ở đây chỉ là đường dự phòng.
+      if (!ContentUpdater.i.appliedThisSession) await ContentUpdater.i.applyAtStartup();
     } catch (e) {
       debugPrint('Không nạp được nội dung cập nhật: $e');
     }

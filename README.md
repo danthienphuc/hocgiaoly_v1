@@ -4,6 +4,7 @@ App học giáo lý và gắn kết đức tin mỗi ngày cho thiếu nhi Công
 
 - **Chạy offline 100%**, không quảng cáo, không thu thập dữ liệu, **không phí duy trì**.
 - Nội dung bài học, hỏi–đáp và kinh lấy **nguyên văn** từ thủ bản Hồng Ân Huấn Giáo 3 cấp.
+- Phần giáo lý viên, quản trị xứ đoàn và "Lớp của con" (tuỳ chọn) đồng bộ qua **1 Google Sheet + Apps Script** của giáo xứ — vẫn 0 đồng.
 - Ba trải nghiệm theo lứa tuổi:
 
 | Hồ sơ | Tuổi | Cấp | Hướng tới |
@@ -16,6 +17,7 @@ Tài liệu thiết kế:
 - [idea.md](idea.md): phần 1 — kiến trúc 0 đồng, phần cho GLV, quản trị.
 - [idea/](idea/README.md): phần 2 — trải nghiệm hằng ngày của trẻ, tính năng #57–#110.
 - Kỹ thuật & data model: [idea/11-ky-thuat-data-model.md](idea/11-ky-thuat-data-model.md).
+- Giáo lý viên, quản trị, đồng bộ lớp: [idea/13-dong-bo-glv-quan-tri.md](idea/13-dong-bo-glv-quan-tri.md).
 
 ## Có gì trong app
 
@@ -28,9 +30,19 @@ Tài liệu thiết kế:
 | **Vườn nho / Hành trình** | Vườn nho, giỏ hoa thiêng, album các thánh, huy hiệu, bản đồ hành hương, mùa phụng vụ |
 
 Ngoài ra có:
-- Khu phụ huynh có mã PIN; nhiều hồ sơ trên một máy.
-- Lời nhắc thánh thiện bằng thông báo cục bộ.
+- Khu phụ huynh có mã PIN; nhiều hồ sơ trên một máy; giới hạn thời gian dùng; chuẩn bị bí tích.
+- Lời nhắc thánh thiện bằng thông báo cục bộ; chuông Truyền Tin (Android).
 - Widget "Lời Chúa hôm nay" trên màn hình chính Android.
+
+**Phần giáo xứ (bật khi xứ đoàn cài máy chủ):**
+
+| Ai | Có gì |
+|---|---|
+| **Giáo lý viên** (mã GLV + PIN) | Điểm danh offline (chạm hoặc quét QR), sổ điểm, giáo án 5 bước & kho giáo án, đề kiểm tra, trình chiếu, sinh hoạt, chỗ ngồi, liên lạc phụ huynh, thống kê chuyên cần, ý nguyện lớp, tài liệu huấn luyện |
+| **Quản trị xứ đoàn** | Cây khối–lớp–GLV, nhập học sinh (dán từ bảng tính), lịch năm học, giờ lễ, xét đủ điều kiện ("Đủ" / "Cần xem xét"), sổ bộ CSV/PDF, chứng nhận hàng loạt, bảng tin, phiếu liên kết, QR cửa nhà thờ |
+| **Gia đình** | "Lớp của con" (liên kết bằng phiếu QR), bảng tin, lịch, ý nguyện lớp, giỏ hoa lớp ẩn danh, nhắc theo giáo xứ; **giao diện của trẻ không hiện điểm/vắng** |
+
+Nhật ký, xét mình, ý nguyện riêng và tiến độ học của trẻ **không bao giờ rời khỏi máy**.
 
 ## Chạy & phát hành
 
@@ -43,12 +55,22 @@ flutter run                  # chạy trên máy Android đang cắm
 ```
 
 ```bash
-# Android — phát APK trực tiếp, 0 đồng
-flutter build apk --release
+# Android — phát APK trực tiếp, 0 đồng (ký bằng khoá trong android/key.properties)
+flutter build apk --release --split-per-abi
 
 # iPhone & máy tính — bản web/PWA chạy offline sau lần mở đầu (đưa lên GitHub Pages, 0 đồng)
 flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 ```
+
+**Khoá ký Android:** `android/key.properties` trỏ tới keystore nằm **ngoài** thư mục dự án; cả hai không có trong git.
+Mất keystore thì không phát được bản cập nhật cho máy đã cài — hãy sao lưu keystore + `key.properties` ở nơi an toàn.
+Chưa có `key.properties` thì bản release ký bằng khoá debug.
+
+**Máy chủ giáo xứ (Google Sheet + Apps Script):**
+- Hướng dẫn triển khai từng bước cho admin: [backend/apps_script/README_TRIEN_KHAI.md](backend/apps_script/README_TRIEN_KHAI.md).
+- Mã để dán: `backend/apps_script/dist/HocGiaoLy.gs`. Sau khi sửa `src/`, chạy `node backend/apps_script/tools/bundle.mjs`.
+- Test (không cần Google): `node --test backend/apps_script/test/`.
+- Máy chủ mô phỏng: `node backend/apps_script/dev/server.mjs --fast`, rồi `flutter run --dart-define=HGL_DEV_API=http://10.0.2.2:8787` (máy ảo Android).
 
 **Xem thử nhanh bản web:**
 - Thêm `?demo=1` (🐑), `?demo=2` (🕊️) hoặc `?demo=3` (🔥) vào địa chỉ để có sẵn một hồ sơ mẫu với vài tuần tiến độ.
@@ -61,6 +83,7 @@ flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 |---|---|
 | Trích lại bài học + kinh từ thủ bản (`.ref/giao-ly/*.docx`) | `python3 -I tool/extract_content.py` |
 | Sinh lại 10 hoạt cảnh Lottie gốc | `python3 -I tool/make_lottie.py` |
+| Sinh manifest cập nhật nội dung (OTA, #49) | `python3 -I tool/make_ota_manifest.py` |
 
 - Nội dung soạn tay (`assets/content/saints|daily|seasons|explore|family.json`) là **bản nháp — cần giáo lý viên / cha xứ duyệt** trước khi phát hành công khai.
 - Thủ bản Hồng Ân Huấn Giáo cần **xin phép Ban Giáo lý Giáo phận Xuân Lộc** trước khi phát hành ngoài phạm vi giáo xứ.
@@ -71,8 +94,15 @@ flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 ## Cấu trúc mã nguồn
 
 ```
-lib/core/       lõi: nội dung, hồ sơ & tiến độ, lịch phụng vụ, ôn tập Leitner, huy hiệu, TTS, lời nhắc
+lib/core/       lõi: nội dung, hồ sơ & tiến độ, lịch phụng vụ, ôn tập Leitner, huy hiệu, TTS, lời nhắc,
+                điểm cắm module (hooks), đồng bộ (sync/), cập nhật nội dung (ota/)
 lib/ui/         theme, bộ giao diện chung, hoạt cảnh (vườn nho, nến, vòng thở, pháo giấy…)
-lib/features/   mỗi nhóm tính năng một thư mục (home, encounter, learn, prayers, rewards, seasons, explore, family, parent…)
+lib/features/   mỗi nhóm tính năng một thư mục (home, encounter, learn, prayers, rewards, …,
+                teacher, admin, parent_class)
+backend/        Apps Script cho Google Sheet của giáo xứ + test Node + máy chủ mô phỏng
 assets/content/ nội dung JSON · assets/animations/ Lottie + Rive · tool/ script nội dung
 ```
+
+## Giấy phép
+
+Mã nguồn: [MIT](LICENSE). **Không** áp dụng cho nội dung giáo lý (thủ bản, kinh, bản dịch Kinh Thánh) — các phần đó thuộc chủ sở hữu tương ứng.
