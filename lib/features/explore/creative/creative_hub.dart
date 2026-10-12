@@ -8,6 +8,7 @@ import '../../../ui/theme.dart';
 import '../../../ui/widgets.dart';
 import '../../pray/journal_screens.dart' show TeenPrivateGate, unlockTeenPrivate;
 import '../common/explore_common.dart';
+import 'card_maker.dart';
 import 'drawing.dart';
 import 'drawing_board.dart';
 import 'letter_screen.dart';
@@ -59,6 +60,16 @@ class _CreativeHubScreenState extends State<CreativeHubScreen> {
           ),
         ]),
         const SizedBox(height: 16),
+        // #65 Làm thiệp mừng (bổn mạng, Giáng Sinh, Phục Sinh, sinh nhật bố/mẹ…).
+        TapCard(
+          key: const ValueKey('open-cards'),
+          emoji: '💌',
+          title: byGroup('Làm thiệp tặng', 'Làm thiệp mừng', 'Làm thiệp'),
+          subtitle: 'Bổn mạng · Giáng Sinh · Phục Sinh · sinh nhật bố mẹ',
+          color: AppColors.gold,
+          onTap: () => _open(const CardMakerScreen()),
+        ),
+        const SizedBox(height: 12),
         TapCard(
           key: const ValueKey('open-letter'),
           emoji: '💌',

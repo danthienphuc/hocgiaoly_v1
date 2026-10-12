@@ -10,6 +10,7 @@ import '../../core/age_group.dart';
 import '../../core/app_state.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../kids_extras/qa_picture.dart';
 import 'learn_common.dart';
 import 'learn_widgets.dart';
 import 'recorder.dart';
@@ -235,7 +236,12 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
             color: scheme.primaryContainer.withValues(alpha: .6),
             borderRadius: BorderRadius.circular(AppSpace.radiusSm),
           ),
-          child: ReadAloudText('H. ${card.prompt}', style: Theme.of(context).textTheme.titleMedium),
+          // #74 Mỗi câu một hình — ở lượt 5 (chữ trống hết) hình là gợi ý còn lại.
+          child: Row(children: [
+            QaPictureBadge(question: card.prompt, answer: card.answer, size: g.isKid ? 44 : 32),
+            const SizedBox(width: 10),
+            Expanded(child: ReadAloudText('H. ${card.prompt}', style: Theme.of(context).textTheme.titleMedium)),
+          ]),
         ),
       if (card.kind == MemoKind.verse)
         Text(card.ref, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.tertiary)),

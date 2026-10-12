@@ -11,6 +11,7 @@ import '../../core/srs.dart';
 import '../../ui/anim/effects.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../kids_extras/qa_picture.dart';
 import 'learn_common.dart';
 import 'learn_widgets.dart';
 import 'memorize_screen.dart';
@@ -241,16 +242,27 @@ class _ReviewCardsScreenState extends State<ReviewCardsScreen> {
         Expanded(
           child: Center(
             child: SingleChildScrollView(
-              child: Text(
-                front && c.kind == MemoKind.qa ? 'H. $mainText' : mainText,
-                textAlign: front ? TextAlign.center : TextAlign.start,
-                style: TextStyle(
-                  fontSize: front ? g.readingSize + 2 : g.readingSize,
-                  height: 1.45,
-                  fontWeight: front ? FontWeight.w800 : FontWeight.w500,
-                  fontFamily: verse && !front ? scriptureFont : null,
-                  color: dark ? Colors.white : AppColors.ink,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: front ? CrossAxisAlignment.center : CrossAxisAlignment.stretch,
+                children: [
+                  // #74 Mỗi câu một hình (mặt trước; 🐑 hình to hơn).
+                  if (front && c.kind == MemoKind.qa) ...[
+                    QaPictureBadge(question: c.prompt, answer: c.answer, size: g.isKid ? 56 : 38),
+                    const SizedBox(height: 8),
+                  ],
+                  Text(
+                    front && c.kind == MemoKind.qa ? 'H. $mainText' : mainText,
+                    textAlign: front ? TextAlign.center : TextAlign.start,
+                    style: TextStyle(
+                      fontSize: front ? g.readingSize + 2 : g.readingSize,
+                      height: 1.45,
+                      fontWeight: front ? FontWeight.w800 : FontWeight.w500,
+                      fontFamily: verse && !front ? scriptureFont : null,
+                      color: dark ? Colors.white : AppColors.ink,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

@@ -42,6 +42,7 @@ flutter:
     - assets/images/icon.jpg
     - assets/images/background.jpg
     - assets/content/
+    - assets/audio/
     - assets/animations/lottie/
     - assets/animations/rive/
   fonts:

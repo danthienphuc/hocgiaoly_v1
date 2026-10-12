@@ -14,6 +14,7 @@ import '../learn/learn_common.dart';
 import '../learn/learn_widgets.dart';
 import '../learn/memorize_screen.dart';
 import '../learn/review_cards.dart';
+import '../kids_extras/karaoke.dart';
 
 /// Nhóm kinh để hiển thị (thứ tự ưu tiên khi một kinh thuộc nhiều nhóm).
 enum PrayerGroup { foundational, catechism, morning, evening, mary, other }
@@ -201,6 +202,15 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
                     onTap: () => pushPage(context, MemorizeScreen(itemId: p.id, firstLetters: true))
                         .then((_) => mounted ? setState(() {}) : null),
                   ),
+                // #58 Đọc theo kiểu karaoke — chữ sáng theo giọng đọc.
+                SquareTile(
+                  key: const ValueKey('prayer-karaoke'),
+                  emoji: '🎤',
+                  title: g.isKid ? 'Đọc theo' : 'Chữ chạy',
+                  subtitle: 'Karaoke',
+                  color: const Color(0xFFE9B949),
+                  onTap: () => pushPage(context, KaraokeScreen(prayerId: p.id)),
+                ),
                 SquareTile(
                   emoji: '🃏',
                   title: 'Thẻ ôn',

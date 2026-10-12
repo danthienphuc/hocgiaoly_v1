@@ -34,7 +34,13 @@ const stampEmojis = <String>['✝️', '⭐', '🌸', '🕊️', '❤️', '🌈
 class DrawingBoardScreen extends StatefulWidget {
   final Drawing? existing;
   final String template;
-  const DrawingBoardScreen({super.key, this.existing, this.template = 'blank'});
+
+  /// Kho lưu tranh (mặc định thư viện tranh; nhật ký #84 dùng kho riêng).
+  final String storeKey;
+
+  /// Gọi sau mỗi lần lưu (isNew = tranh mới) — vd. nhật ký tạo mục "Tranh vẽ".
+  final void Function(Drawing drawing, bool isNew)? onSaved;
+  const DrawingBoardScreen({super.key, this.existing, this.template = 'blank', this.storeKey = drawingsKey, this.onSaved});
   @override
   State<DrawingBoardScreen> createState() => _DrawingBoardScreenState();
 }
@@ -178,7 +184,8 @@ class _DrawingBoardScreenState extends State<DrawingBoardScreen> {
 
   void _save({bool quiet = false}) {
     if (_d.items.isEmpty) return;
-    final first = saveDrawing(_d);
+    final first = saveDrawing(_d, key: widget.storeKey);
+    widget.onSaved?.call(_d, first);
     _dirty = false;
     if (quiet) return;
     setState(() => _burst++);

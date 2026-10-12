@@ -11,6 +11,7 @@ import '../../core/profile.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../home/daily_picks.dart';
+import '../kids_extras/journal_media.dart';
 
 String _niceDate(String ymdStr) {
   try {
@@ -338,6 +339,8 @@ class _JournalScreenState extends State<JournalScreen> {
     'gratitude': ('💛', 'Biết ơn'),
     'afterMass': ('⛪', 'Sau Thánh Lễ'),
     'examen': ('🌙', 'Xét mình'),
+    'drawing': ('🎨', 'Tranh vẽ'),
+    'voice': ('🎙️', 'Ghi âm'),
   };
 
   @override
@@ -366,13 +369,16 @@ class _JournalScreenState extends State<JournalScreen> {
                 if (txt != null) s.addJournal('journal', txt, emoji: '📔');
               }),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: BigButton('Thư', emoji: '💌', outlined: true, onPressed: () async {
-                final txt = await askText(context, title: 'Thư gửi Chúa Giê-su', hint: 'Lạy Chúa Giê-su, …', maxLines: 10);
-                if (txt != null) s.addJournal('letter', txt, emoji: '💌');
-              }),
-            ),
+            const SizedBox(width: 8),
+            _MiniAction(key: const ValueKey('journal-letter'), emoji: '💌', label: 'Thư', onTap: () async {
+              final txt = await askText(context, title: 'Thư gửi Chúa Giê-su', hint: 'Lạy Chúa Giê-su, …', maxLines: 10);
+              if (txt != null) s.addJournal('letter', txt, emoji: '💌');
+            }),
+            const SizedBox(width: 8),
+            // #84: vẽ và ghi âm — lưu riêng trong nhật ký (🔥 nằm sau khoá).
+            _MiniAction(key: const ValueKey('journal-draw'), emoji: '🎨', label: 'Vẽ', onTap: () => addJournalDrawing(context)),
+            const SizedBox(width: 8),
+            _MiniAction(key: const ValueKey('journal-voice'), emoji: '🎙️', label: 'Ghi âm', onTap: () => addJournalVoice(context)),
           ]),
           children: [
             Text(
@@ -390,7 +396,10 @@ class _JournalScreenState extends State<JournalScreen> {
                   child: Dismissible(
                     key: ValueKey(e.id),
                     direction: DismissDirection.endToStart,
-                    onDismissed: (_) => s.deleteJournal(e.id),
+                    onDismissed: (_) {
+                      if (isJournalMedia(e)) deleteJournalMedia(e.id);
+                      s.deleteJournal(e.id);
+                    },
                     background: Container(
                       alignment: Alignment.centerRight,
                       padding: const EdgeInsets.only(right: 20),
@@ -401,6 +410,8 @@ class _JournalScreenState extends State<JournalScreen> {
                       title: e.text,
                       subtitle: '${_kinds[e.kind]?.$2 ?? ''} · ${_niceDate(e.date)}',
                       color: g.seed,
+                      trailing: isJournalMedia(e) ? journalThumb(e) : null,
+                      onTap: isJournalMedia(e) ? () => openJournalMedia(context, e) : null,
                     ),
                   ),
                 ),
@@ -408,6 +419,37 @@ class _JournalScreenState extends State<JournalScreen> {
           ],
         );
       },
+    );
+  }
+}
+
+/// Nút phụ nhỏ (56dp) ở thanh dưới của Nhật ký.
+class _MiniAction extends StatelessWidget {
+  final String emoji;
+  final String label;
+  final VoidCallback onTap;
+  const _MiniAction({super.key, required this.emoji, required this.label, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      label: label,
+      child: Bouncy(
+        onTap: onTap,
+        child: Container(
+          width: 60,
+          height: AppSpace.button,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: scheme.outline),
+          ),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(emoji, style: const TextStyle(fontSize: 18)),
+            FittedBox(child: Text(label, style: Theme.of(context).textTheme.labelSmall)),
+          ]),
+        ),
+      ),
     );
   }
 }

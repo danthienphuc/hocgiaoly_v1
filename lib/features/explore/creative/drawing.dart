@@ -111,11 +111,13 @@ class Drawing {
   }
 }
 
-List<Drawing> loadDrawings() => (AppState.i.extraGet<List>(drawingsKey) ?? const []).map(Drawing.fromJson).nonNulls.toList();
+/// [key]: kho tranh — mặc định thư viện tranh của con; nhật ký (#84) dùng kho riêng `journalDrawings` (nằm sau khoá 🔥).
+List<Drawing> loadDrawings({String key = drawingsKey}) =>
+    (AppState.i.extraGet<List>(key) ?? const []).map(Drawing.fromJson).nonNulls.toList();
 
 /// Lưu (thêm mới hoặc cập nhật). Trả về true nếu là tranh mới.
-bool saveDrawing(Drawing d) {
-  final list = loadDrawings();
+bool saveDrawing(Drawing d, {String key = drawingsKey}) {
+  final list = loadDrawings(key: key);
   final idx = list.indexWhere((x) => x.id == d.id);
   d.date = ymd(AppState.i.today);
   if (idx >= 0) {
@@ -124,13 +126,13 @@ bool saveDrawing(Drawing d) {
     list.insert(0, d);
   }
   if (list.length > maxDrawings) list.removeRange(maxDrawings, list.length);
-  AppState.i.extraSet(drawingsKey, list.map((x) => x.toJson()).toList());
+  AppState.i.extraSet(key, list.map((x) => x.toJson()).toList());
   return idx < 0;
 }
 
-void deleteDrawing(String id) {
-  final list = loadDrawings()..removeWhere((x) => x.id == id);
-  AppState.i.extraSet(drawingsKey, list.map((x) => x.toJson()).toList());
+void deleteDrawing(String id, {String key = drawingsKey}) {
+  final list = loadDrawings(key: key)..removeWhere((x) => x.id == id);
+  AppState.i.extraSet(key, list.map((x) => x.toJson()).toList());
 }
 
 // ───────────────────────────── Tranh mẫu vẽ bằng code ─────────────────────────────
