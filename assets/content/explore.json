@@ -1,0 +1,536 @@
+{
+  "status": "Bản nháp — cần GLV / cha xứ duyệt trước khi phát hành",
+  "version": 1,
+  "notes": [
+    "stories: lời kể là lời tự soạn cho trẻ, không phải trích dẫn Kinh Thánh; chỉ ghi ký hiệu.",
+    "scenarios: không chấm điểm, không lưu lựa chọn; kết «chưa tốt» luôn có đường sửa lại. verseRef chỉ là ký hiệu — lời Kinh Thánh hiển thị phải lấy nguyên văn từ thủ bản hoặc bản dịch đã được phép.",
+    "whyQuestions: số GLCG.n là câu hỏi–đáp trong thủ bản (chắc chắn). Số GLHTCG ghi theo hiểu biết của người soạn — cần đối chiếu sách. Số YouCat: cần tra.",
+    "imaginative: không đặt lời mới vào miệng Chúa Giê-su; lời của Chúa chỉ đọc nguyên văn theo ký hiệu. Luôn có nút tạm dừng / dừng.",
+    "memoryPalace: cột commandment chép đúng từng chữ Kinh Mười Điều Răn (prayers.json, kinh_muoi_dieu_ran); cột place và image là tự soạn."
+  ],
+  "stories": [
+    {
+      "id": "sang_tao",
+      "title": "Thiên Chúa sáng tạo trời đất",
+      "ref": "St 1,1–2,4a",
+      "emoji": "🌍",
+      "pages": [
+        {"text": "Thuở ban đầu, chưa có gì cả. Chỉ có Thiên Chúa.", "emoji": "✨🌌"},
+        {"text": "Thiên Chúa phán một lời, và ánh sáng xuất hiện. Có ngày và có đêm.", "emoji": "☀️🌙"},
+        {"text": "Chúa làm nên bầu trời, biển cả và đất khô. Cây cỏ, hoa trái mọc lên khắp nơi.", "emoji": "🌊🌳🌸"},
+        {"text": "Chúa đặt mặt trời, mặt trăng và các vì sao trên trời để soi sáng.", "emoji": "☀️🌙⭐"},
+        {"text": "Chúa dựng nên cá dưới nước, chim trên trời và muông thú trên mặt đất.", "emoji": "🐟🐦🐘"},
+        {"text": "Sau cùng, Chúa dựng nên con người giống hình ảnh Chúa và trao cho con người chăm sóc trái đất.", "emoji": "👨👩🌍"},
+        {"text": "Chúa nhìn mọi sự Chúa đã làm và thấy thật là tốt đẹp. Ngày thứ bảy, Chúa nghỉ ngơi.", "emoji": "😊🌈🕊️"}
+      ],
+      "question": "Hôm nay con thấy điều gì đẹp do Chúa dựng nên? Mình cùng cảm ơn Chúa vì điều ấy nhé."
+    },
+    {
+      "id": "noe",
+      "title": "Ông Nô-ê và con tàu lớn",
+      "ref": "St 6,5–9,17",
+      "emoji": "🚢",
+      "pages": [
+        {"text": "Ngày xưa, nhiều người sống không tốt. Nhưng ông Nô-ê là người công chính, luôn nghe lời Chúa.", "emoji": "👴🙏"},
+        {"text": "Chúa bảo ông Nô-ê đóng một con tàu thật lớn cho gia đình ông và các con vật.", "emoji": "🔨🪵🚢"},
+        {"text": "Ông Nô-ê đưa gia đình và từng đôi thú vật lên tàu.", "emoji": "🐘🦒🐑🐦"},
+        {"text": "Mưa rơi rất nhiều ngày, nước dâng lên cao. Con tàu nổi trên mặt nước, và mọi người trong tàu đều được an toàn.", "emoji": "🌧️🌊🚢"},
+        {"text": "Khi nước rút, ông Nô-ê thả một con chim bồ câu. Chim bay về, mỏ ngậm một cành ô-liu xanh.", "emoji": "🕊️🌿"},
+        {"text": "Mọi người ra khỏi tàu và cảm tạ Chúa. Chúa đặt cầu vồng trên trời làm dấu hứa sẽ luôn gìn giữ muôn loài.", "emoji": "🌈🙏"}
+      ],
+      "question": "Cầu vồng nhắc mình nhớ lời hứa của Chúa. Con muốn cảm ơn Chúa vì đã gìn giữ con thế nào?"
+    },
+    {
+      "id": "david_goliat",
+      "title": "Cậu bé Đa-vít và người khổng lồ Gô-li-át",
+      "ref": "1 Sm 17",
+      "emoji": "🪨",
+      "pages": [
+        {"text": "Quân Phi-li-tinh có một người khổng lồ tên là Gô-li-át. Ông ta rất cao lớn, mặc áo giáp sáng loáng.", "emoji": "🛡️⛰️"},
+        {"text": "Ngày nào Gô-li-át cũng thách thức quân Is-ra-el. Ai cũng sợ hãi, không dám ra.", "emoji": "😨🏕️"},
+        {"text": "Đa-vít là một cậu bé chăn chiên. Cậu tin rằng Chúa sẽ giúp mình, như Chúa đã giúp cậu bảo vệ đàn chiên.", "emoji": "🐑👦"},
+        {"text": "Đa-vít không mặc áo giáp. Cậu chỉ mang cây gậy, chiếc ná và năm viên đá nhẵn nhặt từ dòng suối.", "emoji": "🪨🏞️"},
+        {"text": "Cậu nói với Gô-li-át rằng cậu đến nhân danh Đức Chúa. Cậu quay ná, viên đá bay trúng trán, và người khổng lồ ngã xuống.", "emoji": "🎯⬇️"},
+        {"text": "Mọi người reo vui. Đa-vít biết rằng chiến thắng đến từ Chúa, không phải từ sức mạnh của mình.", "emoji": "🎉🙏"}
+      ],
+      "question": "Khi gặp điều gì làm con sợ, con có thể xin Chúa giúp thế nào?"
+    },
+    {
+      "id": "truyen_tin",
+      "title": "Sứ thần truyền tin cho Đức Ma-ri-a",
+      "ref": "Lc 1,26-38",
+      "emoji": "👼",
+      "pages": [
+        {"text": "Ở làng Na-da-rét có một thiếu nữ tên là Ma-ri-a. Cô đã đính hôn với ông Giu-se.", "emoji": "🏡👧"},
+        {"text": "Một hôm, sứ thần Gáp-ri-en được Chúa sai đến chào Ma-ri-a và nói rằng cô đầy ơn phúc.", "emoji": "👼✨"},
+        {"text": "Sứ thần báo tin Ma-ri-a sẽ sinh một con trai và đặt tên là Giê-su. Người sẽ được gọi là Con Thiên Chúa.", "emoji": "👶⭐"},
+        {"text": "Ma-ri-a hỏi làm sao điều ấy có thể xảy ra. Sứ thần cho biết Chúa Thánh Thần sẽ ngự xuống trên cô, vì đối với Thiên Chúa, không có gì là không thể làm được.", "emoji": "🕊️💫"},
+        {"text": "Ma-ri-a khiêm tốn thưa xin vâng, xin Chúa thực hiện điều sứ thần đã nói.", "emoji": "🙏🤍"},
+        {"text": "Mỗi lần đọc Kinh Kính Mừng, chúng ta lặp lại lời chào của sứ thần dành cho Đức Mẹ.", "emoji": "📿💙"}
+      ],
+      "question": "Đức Ma-ri-a đã thưa «xin vâng» với Chúa. Hôm nay con có thể «xin vâng» trong việc gì?"
+    },
+    {
+      "id": "giang_sinh",
+      "title": "Chúa Giê-su sinh ra ở Bê-lem",
+      "ref": "Lc 2,1-20",
+      "emoji": "⭐",
+      "pages": [
+        {"text": "Hoàng đế ra lệnh mọi người về quê khai tên. Ông Giu-se và Đức Ma-ri-a lên đường về Bê-lem.", "emoji": "🫏🛤️"},
+        {"text": "Đến Bê-lem, các nơi trọ đều đã hết chỗ.", "emoji": "🏠🚪"},
+        {"text": "Đêm ấy, Đức Ma-ri-a sinh con trai đầu lòng, lấy khăn bọc lại và đặt nằm trong máng cỏ.", "emoji": "👶🌾⭐"},
+        {"text": "Ngoài đồng, các mục đồng đang canh đàn chiên thì thiên thần hiện ra báo tin vui: Đấng Cứu Độ đã sinh ra.", "emoji": "🐑🔥👼"},
+        {"text": "Bỗng nhiều thiên thần cùng hát ca ngợi Thiên Chúa và cầu chúc bình an cho loài người.", "emoji": "🎶👼👼"},
+        {"text": "Các mục đồng vội vã đến Bê-lem, gặp Hài Nhi nằm trong máng cỏ, rồi ra về vừa đi vừa ngợi khen Thiên Chúa.", "emoji": "🙏🌟"}
+      ],
+      "question": "Nếu con là mục đồng đến thăm Hài Nhi Giê-su, con sẽ mang gì tặng Chúa?"
+    },
+    {
+      "id": "chuc_lanh_tre_em",
+      "title": "Chúa Giê-su chúc lành cho các em nhỏ",
+      "ref": "Mc 10,13-16",
+      "emoji": "🧒",
+      "pages": [
+        {"text": "Người ta dẫn các em nhỏ đến với Chúa Giê-su để Người chạm tay vào các em.", "emoji": "👨‍👩‍👧‍👦🚶"},
+        {"text": "Các môn đệ ngăn lại. Các ông nghĩ Thầy đang bận, không có thời gian cho trẻ con.", "emoji": "✋😕"},
+        {"text": "Chúa Giê-su thấy vậy thì không bằng lòng. Người bảo các ông cứ để các em đến với Người, đừng ngăn cấm.", "emoji": "😊👐"},
+        {"text": "Người nói rằng Nước Thiên Chúa thuộc về những ai giống như các em nhỏ.", "emoji": "👑🧒"},
+        {"text": "Rồi Chúa Giê-su ôm lấy các em và đặt tay chúc lành cho các em.", "emoji": "🤗✨"}
+      ],
+      "question": "Chúa Giê-su đã mở rộng vòng tay đón các em nhỏ. Nếu con ở đó, con sẽ thưa gì với Chúa?"
+    },
+    {
+      "id": "nguoi_cha_nhan_hau",
+      "title": "Người cha nhân hậu và người con trở về",
+      "ref": "Lc 15,11-32",
+      "emoji": "🏃",
+      "pages": [
+        {"text": "Một người cha có hai người con trai. Người con thứ xin chia phần gia tài rồi bỏ nhà đi thật xa.", "emoji": "👨👦💰"},
+        {"text": "Anh tiêu hết tiền vào những cuộc vui. Rồi nạn đói xảy ra, anh phải đi chăn heo và chịu đói khổ.", "emoji": "🐖😢"},
+        {"text": "Anh nhớ nhà và tự nhủ: mình sẽ về xin lỗi cha, xin được làm người làm công thôi.", "emoji": "🤔🏠"},
+        {"text": "Khi anh còn ở đằng xa, người cha đã trông thấy, chạnh lòng thương, chạy ra ôm lấy anh.", "emoji": "🏃‍♂️🤗"},
+        {"text": "Người cha cho anh mặc áo đẹp, đeo nhẫn, đi giày, và mở tiệc mừng vì người con đã trở về.", "emoji": "👘💍🎉"},
+        {"text": "Người anh cả giận dỗi không muốn vào. Người cha ra tận nơi, dịu dàng mời anh cùng vui với gia đình.", "emoji": "🙍‍♂️👨💛"},
+        {"text": "Chúa Giê-su kể chuyện này để chúng ta biết Thiên Chúa là Cha luôn sẵn sàng đón chúng ta trở về.", "emoji": "🙏❤️"}
+      ],
+      "question": "Người cha đã làm gì khi thấy con trở về? Con nghĩ Chúa đón mình thế nào khi mình xin lỗi?"
+    },
+    {
+      "id": "samari_nhan_hau",
+      "title": "Người Sa-ma-ri nhân hậu",
+      "ref": "Lc 10,25-37",
+      "emoji": "🩹",
+      "pages": [
+        {"text": "Một người đi đường từ Giê-ru-sa-lem xuống Giê-ri-khô thì bị kẻ cướp lấy hết đồ và bỏ lại bên đường, bị thương nặng.", "emoji": "🛤️🤕"},
+        {"text": "Một thầy tư tế đi ngang qua, thấy người ấy nhưng tránh sang bên kia mà đi.", "emoji": "🚶‍♂️↪️"},
+        {"text": "Một thầy Lê-vi cũng đi qua, và cũng tránh sang bên kia.", "emoji": "🚶↪️"},
+        {"text": "Rồi một người Sa-ma-ri, vốn không ưa người Do Thái, đi đến. Ông dừng lại và chạnh lòng thương.", "emoji": "🫏💗"},
+        {"text": "Ông băng bó vết thương, đỡ người ấy lên lừa, đưa vào quán trọ và trả tiền nhờ chủ quán chăm sóc.", "emoji": "🩹🏠🪙"},
+        {"text": "Chúa Giê-su hỏi: ai đã trở nên người thân cận của người bị nạn? Rồi Người mời chúng ta cũng hãy làm như vậy.", "emoji": "❓❤️"}
+      ],
+      "question": "Hôm nay con có thể làm «người Sa-ma-ri nhân hậu» cho ai?"
+    },
+    {
+      "id": "banh_va_ca",
+      "title": "Năm chiếc bánh và hai con cá",
+      "ref": "Ga 6,1-15",
+      "emoji": "🐟",
+      "pages": [
+        {"text": "Rất đông người đi theo Chúa Giê-su lên núi để nghe Người giảng dạy.", "emoji": "⛰️👥"},
+        {"text": "Chúa Giê-su hỏi ông Phi-lip-phê lấy đâu ra bánh cho mọi người ăn. Ông nghĩ có bao nhiêu tiền cũng không đủ.", "emoji": "🤔💰"},
+        {"text": "Ông An-rê dẫn đến một cậu bé có năm chiếc bánh lúa mạch và hai con cá.", "emoji": "👦🍞🐟"},
+        {"text": "Chúa Giê-su cầm lấy bánh, dâng lời tạ ơn, rồi phân phát cho mọi người. Cá cũng vậy.", "emoji": "🙏🍞"},
+        {"text": "Mọi người ăn no nê. Các môn đệ thu lại những miếng thừa, được đầy mười hai thúng.", "emoji": "😋🧺"},
+        {"text": "Phần ăn nhỏ của một cậu bé, khi trao vào tay Chúa, đã nuôi hàng ngàn người.", "emoji": "💛✨"}
+      ],
+      "question": "Con có điều gì nhỏ bé có thể trao cho Chúa để giúp người khác?"
+    },
+    {
+      "id": "sang_phuc_sinh",
+      "title": "Sáng Phục Sinh",
+      "ref": "Ga 20,1-18",
+      "emoji": "🌄",
+      "pages": [
+        {"text": "Sáng sớm ngày thứ nhất trong tuần, trời còn tối, bà Ma-ri-a Mac-đa-la ra thăm mộ Chúa Giê-su.", "emoji": "🌒🪨"},
+        {"text": "Bà thấy tảng đá đã lăn khỏi cửa mộ. Bà chạy về báo cho ông Phê-rô và người môn đệ Chúa thương.", "emoji": "😮🏃‍♀️"},
+        {"text": "Hai ông chạy đến, thấy khăn liệm còn đó, nhưng không thấy xác Chúa.", "emoji": "🏃🏃🧣"},
+        {"text": "Bà Ma-ri-a đứng khóc bên mộ. Có người hỏi bà vì sao khóc; bà tưởng đó là người làm vườn.", "emoji": "😢🌿"},
+        {"text": "Người ấy gọi đúng tên bà, và bà nhận ra ngay: đó là Chúa Giê-su đã sống lại!", "emoji": "✨😊"},
+        {"text": "Chúa sai bà đi báo tin. Bà vui mừng chạy đi kể cho các môn đệ rằng bà đã thấy Chúa.", "emoji": "🏃‍♀️📣"}
+      ],
+      "question": "Chúa Giê-su sống lại và gọi đúng tên bà Ma-ri-a. Con nghĩ sao khi biết Chúa biết rõ tên con?"
+    },
+    {
+      "id": "emmau",
+      "title": "Hai môn đệ trên đường Em-mau",
+      "ref": "Lc 24,13-35",
+      "emoji": "🌅",
+      "pages": [
+        {"text": "Sau khi Chúa Giê-su chịu chết, hai môn đệ buồn bã rời Giê-ru-sa-lem về làng Em-mau.", "emoji": "🚶🚶😔"},
+        {"text": "Dọc đường, có một người đến cùng đi với họ. Đó là Chúa Giê-su, nhưng họ không nhận ra Người.", "emoji": "🚶‍♂️🛤️"},
+        {"text": "Người giải thích cho họ những gì Kinh Thánh đã nói về Đấng Ki-tô. Lòng họ thấy ấm lên.", "emoji": "📜🔥"},
+        {"text": "Trời đã tối, họ mời Người ở lại dùng bữa với họ.", "emoji": "🌙🏠"},
+        {"text": "Khi ngồi ăn, Người cầm bánh, dâng lời chúc tụng, bẻ ra trao cho họ. Mắt họ mở ra và họ nhận ra Chúa.", "emoji": "🍞✨😮"},
+        {"text": "Ngay đêm ấy, họ chạy về Giê-ru-sa-lem báo tin vui: Chúa đã sống lại thật!", "emoji": "🏃‍♂️🎉"}
+      ],
+      "question": "Trong Thánh lễ, linh mục cũng cầm bánh, dâng lời tạ ơn và bẻ ra. Lần tới đi lễ, con nhìn kỹ lúc ấy nhé."
+    }
+  ],
+  "churchSpots": [
+    {"id": "thanh_gia", "name": "Thánh giá", "emoji": "✝️", "x": 0.5, "y": 0.06, "short": "Thánh giá nhắc chúng ta nhớ Chúa Giê-su đã chịu chết vì yêu thương chúng ta.", "more": "Thánh giá có tượng Chúa Giê-su thường đặt trên hoặc gần bàn thờ. Thánh giá nhắc rằng Thánh lễ là hiện tại hóa lễ hy sinh độc nhất của Chúa Ki-tô (x. thủ bản cấp I, GLCG.229). Thánh giá không chỉ nói về đau khổ mà còn nói về tình yêu mạnh hơn sự chết, vì Chúa đã sống lại."},
+    {"id": "nha_tam", "name": "Nhà Tạm", "emoji": "✨", "x": 0.5, "y": 0.13, "short": "Nhà Tạm là nơi cất giữ Mình Thánh Chúa trong nhà thờ.", "more": "Sau Thánh lễ, Mình Thánh Chúa được cất giữ trong Nhà Tạm để mang cho người bệnh và để mọi người đến thờ lạy. Thủ bản dạy: ta phải siêng năng kính viếng thờ lạy Thánh Thể, giữ nghiêm trang đứng đắn trong nhà thờ (GLCG.228). Khi đi ngang Nhà Tạm, ta bái gối để thờ lạy Chúa Giê-su đang hiện diện. Ở một số nhà thờ, Nhà Tạm được đặt trong một nhà nguyện riêng bên cạnh."},
+    {"id": "den_chau", "name": "Đèn chầu", "emoji": "🏮", "x": 0.62, "y": 0.13, "short": "Đèn chầu luôn sáng bên Nhà Tạm để cho biết Chúa Giê-su Thánh Thể đang ở đây.", "more": "Đèn chầu, thường có màu đỏ, được thắp sáng ngày đêm bên cạnh Nhà Tạm. Ngọn đèn như một lời nhắc: Chúa đang hiện diện, hãy giữ thinh lặng và tôn kính. Khi Nhà Tạm trống, như từ sau Thánh lễ Tiệc Ly chiều Thứ Năm Tuần Thánh, đèn chầu được tắt và cửa Nhà Tạm để mở."},
+    {"id": "nen_phuc_sinh", "name": "Nến Phục Sinh", "emoji": "🕯️", "x": 0.36, "y": 0.2, "short": "Nến Phục Sinh là cây nến lớn thắp trong đêm Phục Sinh, nhắc mình Chúa Giê-su là ánh sáng.", "more": "Cây nến lớn này được làm phép và thắp sáng trong Đêm Canh thức Phục Sinh, tượng trưng Chúa Ki-tô phục sinh là ánh sáng xua tan bóng tối. Nến được thắp trong suốt Mùa Phục Sinh, và trong các lễ Rửa tội, lễ An táng. Khi được rửa tội, mỗi người nhận một cây nến nhỏ thắp từ Nến Phục Sinh."},
+    {"id": "ban_tho", "name": "Bàn thờ", "emoji": "🍞", "x": 0.5, "y": 0.24, "short": "Bàn thờ là nơi linh mục dâng Thánh lễ. Bánh và rượu trở nên Mình Máu Chúa Giê-su tại đây.", "more": "Bàn thờ là trung tâm của nhà thờ và tượng trưng cho Chúa Ki-tô. Trên bàn thờ, Hội Thánh cử hành Thánh lễ — cuộc tưởng niệm lễ Vượt Qua của Chúa Ki-tô (GLCG.229). Đầu và cuối Thánh lễ, linh mục hôn kính bàn thờ. Khi linh mục nâng cao Mình Thánh và Chén Thánh, con hãy nhìn lên và thầm thờ lạy Chúa."},
+    {"id": "giang_dai", "name": "Giảng đài (bục Lời Chúa)", "emoji": "📖", "x": 0.27, "y": 0.28, "short": "Giảng đài là nơi đọc Lời Chúa trong Thánh lễ.", "more": "Thánh lễ có hai phần chính: phụng vụ Lời Chúa và phụng vụ Thánh Thể (GLCG.231). Tại giảng đài, người đọc sách công bố các bài đọc, còn linh mục hoặc phó tế công bố Tin Mừng. Khi Tin Mừng được đọc, cả cộng đoàn đứng lên để tỏ lòng tôn kính. Con thử nhớ một câu trong bài đọc để kể lại cho bố mẹ nhé."},
+    {"id": "ghe_chu_te", "name": "Ghế chủ tế", "emoji": "🪑", "x": 0.73, "y": 0.28, "short": "Ghế chủ tế là chỗ linh mục ngồi khi chủ sự cộng đoàn cầu nguyện.", "more": "Linh mục chủ tế ngồi ở ghế này trong phần đầu Thánh lễ và khi lắng nghe các bài đọc. Linh mục hành động nhân danh Chúa Ki-tô để quy tụ và hướng dẫn cộng đoàn cầu nguyện."},
+    {"id": "tuong_duc_me", "name": "Tượng Đức Mẹ", "emoji": "💙", "x": 0.1, "y": 0.32, "short": "Mình chào Đức Mẹ bằng một Kinh Kính Mừng nhé.", "more": "Chúng ta phải đặc biệt tôn kính, mến yêu, cầu xin và trông cậy Đức Mẹ (GLCG.168). Ảnh tượng giúp ta hướng lòng về Thiên Chúa, tôn kính và noi gương các thánh (GLCG.382). Người Công giáo không thờ tượng, nhưng tôn kính Đức Mẹ là Mẹ Chúa Giê-su và là Mẹ của chúng ta."},
+    {"id": "tuong_thanh_giuse", "name": "Tượng Thánh Giu-se", "emoji": "🪚", "x": 0.9, "y": 0.32, "short": "Thánh Giu-se là cha nuôi Chúa Giê-su và là Bổn mạng được Hội Thánh Việt Nam chọn từ xưa.", "more": "Công đồng Phố Hiến năm 1670 đã chọn Thánh Giu-se làm Bổn mạng (GLCG.151). Nhiều nhà thờ đặt tượng Thánh Giu-se đối diện tượng Đức Mẹ. Đây là chỗ đẹp để cầu nguyện cho gia đình và cho công ăn việc làm của bố mẹ."},
+    {"id": "ca_doan", "name": "Ca đoàn", "emoji": "🎶", "x": 0.18, "y": 0.47, "short": "Ca đoàn hát để giúp cả cộng đoàn cùng ca ngợi Chúa.", "more": "Lời ca là một phần của phụng vụ. Ca đoàn không trình diễn cho người khác xem, nhưng giúp mọi người cùng hát và cầu nguyện. Con cũng tham gia được bằng cách hát theo và thưa to trong Thánh lễ. Ở nhiều nhà thờ, ca đoàn đứng trên gác cuối nhà thờ hoặc ở một bên cung thánh."},
+    {"id": "toa_giai_toi", "name": "Tòa giải tội", "emoji": "💗", "x": 0.9, "y": 0.55, "short": "Tòa giải tội là nơi linh mục nhân danh Chúa ban ơn tha thứ. Không có gì phải sợ cả.", "more": "Muốn lãnh nhận Bí tích Hòa Giải, ta làm bốn việc: xét mình, ăn năn dốc lòng chừa, xưng tội và đền tội (GLCG.243). Linh mục phải tuyệt đối giữ kín bí mật của Bí tích Hòa Giải (GLCG.431). Xem trước tòa giải tội giúp con không còn bỡ ngỡ trong lần xưng tội đầu tiên."},
+    {"id": "ghe_quy", "name": "Ghế quỳ", "emoji": "🧎", "x": 0.42, "y": 0.62, "short": "Ghế quỳ là chỗ mình quỳ gối thờ lạy Chúa và cầu nguyện.", "more": "Trong Thánh lễ, cộng đoàn có lúc đứng, lúc ngồi, lúc quỳ. Mỗi tư thế là một cách cầu nguyện bằng thân thể: đứng để tỏ lòng sẵn sàng và vui mừng, ngồi để lắng nghe, quỳ để thờ lạy và khiêm tốn. Tư thế cụ thể theo hướng dẫn của giáo phận và giáo xứ."},
+    {"id": "dang_thanh_gia", "name": "14 chặng Đàng Thánh Giá", "emoji": "🖼️", "x": 0.92, "y": 0.73, "short": "Trên tường có 14 bức tranh kể lại đường Chúa Giê-su vác thập giá. Con thử đếm đủ 14 chặng nhé.", "more": "Đàng Thánh Giá là việc đạo đức đi theo Chúa Giê-su từ lúc bị kết án đến khi được mai táng trong mồ. Trong Mùa Chay, nhiều giáo xứ đi Đàng Thánh Giá vào chiều thứ Sáu. Người đi Đàng Thánh Giá dừng lại ở mỗi chặng để suy niệm và cầu nguyện."},
+    {"id": "gieng_rua_toi", "name": "Giếng rửa tội", "emoji": "💧", "x": 0.14, "y": 0.8, "short": "Giếng rửa tội là nơi chúng ta được rửa tội và trở thành con cái Chúa.", "more": "Bí tích Rửa tội là Bí tích Chúa Giê-su đã lập để tái sinh ta trong đời sống mới bởi nước và Chúa Thánh Thần (GLCG.204). Ở nhiều nhà thờ, giếng rửa tội đặt gần cửa vào, vì Rửa tội là cửa ngõ bước vào đời sống Ki-tô hữu. Con hỏi bố mẹ xem mình được rửa tội ngày nào nhé."},
+    {"id": "binh_nuoc_thanh", "name": "Bình nước thánh", "emoji": "💦", "x": 0.82, "y": 0.9, "short": "Khi vào nhà thờ, mình chấm nước thánh và làm dấu thánh giá.", "more": "Nước thánh nhắc ta nhớ Bí tích Rửa tội đã lãnh nhận. Đây là một phụ tích: dấu chỉ thánh giúp ta đón nhận ơn Chúa và thánh hóa đời sống (x. GLCG.284). Khi chấm nước thánh và làm dấu thánh giá, ta tuyên xưng niềm tin vào Thiên Chúa Ba Ngôi; thủ bản cũng khuyên làm dấu Thánh giá khi khởi đầu mọi kinh nguyện và mọi việc (GLCG.387)."},
+    {"id": "cua_chinh", "name": "Cửa chính", "emoji": "🚪", "x": 0.5, "y": 0.92, "short": "Bước qua cửa nhà thờ là bước vào nhà Chúa. Mình giữ thinh lặng và nói nhỏ nhẹ nhé.", "more": "Cửa nhà thờ nhắc ta nhớ Chúa Giê-su tự giới thiệu Người là cửa cho chiên ra vào (x. Ga 10,9). Từ lúc bước vào, ta tắt chuông điện thoại, chấm nước thánh, làm dấu thánh giá và chuẩn bị tâm hồn để gặp Chúa."},
+    {"id": "thap_chuong", "name": "Tháp chuông", "emoji": "🔔", "x": 0.5, "y": 0.98, "short": "Tiếng chuông nhà thờ mời mọi người đến cầu nguyện và dự lễ.", "more": "Chuông nhà thờ báo giờ Thánh lễ, giờ Kinh Truyền Tin sáng, trưa, chiều, và ngân vang trong những ngày lễ lớn. Ở nhiều nơi, chuông còn báo tin một người trong giáo xứ qua đời để mọi người cầu nguyện cho họ. Khi nghe chuông Truyền Tin, mình có thể dừng lại một phút để cầu nguyện."}
+  ],
+  "timeline": [
+    {"id": "tl_sang_tao", "era": "Cựu Ước", "title": "Thiên Chúa sáng tạo", "ref": "St 1–2", "emoji": "🌍", "text": "Thiên Chúa dựng nên trời đất và dựng nên con người giống hình ảnh Người. Mọi sự Chúa làm đều tốt đẹp."},
+    {"id": "tl_sa_nga", "era": "Cựu Ước", "title": "Con người sa ngã và lời hứa cứu độ", "ref": "St 3", "emoji": "🍎", "text": "A-đam và E-va không vâng lời Chúa, và tội lỗi đi vào thế gian. Nhưng Thiên Chúa không bỏ con người: Người hứa ban Đấng Cứu Độ."},
+    {"id": "tl_noe", "era": "Cựu Ước", "title": "Giao ước với ông Nô-ê", "ref": "St 6–9", "emoji": "🌈", "text": "Sau trận lụt, Chúa lập giao ước với ông Nô-ê và muôn loài, lấy cầu vồng làm dấu chỉ."},
+    {"id": "tl_apraham", "era": "Cựu Ước", "title": "Ông Áp-ra-ham, cha của những người tin", "ref": "St 12; 15", "emoji": "✨", "text": "Chúa gọi ông Áp-ra-ham lên đường và hứa ban cho ông dòng dõi đông như sao trời. Ông tin vào lời hứa của Chúa."},
+    {"id": "tl_xuat_hanh", "era": "Cựu Ước", "title": "Ông Mô-sê và cuộc Xuất Hành", "ref": "Xh 3; 12–14", "emoji": "🌊", "text": "Chúa dùng ông Mô-sê giải thoát dân Is-ra-el khỏi ách nô lệ Ai Cập. Lễ Vượt Qua nhắc nhớ cuộc giải thoát ấy."},
+    {"id": "tl_si_nai", "era": "Cựu Ước", "title": "Mười Điều Răn trên núi Si-nai", "ref": "Xh 19–20", "emoji": "🪧", "text": "Trên núi Si-nai, Chúa lập giao ước với dân Người và ban Mười Điều Răn, con đường sống yêu mến Chúa và yêu thương nhau."},
+    {"id": "tl_da_vit", "era": "Cựu Ước", "title": "Vua Đa-vít", "ref": "1 Sm 16; 2 Sm 7", "emoji": "👑", "text": "Chúa chọn cậu bé chăn chiên Đa-vít làm vua và hứa cho dòng dõi ông được vững bền mãi mãi. Chúa Giê-su sinh ra thuộc dòng dõi Đa-vít."},
+    {"id": "tl_ngon_su", "era": "Cựu Ước", "title": "Các ngôn sứ loan báo Đấng Mê-si-a", "ref": "Is 7,14; 9,1-6; 11,1-10", "emoji": "📜", "text": "Các ngôn sứ như I-sai-a, Giê-rê-mi-a, Mi-kha kêu gọi dân trở về với Chúa và loan báo Đấng Cứu Thế sẽ đến."},
+    {"id": "tl_giang_sinh", "era": "Tân Ước", "title": "Ngôi Lời làm người", "ref": "Lc 2,1-20; Ga 1,14", "emoji": "⭐", "text": "Con Thiên Chúa làm người, sinh ra tại Bê-lem bởi Đức Trinh Nữ Ma-ri-a. Thiên Chúa ở giữa chúng ta."},
+    {"id": "tl_rao_giang", "era": "Tân Ước", "title": "Chúa Giê-su rao giảng Nước Trời", "ref": "Mc 1,14-15; Mt 5–7", "emoji": "🌾", "text": "Chúa Giê-su đi khắp nơi rao giảng Tin Mừng, chữa lành người bệnh, tha tội và chọn Mười Hai Tông đồ."},
+    {"id": "tl_vuot_qua", "era": "Tân Ước", "title": "Cuộc khổ nạn, cái chết và sự phục sinh", "ref": "Lc 22–24", "emoji": "✝️", "text": "Chúa Giê-su lập Bí tích Thánh Thể trong bữa Tiệc Ly, chịu chết trên thập giá để cứu chuộc chúng ta, và sống lại ngày thứ ba."},
+    {"id": "tl_hien_xuong", "era": "Hội Thánh sơ khai", "title": "Chúa Thánh Thần hiện xuống", "ref": "Cv 2,1-11", "emoji": "🔥", "text": "Năm mươi ngày sau Phục Sinh, Chúa Thánh Thần ngự xuống trên các Tông đồ. Hội Thánh bắt đầu rao giảng Tin Mừng cho muôn dân."},
+    {"id": "tl_tong_do", "era": "Hội Thánh sơ khai", "title": "Các Tông đồ đem Tin Mừng đi khắp nơi", "ref": "Cv 8–28", "emoji": "🧭", "text": "Phê-rô, Phao-lô và các Tông đồ đem Tin Mừng từ Giê-ru-sa-lem đến tận Rô-ma. Nhiều người làm chứng cho Chúa bằng cả mạng sống."},
+    {"id": "tl_vn_1533", "era": "Hội Thánh tại Việt Nam", "title": "Tin Mừng đến Việt Nam (1533)", "ref": "GLCG.140–141", "emoji": "⛵", "text": "Năm 1533, thừa sai I-ni-khu đến giảng đạo tại làng Ninh Cường và làng Trà Lũ (Nam Định ngày nay). Người tín hữu Việt Nam đầu tiên được thủ bản nhắc đến là cụ Đỗ Hưng Viễn, người làng Bồng Trung, Thanh Hóa."},
+    {"id": "tl_vn_chung_nhan_dau_tien", "era": "Hội Thánh tại Việt Nam", "title": "Những chứng nhân đầu tiên (1630, 1644)", "ref": "GLCG.144", "emoji": "🌱", "text": "Tại Đàng Ngoài có anh Phan-xi-cô chết năm 1630 vì làm việc bác ái. Tại Đàng Trong có thầy giảng An-rê Phú Yên bị bắt tại nhà Linh mục Đắc Lộ và chịu chết năm 1644."},
+    {"id": "tl_vn_1659", "era": "Hội Thánh tại Việt Nam", "title": "Hai giáo phận đầu tiên (1659)", "ref": "GLCG.149", "emoji": "⛪", "text": "Ngày 9/9/1659, Tòa Thánh thiết lập hai giáo phận đầu tiên trên đất Việt Nam: Đàng Trong với Đức Giám mục Lam-be đờ la Mót, và Đàng Ngoài với Đức Giám mục Phan-xi-cô Pa-lu."},
+    {"id": "tl_vn_linh_muc_dau_tien", "era": "Hội Thánh tại Việt Nam", "title": "Những linh mục Việt Nam đầu tiên", "ref": "GLCG.148", "emoji": "🙏", "text": "Các linh mục Giu-se Trang và Lu-ca Bền (Đàng Trong), Bê-nê-dic-tô Hiền và Gio-an Huệ (Đàng Ngoài) được Đức Giám mục Lam-be đờ la Mót truyền chức tại Thái Lan."},
+    {"id": "tl_vn_1670", "era": "Hội Thánh tại Việt Nam", "title": "Công đồng Phố Hiến (1670)", "ref": "GLCG.150–151", "emoji": "📜", "text": "Tháng 2/1670, Công đồng đầu tiên của Hội Thánh Việt Nam họp tại Phố Hiến: chia giáo xứ, chọn Thánh Giu-se làm Bổn mạng và lo việc đào tạo chủng sinh qua tổ chức nhà Đức Chúa Trời."},
+    {"id": "tl_vn_1933", "era": "Hội Thánh tại Việt Nam", "title": "Giám mục tiên khởi người Việt (1933)", "ref": "GLCG.155", "emoji": "🧑‍🦳", "text": "Năm 1933, Hội Thánh Việt Nam có vị Giám mục tiên khởi người Việt là Đức Cha Gio-an Bao-ti-xi-ta Nguyễn Bá Tòng."},
+    {"id": "tl_vn_1960", "era": "Hội Thánh tại Việt Nam", "title": "Thiết lập Hàng Giáo Phẩm Việt Nam (1960)", "ref": "GLCG.156", "emoji": "🏛️", "text": "Ngày 24/11/1960, Đức Giáo Hoàng Gio-an XXIII thiết lập Hàng Giáo Phẩm Việt Nam, đánh dấu sự trưởng thành của Hội Thánh Việt Nam sau bốn thế kỷ đón nhận Tin Mừng."},
+    {"id": "tl_vn_1980", "era": "Hội Thánh tại Việt Nam", "title": "Đại hội Giám mục toàn quốc (1980)", "ref": "GLCG.158", "emoji": "🤝", "text": "Năm 1980, các Giám mục cả nước họp chung và khẳng định đường hướng: “Sống Phúc Âm trong lòng dân tộc Việt Nam để phục vụ hạnh phúc của đồng bào”."},
+    {"id": "tl_vn_1988", "era": "Hội Thánh tại Việt Nam", "title": "117 Thánh Tử Đạo Việt Nam (1988)", "ref": "GLCG.154", "emoji": "🌴", "text": "Ngày 19/6/1988, Đức Thánh Cha Gio-an Phao-lô II suy tôn 117 vị Tử Đạo Việt Nam lên bậc Hiển thánh. Hội Thánh Việt Nam mừng kính các ngài ngày 24/11."},
+    {"id": "tl_vn_2000", "era": "Hội Thánh tại Việt Nam", "title": "Chân phước An-rê Phú Yên (2000)", "ref": "Giáo án Sống Đạo, bài Lịch sử Hội Thánh Việt Nam", "emoji": "🌱", "text": "Ngày 5/3/2000, Đức Gio-an Phao-lô II tôn phong thầy giảng An-rê Phú Yên lên bậc Chân phước. Thầy là gương mẫu cho giáo lý viên và người trẻ Việt Nam."}
+  ],
+  "scenarios": [
+    {
+      "id": "sc_chep_bai",
+      "title": "Bạn rủ chép bài",
+      "commandment": "Thứ tám: Chớ làm chứng dối.",
+      "groups": ["chungNhan"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "Giờ ra chơi, Minh chạy lại chỗ Lan: «Cho tớ chép bài tập Toán với, tối qua tớ mải xem phim quên làm. Sắp đến giờ cô thu rồi!» Lan đã thức khuya mới làm xong bài.", "choices": [
+          {"label": "Cho Minh chép luôn, bạn bè mà.", "next": "c2"},
+          {"label": "Từ chối thẳng: «Không được đâu!» rồi bỏ đi.", "next": "c3"},
+          {"label": "Rủ Minh dùng giờ ra chơi để Lan giảng cách làm câu khó nhất.", "next": "k_giang_bai"}
+        ]},
+        "c2": {"text": "Minh chép vội. Lúc chấm bài, cô thấy hai bài giống hệt nhau, giống cả chỗ sai. Cô gọi cả hai lên hỏi: «Bài này ai làm?»", "choices": [
+          {"label": "Nói thật: «Dạ, con đã cho bạn chép.»", "next": "k_noi_that"},
+          {"label": "Im lặng để Minh tự chịu.", "next": "k_im_lang"}
+        ]},
+        "c3": {"text": "Minh đỏ mặt, lủi thủi về chỗ. Lan thấy hơi áy náy: mình đúng, nhưng hình như mình nói hơi gắt.", "choices": [
+          {"label": "Quay lại xin lỗi vì nói gắt, và rủ Minh chiều nay cùng ôn bài.", "next": "k_on_bai"},
+          {"label": "Kệ, ai bảo không làm bài.", "next": "k_gian_nhau"}
+        ]},
+        "k_giang_bai": {"text": "Minh hiểu cách làm và tự viết bài của mình, dù chưa xong hết. Cô ghi nhận Minh đã cố gắng, và Minh cảm ơn Lan rối rít. Câu hỏi để nghĩ: Giúp bạn hiểu bài khác với cho bạn chép ở điểm nào? Việc làm: Tuần này rủ một bạn cùng ôn bài.", "choices": [], "good": true, "verseRef": "Ep 4,25"},
+        "k_noi_that": {"text": "Cô nhắc nhở cả hai, nhưng cảm ơn Lan đã thành thật. Minh cũng nhận lỗi và hứa tự làm bài. Nói thật không dễ, nhưng lòng Lan nhẹ nhõm hẳn. Câu hỏi để nghĩ: Vì sao nói thật giúp mình được tin tưởng hơn? Việc làm: Khi lỡ sai, nhận lỗi trước khi được hỏi.", "choices": [], "good": true, "verseRef": "Mt 5,37"},
+        "k_im_lang": {"text": "Minh bị cô nhắc nhở một mình. Lan không bị gì, nhưng cả buổi cứ thấy nặng lòng, không dám nhìn Minh. Chưa muộn đâu: mình luôn có thể quay lại nói thật. Câu hỏi để nghĩ: Im lặng như vậy có công bằng với Minh không?", "choices": [
+          {"label": "Con muốn sửa lại", "next": "c2"}
+        ], "good": false, "verseRef": "Ep 4,25"},
+        "k_on_bai": {"text": "Minh cười: «Ừ, tại tớ mải chơi.» Chiều đó hai bạn ôn bài cùng nhau. Lan vừa giữ được sự thật, vừa giữ được tình bạn. Câu hỏi để nghĩ: Làm sao để nói «không» mà vẫn tử tế? Việc làm: Tập nói lời từ chối nhẹ nhàng, kèm một lời giúp đỡ.", "choices": [], "good": true, "verseRef": "Ep 4,15"},
+        "k_gian_nhau": {"text": "Lan đúng khi không cho chép, nhưng Minh buồn và cả ngày không nói chuyện với Lan. Giữ sự thật cần đi cùng lòng bác ái. Câu hỏi để nghĩ: Lan có thể làm gì để hàn gắn với Minh?", "choices": [
+          {"label": "Con muốn sửa lại", "next": "c3"}
+        ], "good": false, "verseRef": "Ep 4,15"}
+      }
+    },
+    {
+      "id": "sc_me_nho_khi_choi_game",
+      "title": "Mẹ nhờ đúng lúc đang chơi game",
+      "commandment": "Thứ bốn: Thảo kính cha mẹ.",
+      "groups": ["chungNhan"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "Tín đang chơi game, chỉ còn một màn nữa là qua. Mẹ gọi vọng từ bếp: «Tín ơi, ra phụ mẹ nhặt rau với, sắp đến giờ cơm rồi!»", "choices": [
+          {"label": "«Dạ, chờ con chút!» rồi chơi tiếp.", "next": "c2"},
+          {"label": "Tạm dừng game, chạy ra giúp mẹ.", "next": "k_giup_lien"},
+          {"label": "Giả vờ không nghe thấy.", "next": "c3"}
+        ]},
+        "c2": {"text": "Mười lăm phút trôi qua, màn chơi vẫn chưa xong. Mẹ đã tự nhặt rau, vừa nấu vừa trông em, trông rất mệt.", "choices": [
+          {"label": "Tắt máy, ra xin lỗi mẹ và xin được dọn bàn ăn.", "next": "k_sua_sai"},
+          {"label": "Chơi tiếp, lát nữa tính.", "next": "k_bua_com_im_lang"}
+        ]},
+        "c3": {"text": "Mẹ gọi lần thứ hai, giọng hơi mệt. Em gái Tín chạy vào: «Anh ơi, mẹ gọi kìa!»", "choices": [
+          {"label": "«Dạ, con ra đây!» — tạm dừng game và ra bếp.", "next": "k_sua_sai"},
+          {"label": "Bảo em ra giúp thay mình.", "next": "k_bua_com_im_lang"}
+        ]},
+        "k_giup_lien": {"text": "Mẹ bất ngờ và cười thật tươi. Hai mẹ con vừa nhặt rau vừa nói chuyện. Màn game vẫn đợi đó sau bữa cơm. Câu hỏi để nghĩ: Vâng lời ngay lần đầu được nhờ khó ở chỗ nào? Việc làm: Tuần này thử vâng lời ngay lần đầu được nhờ.", "choices": [], "good": true, "verseRef": "Đnl 5,16"},
+        "k_sua_sai": {"text": "Mẹ xoa đầu Tín: «Lần sau con ra sớm hơn nhé.» Tín dọn bàn ăn thật gọn. Biết nhận lỗi và sửa lại là một cách thảo kính cha mẹ. Câu hỏi để nghĩ: Con có thể sắp xếp giờ chơi game thế nào để không phải bỏ dở khi bố mẹ cần? Việc làm: Thỏa thuận với bố mẹ một giờ chơi game cố định.", "choices": [], "good": true, "verseRef": "Lc 2,51-52"},
+        "k_bua_com_im_lang": {"text": "Bữa cơm hôm ấy hơi im lặng. Mẹ không trách, nhưng Tín biết mẹ đã rất vất vả. Chưa muộn đâu: sau bữa cơm, Tín vẫn có thể rửa chén và nói lời xin lỗi. Câu hỏi để nghĩ: Thảo kính cha mẹ gồm những việc gì?", "choices": [
+          {"label": "Con muốn sửa lại", "next": "c1"}
+        ], "good": false, "verseRef": "Xh 20,12"}
+      }
+    },
+    {
+      "id": "sc_em_lam_vo_binh",
+      "title": "Em làm vỡ bình hoa",
+      "commandment": "Thứ tám: Chớ làm chứng dối.",
+      "groups": ["chungNhan"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "Bé Na, em gái của An, chạy giỡn làm rơi vỡ chiếc bình hoa mẹ quý nhất. Na sợ quá, mếu máo: «Anh đừng nói với mẹ nha!» Lúc ấy chỉ có hai anh em ở nhà.", "choices": [
+          {"label": "Cùng em giấu mảnh vỡ vào thùng rác, coi như không có chuyện gì.", "next": "c2"},
+          {"label": "Dặn em đứng xa chỗ mảnh vỡ, ôm em cho em bớt sợ, rồi cùng em gọi điện kể cho mẹ.", "next": "k_cung_noi_that"},
+          {"label": "Đợi mẹ về rồi mách: «Na làm vỡ đó, không phải con!»", "next": "c3"}
+        ]},
+        "c2": {"text": "Tối đó mẹ hỏi: «Bình hoa trên bàn đâu rồi các con?» Na nhìn An, run run.", "choices": [
+          {"label": "Nói: «Con không biết.»", "next": "k_long_nang"},
+          {"label": "Nắm tay em, cùng kể thật với mẹ.", "next": "k_me_om"}
+        ]},
+        "c3": {"text": "Mẹ quay sang thì thấy Na khóc nấc. An nói đúng sự thật, nhưng Na thấy như bị anh bỏ rơi.", "choices": [
+          {"label": "Đến bên em: «Anh xin lỗi, đáng lẽ anh nên cùng em nói với mẹ.»", "next": "k_dum_boc"},
+          {"label": "«Ai bảo em chạy giỡn.»", "next": "k_em_buon"}
+        ]},
+        "k_cung_noi_that": {"text": "Mẹ hơi tiếc bình hoa, nhưng mừng vì hai con an toàn và nói thật. Mẹ về dọn mảnh vỡ và dặn lần sau đừng chạy trong nhà. Na ôm anh thật chặt. Câu hỏi để nghĩ: Vì sao nói thật giúp cả nhà bình an hơn? Việc làm: Khi em mắc lỗi, giúp em can đảm nói thật.", "choices": [], "good": true, "verseRef": "Ep 4,25"},
+        "k_long_nang": {"text": "Na càng sợ hơn, và cả hai anh em đều khó ngủ. Lời nói dối làm lòng mình nặng trĩu. Chưa muộn đâu: sáng mai An vẫn có thể cùng em kể thật với mẹ. Câu hỏi để nghĩ: Lúc nào con thấy khó nói thật nhất?", "choices": [
+          {"label": "Con muốn sửa lại", "next": "c2"}
+        ], "good": false, "verseRef": "Mt 5,37"},
+        "k_me_om": {"text": "Mẹ nghe hết, im lặng một chút rồi ôm cả hai: «Bình hoa vỡ thì mua lại được, còn lòng thật thà của các con thì quý hơn nhiều.» Câu hỏi để nghĩ: Anh chị em trong nhà có bổn phận gì với nhau? Việc làm: Tối nay cùng em đọc một kinh cảm ơn Chúa.", "choices": [], "good": true, "verseRef": "Ep 4,25"},
+        "k_dum_boc": {"text": "Na nín khóc. Mẹ nói: «Nói thật là đúng, nhưng các con nhớ đùm bọc nhau nữa nhé.» Tối đó An giúp em làm thiệp xin lỗi mẹ. Câu hỏi để nghĩ: Nói thật và yêu thương có thể đi cùng nhau thế nào? Việc làm: Khi kể lỗi của người khác, hãy nói với lòng muốn giúp chứ không phải để hơn thua.", "choices": [], "good": true, "verseRef": "Ep 4,15"},
+        "k_em_buon": {"text": "An nói đúng, nhưng Na buồn cả tối và không chơi với anh nữa. Sự thật cần đi cùng tình thương. Câu hỏi để nghĩ: An có thể làm gì để em thấy anh vẫn thương em?", "choices": [
+          {"label": "Con muốn sửa lại", "next": "c3"}
+        ], "good": false, "verseRef": "Ep 4,15"}
+      }
+    },
+    {
+      "id": "sc_anh_che_nhom_lop",
+      "title": "Tấm ảnh chế trong nhóm lớp",
+      "commandment": "Thứ tám: Chớ làm chứng dối.",
+      "groups": ["monDe"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "22:10, nhóm chat lớp 9A. Khoa đăng ảnh Vy ngủ gật trong giờ, ghép chữ: «Hoa khôi ngủ gật, nghe đồn còn crush thầy Toán 🤭». Mười mấy người thả «haha». Có người nhắn: «Share lên story đi!» Bạn biết chuyện «crush thầy» là bịa.", "choices": [
+          {"label": "Thả «haha». Cả lớp thả mà.", "next": "c2"},
+          {"label": "Lướt qua, không nói gì.", "next": "c3"},
+          {"label": "Nhắn riêng cho Khoa: «Gỡ đi, bịa vậy tội Vy.»", "next": "c4"},
+          {"label": "Nhắn riêng hỏi thăm Vy.", "next": "c5"}
+        ]},
+        "c2": {"text": "Sáng hôm sau, tấm ảnh đã lan sang nhóm cả khối. Vy không đi học. Bạn nghe nói Vy khóc ở phòng y tế từ chiều qua.", "choices": [
+          {"label": "Lặng lẽ gỡ «haha» là xong.", "next": "k_vet_muc"},
+          {"label": "Nhắn xin lỗi Vy, rồi viết vào nhóm lớp: «Chuyện crush là bịa. Mọi người đừng share nữa.»", "next": "k_dinh_chinh"}
+        ]},
+        "c3": {"text": "Cuối tuần, bạn thấy Vy đã rời nhóm lớp. Bạn tự hỏi: mình đâu có làm gì sai?", "choices": [
+          {"label": "Không phải việc của mình.", "next": "k_im_lang"},
+          {"label": "Nhắn Vy: «Mình biết chuyện đó là bịa. Bạn ổn không?»", "next": "k_mot_nguoi_ban"}
+        ]},
+        "c4": {"text": "Khoa trả lời: «Đùa tí mà căng thế, ông thánh à?»", "choices": [
+          {"label": "Thôi kệ, mình nói rồi.", "next": "k_gieo_hat"},
+          {"label": "Viết vào nhóm: «Chuyện crush là bịa, đừng share.»", "next": "k_dinh_chinh"},
+          {"label": "Báo cô chủ nhiệm hoặc giáo lý viên, vì đây là bắt nạt.", "next": "k_nguoi_lon"}
+        ]},
+        "c5": {"text": "Vy nhắn lại: «Cảm ơn. Mình xấu hổ quá, không muốn đi học nữa.»", "choices": [
+          {"label": "Rủ Vy cùng nói với cô chủ nhiệm hoặc giáo lý viên.", "next": "k_nguoi_lon"},
+          {"label": "Kể Vy nghe lần bạn cũng bị trêu và đã vượt qua thế nào, hẹn mai đi học cùng.", "next": "k_mot_nguoi_ban"}
+        ]},
+        "k_vet_muc": {"text": "Gỡ «haha» không gỡ được tấm ảnh đã nằm trong máy của bốn mươi người. Nhưng vẫn còn điều bạn có thể làm ngay bây giờ. Câu hỏi để nghĩ: Người làm thiệt hại danh dự người khác cần làm gì để sửa chữa (x. GLCG.432)?", "choices": [
+          {"label": "Thử sửa lại", "next": "c2"}
+        ], "good": false, "verseRef": "Gc 1,26"},
+        "k_dinh_chinh": {"text": "Vài người gỡ ảnh. Khoa im lặng, rồi tối đó cũng gỡ. Vy nhắn: «Cảm ơn đã nói thật.» Câu hỏi để nghĩ: Điều gì khiến việc nói thật trước cả nhóm lại khó? Việc làm: Trước khi chia sẻ bất cứ điều gì về người khác, tự hỏi: Có thật không? Có tốt không? Có cần không?", "choices": [], "good": true, "verseRef": "Ep 4,25"},
+        "k_im_lang": {"text": "Không ai trách bạn. Nhưng Vy không biết là có người tin mình. Im lặng trước điều sai đôi khi là bỏ rơi người đang bị tổn thương. Câu hỏi để nghĩ: Lúc nào im lặng là khôn ngoan, lúc nào im lặng là bỏ rơi bạn bè?", "choices": [
+          {"label": "Thử sửa lại", "next": "c3"}
+        ], "good": false, "verseRef": "Mt 5,37"},
+        "k_mot_nguoi_ban": {"text": "Hôm sau Vy đi học. Hai bạn ngồi cùng nhau giờ ra chơi, và chuyện cũ nhạt dần. Câu hỏi để nghĩ: Một tin nhắn riêng có thể thay đổi được điều gì? Việc làm: Nhắn hỏi thăm một người bạn đang bị cô lập.", "choices": [], "good": true, "verseRef": "Ep 4,15"},
+        "k_gieo_hat": {"text": "Khoa không trả lời. Một tiếng sau, tấm ảnh biến mất khỏi nhóm. Bạn đã gieo một hạt giống, dù không ai khen. Câu hỏi để nghĩ: Bạn có cần ai đó khen thì mới làm điều đúng không? Việc làm: Cầu nguyện cho Khoa và cho Vy tối nay.", "choices": [], "good": true, "verseRef": "Mt 5,13-14"},
+        "k_nguoi_lon": {"text": "Cô chủ nhiệm nói chuyện riêng với Khoa và với cả lớp. Không ai biết ai đã báo. Câu hỏi để nghĩ: Báo người lớn khi bạn bè bị bắt nạt là «mách lẻo» hay là bảo vệ bạn? Việc làm: Ghi lại tên hai người lớn bạn tin cậy.", "choices": [], "good": true, "verseRef": "Ga 15,5"}
+      }
+    },
+    {
+      "id": "sc_ap_luc_ban_be",
+      "title": "Lời rủ rê sau giờ học",
+      "commandment": "Thứ năm: Chớ giết người.",
+      "groups": ["monDe"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "Tan học, nhóm bạn thân rủ bạn ra quán sau trường. Huy lấy ra một cây thuốc lá điện tử mùi trái cây: «Thử một hơi đi, có sao đâu. Cả nhóm thử hết rồi, mỗi mày là chưa.» Mọi người nhìn bạn.", "choices": [
+          {"label": "Thử một hơi cho xong, kẻo bị chê.", "next": "c2"},
+          {"label": "Nói «Thôi, tao không thích» rồi ngồi lại chơi tiếp.", "next": "c3"},
+          {"label": "Kiếm cớ về sớm cho khỏi khó xử.", "next": "c4"}
+        ]},
+        "c2": {"text": "Bạn ho sặc sụa, cả nhóm cười ầm. Huy nói: «Mai mua riêng một cây đi, tao chỉ chỗ bán.» Tối về, bạn thấy hơi chóng mặt và lo bố mẹ ngửi thấy mùi.", "choices": [
+          {"label": "Hôm sau nói rõ: «Tao thử rồi, không hợp, đừng rủ nữa.»", "next": "k_dung_lai"},
+          {"label": "Mua một cây, giấu trong cặp.", "next": "k_giau_trong_cap"}
+        ]},
+        "c3": {"text": "Huy nhún vai: «Ngoan thế, con nhà lành à?» Thảo, một bạn khác trong nhóm, nhắn riêng cho bạn: «Thật ra tao cũng không muốn thử…»", "choices": [
+          {"label": "Nhắn lại Thảo: «Vậy mai hai đứa mình cứ nói không, có nhau mà.»", "next": "k_co_nhau"},
+          {"label": "Lờ tin nhắn đi, sợ cả nhóm biết.", "next": "k_mot_minh"}
+        ]},
+        "c4": {"text": "Bạn về sớm. Nhưng tuần sau, rồi tuần sau nữa, lần nào đi chơi với nhóm cũng có màn này. Bạn bắt đầu ngại gặp cả nhóm.", "choices": [
+          {"label": "Nói chuyện thật lòng với một người lớn tin cậy (giáo lý viên, bố mẹ) để tìm cách.", "next": "k_nguoi_lon"},
+          {"label": "Thôi, rút khỏi nhóm luôn cho yên.", "next": "k_mot_minh"}
+        ]},
+        "k_co_nhau": {"text": "Hôm sau, khi Huy rủ, cả bạn và Thảo đều nói không. Huy cằn nhằn một chút rồi thôi. Hóa ra không chỉ mình bạn muốn từ chối. Câu hỏi để nghĩ: Vì sao một người dám nói «không» lại giúp người khác cũng dám? Việc làm: Tìm một người bạn cùng giữ những lựa chọn tốt.", "choices": [], "good": true, "verseRef": "1 Cr 6,19-20"},
+        "k_dung_lai": {"text": "Huy hơi bất ngờ, nhưng không ép nữa. Ai cũng có lúc vấp; điều quan trọng là bạn đã dừng lại. Câu hỏi để nghĩ: Chăm sóc sức khỏe của chính mình liên quan gì đến điều răn thứ năm? Việc làm: Nếu thấy khó bỏ một thói quen, hãy nói với một người lớn tin cậy.", "choices": [], "good": true, "verseRef": "1 Cr 6,19-20"},
+        "k_giau_trong_cap": {"text": "Cây thuốc trong cặp làm bạn lo lắng suốt ngày, sợ bị phát hiện, và mỗi lần nhóm rủ lại càng khó từ chối hơn. Nhưng chưa muộn: bạn luôn có thể dừng lại và tìm người giúp. Câu hỏi để nghĩ: Điều gì có thể giúp bạn dừng lại ngay hôm nay?", "choices": [
+          {"label": "Thử sửa lại", "next": "c2"}
+        ], "good": false, "verseRef": "1 Cr 10,13"},
+        "k_mot_minh": {"text": "Bạn tránh được lần này, nhưng thấy cô đơn và vẫn chưa biết phải làm sao với nhóm bạn. Né tránh không phải là cách duy nhất. Câu hỏi để nghĩ: Có ai bạn có thể rủ cùng giữ lựa chọn của mình không?", "choices": [
+          {"label": "Thử lại từ đầu", "next": "c1"}
+        ], "good": false, "verseRef": "Gv 4,9-10"},
+        "k_nguoi_lon": {"text": "Chị giáo lý viên lắng nghe, gợi ý vài cách từ chối, và giới thiệu bạn với nhóm giới trẻ giáo xứ. Bạn có thêm những người bạn mới. Câu hỏi để nghĩ: Ai là người lớn bạn tin cậy để chia sẻ khi gặp áp lực? Việc làm: Ghi lại tên hai người ấy.", "choices": [], "good": true, "verseRef": "Ga 15,5"}
+      }
+    },
+    {
+      "id": "sc_noi_doi_bo_me",
+      "title": "Đi học thêm hay đi xem phim?",
+      "commandment": "Thứ bốn: Thảo kính cha mẹ.",
+      "groups": ["monDe"],
+      "start": "c1",
+      "nodes": {
+        "c1": {"text": "Tối thứ Sáu, nhóm bạn rủ đi xem phim suất 19 giờ. Đúng giờ đó bạn có lớp học thêm Tiếng Anh mà bố mẹ đã đóng tiền. Nhóm bạn nhắn: «Cứ nói với bố mẹ là đi học, xem xong về đúng giờ, ai biết đâu.»", "choices": [
+          {"label": "Nói với bố mẹ là đi học, rồi đi xem phim.", "next": "c2"},
+          {"label": "Hỏi thật bố mẹ: có thể nghỉ học một buổi để đi với bạn không?", "next": "c3"},
+          {"label": "Từ chối nhóm bạn, đi học như bình thường và hẹn xem phim cuối tuần.", "next": "k_hen_cuoi_tuan"}
+        ]},
+        "c2": {"text": "Đang xem phim thì điện thoại rung: cô giáo đã nhắn hỏi bố mẹ vì sao hôm nay bạn vắng. Mẹ gọi cho bạn ba cuộc.", "choices": [
+          {"label": "Nghe máy, nói thật mình đang ở đâu và xin lỗi.", "next": "k_noi_that"},
+          {"label": "Tắt máy, về nhà bịa thêm một lý do.", "next": "k_noi_doi_them"}
+        ]},
+        "c3": {"text": "Bố mẹ hơi bất ngờ, hỏi kỹ đi với ai, xem phim gì, về lúc mấy giờ. Rồi bố nói: «Tuần này con đã thi xong, bố mẹ cho con nghỉ một buổi. Nhưng con báo cô giáo và chép lại bài của bạn nhé.»", "choices": [
+          {"label": "Cảm ơn bố mẹ, báo cô, đi xem phim và về đúng giờ.", "next": "k_niem_tin"},
+          {"label": "Cãi lại vì thấy bị hỏi nhiều quá.", "next": "k_cang_thang"}
+        ]},
+        "k_hen_cuoi_tuan": {"text": "Buổi học hôm ấy hơi mệt, nhưng cuối tuần cả nhóm đi xem phim vui vẻ và bạn chẳng phải lo gì. Câu hỏi để nghĩ: Một lựa chọn trung thực hôm nay giúp bạn tự do hơn thế nào vào ngày mai? Việc làm: Khi muốn thay đổi kế hoạch, hỏi bố mẹ trước.", "choices": [], "good": true, "verseRef": "Ep 6,1-3"},
+        "k_noi_that": {"text": "Mẹ giận, và bạn không được đi chơi trong một tuần. Nhưng tối đó mẹ nói: «Mẹ thất vọng vì chuyện nói dối, nhưng mẹ cảm ơn con đã nói thật khi mẹ gọi.» Niềm tin bắt đầu được hàn gắn. Câu hỏi để nghĩ: Vì sao bố mẹ cần sự thật từ bạn, kể cả khi sự thật làm họ không vui? Việc làm: Chủ động xin lỗi và đề nghị một cách bù lại buổi học.", "choices": [], "good": true, "verseRef": "Ep 4,25"},
+        "k_noi_doi_them": {"text": "Lời nói dối thứ hai cần thêm lời nói dối thứ ba để che. Bạn mệt mỏi, còn bố mẹ thì bắt đầu nghi ngờ. Chưa muộn đâu: bạn vẫn có thể nói thật ngay tối nay. Câu hỏi để nghĩ: Một lời nói dối «nhỏ» ảnh hưởng thế nào đến niềm tin trong gia đình?", "choices": [
+          {"label": "Thử sửa lại", "next": "c2"}
+        ], "good": false, "verseRef": "Mt 5,37"},
+        "k_niem_tin": {"text": "Bạn về đúng giờ. Những lần sau, bố mẹ dễ dàng cho phép bạn hơn vì tin bạn. Câu hỏi để nghĩ: Bạn đã xây dựng niềm tin với bố mẹ bằng những điều nhỏ nào? Việc làm: Kể cho bố mẹ nghe một chút về buổi đi chơi.", "choices": [], "good": true, "verseRef": "Lc 2,51-52"},
+        "k_cang_thang": {"text": "Không khí trong nhà căng thẳng, và tối đó bạn không được đi. Bố mẹ hỏi nhiều vì lo cho bạn, dù cách hỏi làm bạn khó chịu. Câu hỏi để nghĩ: Có cách nào để bày tỏ sự khó chịu mà vẫn tôn trọng bố mẹ?", "choices": [
+          {"label": "Thử sửa lại", "next": "c3"}
+        ], "good": false, "verseRef": "Ep 6,1-3"}
+      }
+    }
+  ],
+  "whyQuestions": [
+    {"q": "Tại sao phải đi lễ Chúa Nhật? Mình sống tốt là được rồi mà?", "a": "Chúa Nhật là ngày Chúa Giê-su sống lại. Thánh lễ không phải là điểm danh với Chúa, mà là cuộc gặp gỡ: Chúa nói với ta qua Lời Người và trao chính mình trong Thánh Thể, giữa một cộng đoàn anh chị em. Sống tốt là hoa trái, còn Thánh lễ là nguồn nuôi dưỡng hoa trái ấy. Hội Thánh coi việc cố tình bỏ lễ là nghiêm trọng, không phải vì Chúa cần ta, mà vì ta cần Chúa. Ai có lý do chính đáng (ốm đau, chăm người bệnh) thì được miễn.", "refs": "Thủ bản cấp III bài 45 · GLCG.388–391 · GLHTCG 2174–2183 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Chúa có nghe mình cầu nguyện không? Sao xin mãi mà không được?", "a": "Chúa luôn nghe. Nhận lời không có nghĩa là cho đúng điều ta xin, đúng lúc ta muốn; cha mẹ tốt cũng không cho con mọi thứ con đòi. Có khi Chúa ban điều tốt hơn, có khi Chúa đổi mới chính người cầu nguyện. Thủ bản dạy ta đặt trọn niềm tín thác vào Chúa và kiên trì cầu nguyện. Hãy ghi lại ý cầu nguyện để vài tháng sau nhìn lại.", "refs": "Thủ bản cấp III bài 54 · GLCG.469 · GLHTCG 2734–2741 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Nếu Chúa tốt lành và toàn năng, sao lại có đau khổ, bệnh tật, chiến tranh?", "a": "Đây là câu hỏi lớn nhất, không có câu trả lời một dòng. Chúa dựng nên thế giới tốt đẹp và tôn trọng tự do của con người; nhiều đau khổ đến từ việc con người dùng sai tự do. Có những đau khổ ta không hiểu nổi, và Hội Thánh dám nói đó là mầu nhiệm. Nhưng Chúa không đứng ngoài: Chúa Giê-su đã chịu khổ và chết, rồi sống lại. Đừng ngại kể nỗi đau với Chúa, và hãy là người làm vơi đau khổ cho người khác.", "refs": "Thủ bản cấp II bài 17 · GLCG.296 · GLHTCG 309–314 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Khoa học (Big Bang, tiến hóa) có mâu thuẫn với Kinh Thánh không?", "a": "Không. Khoa học hỏi thế giới hình thành như thế nào; đức tin hỏi ai dựng nên, vì sao và để làm gì. Trình thuật Sáng Thế không phải sách giáo khoa vật lý; nó dạy rằng Thiên Chúa tạo dựng mọi sự, mọi sự đều tốt, và con người có phẩm giá. Chân lý không chống lại chân lý. Người đầu tiên đề xuất ý tưởng về một khởi đầu của vũ trụ, về sau gọi là Big Bang, là một linh mục: cha Georges Lemaître.", "refs": "Thủ bản cấp I bài 01 · GLCG.40 · GLHTCG 159, 283–284 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Làm sao biết Chúa có thật?", "a": "Không chứng minh được như một phép toán, nhưng có những dấu chỉ dẫn tới Chúa: vẻ đẹp và trật tự của vũ trụ, tiếng lương tâm bảo làm lành lánh dữ, nỗi khát khao hạnh phúc mà không gì lấp đầy được (GLCG.3). Nhất là Chúa đã tỏ mình nơi Chúa Giê-su. Đức tin vừa là ơn Chúa ban, vừa là quyết định tự do của bạn. Hãy tìm hiểu, cầu nguyện, và thử sống theo Tin Mừng.", "refs": "Thủ bản cấp III bài 01 · GLCG.3–4 · GLHTCG 31–36, 153–155 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Tại sao phải xưng tội với linh mục? Sao không xưng thẳng với Chúa?", "a": "Lúc nào bạn cũng có thể thưa với Chúa và xin tha thứ. Nhưng chính Chúa Giê-su đã trao quyền tha tội cho các Tông đồ chiều ngày Phục Sinh (x. Ga 20,22-23), và linh mục hành động nhân danh Chúa Ki-tô. Tội còn làm tổn thương cộng đoàn, nên ta được giao hòa cả với Hội Thánh. Được nghe tận tai lời tha tội là một món quà. Và linh mục buộc phải tuyệt đối giữ kín bí mật tòa giải tội.", "refs": "Thủ bản cấp I bài 29 · GLCG.237 · thủ bản cấp III bài 50, GLCG.431 · GLHTCG 1441–1445, 1461–1467 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Bánh thánh trông vẫn là bánh, sao nói là Chúa Giê-su?", "a": "Trong Bữa Tiệc Ly, Chúa Giê-su nói rõ bánh ấy là Mình Người. Khi linh mục đọc lời truyền phép, nhờ quyền năng Chúa Thánh Thần, bánh rượu trở nên Mình Máu Chúa Giê-su (GLCG.224). Bề ngoài vẫn là hình bánh, nhưng thực chất là chính Chúa. Ta không thấy bằng mắt mà tin vào lời Chúa; vì thế ta bái gối, giữ thinh lặng và dọn lòng trước khi rước lễ.", "refs": "Thủ bản cấp I bài 32 · GLCG.224–225 · GLHTCG 1373–1377 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Bạn mình không theo đạo nhưng rất tốt. Bạn ấy có được lên thiên đàng không?", "a": "Hội Thánh tin Chúa Ki-tô là Đấng Cứu Độ duy nhất và Hội Thánh là con đường Chúa thiết lập. Đồng thời Hội Thánh dạy: ai không do lỗi mình mà không biết Tin Mừng, nhưng thành tâm tìm Thiên Chúa và sống theo lương tâm, thì có thể đạt ơn cứu độ. Chỉ Chúa thấy và xét được lòng người. Việc của bạn là tôn trọng, yêu thương, cầu nguyện cho bạn ấy, và làm chứng bằng đời sống mà không phán xét.", "refs": "Thủ bản cấp I bài 15 · GLCG.303 · thủ bản cấp II bài 39, GLCG.126 · GLHTCG 846–848 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Chúa yêu thương sao lại có hỏa ngục?", "a": "Vì yêu nên Chúa tôn trọng tự do; tình yêu không ép buộc. Hỏa ngục không phải vì Chúa thích phạt, mà là tình trạng của người đến cùng vẫn dứt khoát từ chối Thiên Chúa và anh em (GLCG.178). Chúa muốn mọi người được cứu và luôn sẵn sàng tha thứ cho ai thật lòng sám hối (GLCG.329). Đừng sống đạo vì sợ, nhưng cũng đừng coi nhẹ tự do của mình.", "refs": "Thủ bản cấp I bài 13 · GLCG.178, GLCG.329 · GLHTCG 1033–1037 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Người Công giáo «thờ» Đức Mẹ và tượng ảnh à?", "a": "Không. Ta chỉ thờ phượng một mình Thiên Chúa (điều răn thứ nhất). Ta tôn kính Đức Mẹ và các thánh như người nhà trên trời, và xin các ngài cầu thay nguyện giúp, giống như bạn nhờ bạn bè cầu nguyện cho mình. Ảnh tượng giúp ta hướng lòng về Thiên Chúa, tôn kính và noi gương các thánh (GLCG.382), giống như ảnh gia đình nhắc ta nhớ người thân. Tượng không phải là vật có phép thuật.", "refs": "Thủ bản cấp II bài 36, cấp III bài 43 · GLCG.382, GLCG.168 · GLHTCG 956, 971, 2131–2132 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Tại sao Hội Thánh dạy phải đợi đến hôn nhân? Yêu nhau thật lòng thì sao?", "a": "Hội Thánh không coi tính dục là xấu; đó là quà tặng tốt đẹp của Chúa. Chính vì quý nên tính dục thuộc về một tình yêu trọn vẹn, chung thủy, cam kết trọn đời, tức là hôn nhân. Khiết tịnh không phải là cấm yêu, mà là ơn Chúa giúp ta làm chủ bản thân để yêu cho thật (GLCG.409). Ai lỡ vấp ngã: Chúa luôn chờ trong Bí tích Hòa Giải, đừng tự ti hay tuyệt vọng. Nếu bạn đang bị ép buộc hay chịu áp lực, hãy nói với một người lớn tin cậy.", "refs": "Thủ bản cấp III bài 48 · GLCG.409–410, GLCG.415 · GLHTCG 2337–2350, 2353 (cần đối chiếu) · YouCat: cần tra · Chủ đề nhạy cảm: cha xứ và đại diện phụ huynh thống nhất cách viết; đề xuất chỉ hiện từ 13 tuổi"},
+    {"q": "Mình cứ phạm đi phạm lại một lỗi. Chúa có chán mình không?", "a": "Không. Đức Giáo Hoàng Phan-xi-cô từng viết rằng Chúa không bao giờ mỏi mệt tha thứ, chỉ có chúng ta mỏi mệt xin ơn thương xót. Chúa hằng tỏ lòng từ bi thương xót và sẵn sàng tha thứ cho người thật lòng sám hối (GLCG.329). Tiến bộ thường chậm; hãy nhìn cả quãng đường dài. Việc cụ thể: tránh dịp tội, xưng tội đều đặn, và xin một người đồng hành thiêng liêng.", "refs": "Thủ bản cấp I bài 30 · GLCG.329–330 · Evangelii Gaudium số 3 · GLHTCG 1458, 1846–1848 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Đạo có nhiều luật quá, vậy mình còn tự do không?", "a": "Tự do không phải là muốn gì làm nấy, mà là khả năng chọn điều tốt; càng chọn điều tốt, ta càng tự do (GLCG.294). Giống như luật giao thông giúp ta đi xa mà an toàn, luật Chúa là tấm bản đồ của tình yêu. Kinh Mười Điều Răn tóm mọi luật lại trong hai điều: kính mến Thiên Chúa trên hết mọi sự, và yêu người như mình ta vậy.", "refs": "Thủ bản cấp II bài 17 · GLCG.294 · Kinh Mười Điều Răn · GLHTCG 1730–1742 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Kinh Thánh do người viết, sao gọi là Lời Chúa? Có phải câu nào cũng hiểu theo nghĩa đen?", "a": "Thiên Chúa là tác giả Kinh Thánh và đã linh hứng cho những người viết (GLCG.14). Họ viết bằng ngôn ngữ, văn hóa và thể văn của thời mình: thơ, sử ký, dụ ngôn, thư từ… Vì thế phải đọc đúng thể văn và theo chỉ dẫn của Hội Thánh, với lòng khiêm nhường xin Chúa Thánh Thần soi sáng (GLCG.15). Không phải câu nào cũng là mô tả khoa học, nhưng điều Chúa muốn dạy cho ơn cứu độ thì chân thật.", "refs": "Thủ bản cấp III bài 04 · GLCG.14–15 · GLHTCG 105–114 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Mình cầu nguyện mà chẳng cảm thấy gì, đi lễ thì thấy chán. Có phải mình mất đức tin?", "a": "Chưa chắc. Cảm xúc lên xuống là bình thường; khi cầu nguyện ta thường gặp khô khan, chia trí và nguội lạnh (GLCG.468), và các thánh cũng từng trải qua như vậy. Đức tin nằm ở lựa chọn trung thành hơn là ở cảm xúc. Thử đến nhà thờ sớm 5 phút, đọc trước Tin Mừng, cầu nguyện ngắn mà đều, tìm một nhóm bạn trẻ, nói chuyện với linh mục. Chúa vẫn làm việc cả khi ta không cảm thấy gì.", "refs": "Thủ bản cấp III bài 54 · GLCG.468 · GLHTCG 2729–2733 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Tin Chúa một mình được không, cần gì Hội Thánh?", "a": "Đức tin vừa có tính cá nhân vừa có tính cộng đoàn (GLCG.24). Cá nhân, vì đó là lời đáp trả tự do của chính bạn với Thiên Chúa. Cộng đoàn, vì ta đón nhận và sống đức tin nhờ cộng đoàn dân Chúa, và còn có nhiệm vụ thông truyền đức tin cho người khác (GLCG.26). Không ai tự rửa tội cho mình hay tự viết Kinh Thánh cho mình: đức tin đến với bạn qua Hội Thánh, và Hội Thánh cần bạn.", "refs": "Thủ bản cấp III · GLCG.24–26 · GLHTCG 166–169 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Mạng xã hội có gì sai không?", "a": "Mạng xã hội tự nó không xấu; nó có thể nối kết, chia sẻ điều tốt và cả loan báo Tin Mừng. Thủ bản dạy các phương tiện truyền thông phải phục vụ lợi ích chung, tôn trọng sự thật, tự do, công bằng và tình liên đới (GLCG.433). Điều sai nằm ở cách dùng: chia sẻ tin đồn, bôi nhọ người khác, bị cuốn vào so sánh và mất thời gian cho người thật bên cạnh. Trước khi đăng, hãy tự hỏi: có thật không, có tốt không, có cần không?", "refs": "Thủ bản cấp III bài 50 · GLCG.433, GLCG.427 · GLHTCG 2493–2499 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Bố mẹ sai thì mình có phải vâng lời không?", "a": "Thủ bản dạy ta tôn kính, biết ơn và vâng lời cha mẹ trong những điều chính đáng (GLCG.397). Nghĩa là vâng lời là bình thường và cần thiết, vì bố mẹ thương và có trách nhiệm với ta. Nhưng nếu được yêu cầu làm điều thật sự sai trái (nói dối, làm hại người khác), ta không buộc phải làm theo — và vẫn giữ lòng tôn kính, nói chuyện nhẹ nhàng. Khi không chắc, hãy hỏi một người lớn đáng tin như giáo lý viên hay linh mục.", "refs": "Thủ bản cấp III bài 46 · GLCG.397 · GLHTCG 2216–2217 (cần đối chiếu) · YouCat: cần tra"},
+    {"q": "Ăn chay, hy sinh để làm gì?", "a": "Ăn chay và hy sinh không phải để Chúa thương ta hơn, vì Chúa đã thương ta trọn vẹn. Đó là cách tập làm chủ bản thân, để lòng mình bớt bị trói buộc bởi những thứ nhỏ nhặt và rộng chỗ hơn cho Chúa và cho người khác. Phần ta bớt đi có thể trở thành quà cho người nghèo. Luật Hội Thánh về giữ chay và kiêng thịt áp dụng theo tuổi; với các bạn nhỏ, hy sinh là những việc vừa sức như bớt ăn vặt, bớt game, giúp đỡ người khác.", "refs": "Kinh Sáu Điều Răn (thủ bản cấp III) · GLHTCG 1434, 1438, 2043 (cần đối chiếu) · Giáo luật 1252 (cần đối chiếu quy định HĐGMVN) · YouCat: cần tra"},
+    {"q": "Có người nói «theo đạo Chúa là bỏ ông bà». Có đúng không?", "a": "Không đúng. Đạo hiếu của dân tộc Việt Nam dạy ta thảo kính ông bà cha mẹ còn sống cũng như đã qua đời, và Hội Thánh dạy ta kiện toàn đạo hiếu ấy: lo việc an táng, hương khói, làm việc lành, cầu nguyện và dâng lễ cho các ngài (GLCG.396–397). Ngày Mồng Hai Tết, người Công giáo Việt Nam dâng lễ kính nhớ ông bà tổ tiên. Điều khác biệt là ta tin người đã qua đời không cần thức ăn vật chất; lễ vật chỉ là dấu chỉ lòng biết ơn và kính nhớ.", "refs": "Thủ bản cấp I bài 21, cấp II bài 24 · GLCG.396–397 · Giáo lý Hôn nhân bài 19–20 · cần cha xứ duyệt"}
+  ],
+  "imaginative": [
+    {
+      "id": "im_bien_dong",
+      "title": "Chúa dẹp yên biển động",
+      "ref": "Mc 4,35-41",
+      "groups": ["monDe"],
+      "steps": [
+        "Hãy ngồi cho thoải mái, lưng thẳng, hai tay đặt nhẹ trên đùi. Nếu muốn, bạn nhắm mắt lại. Hít vào chậm… thở ra chậm, ba lần.",
+        "Xin ơn: «Lạy Chúa, xin cho con được gặp Chúa trong mấy phút này.»",
+        "Bạn đang ngồi trên một chiếc thuyền gỗ cùng các môn đệ, trên biển hồ Ga-li-lê. Trời đã chiều. Chúa Giê-su mệt sau một ngày giảng dạy và đang ngủ ở đuôi thuyền.",
+        "Gió bắt đầu nổi. Sóng đánh vào mạn thuyền, nước tràn vào. Các môn đệ hốt hoảng. Còn bạn, có thể bạn đang lo lắng, hoặc đang bám chặt mạn thuyền. (Nếu cảnh sóng gió làm bạn khó chịu, bạn có thể hình dung mình đứng trên bờ, nhìn chiếc thuyền từ xa.)",
+        "Các môn đệ đánh thức Chúa, hỏi Người có lo gì không khi họ sắp chết. Bạn nhìn Chúa Giê-su thức dậy.",
+        "Bây giờ hãy đọc chậm Lời Chúa trong Mc 4,39-40. Gió im, biển lặng.",
+        "Trong sự yên lặng ấy, có thể bạn nhớ đến một cơn bão trong đời mình lúc này: chuyện học hành, gia đình, bạn bè, hay một nỗi lo không tên.",
+        "Hãy kể với Chúa về cơn bão ấy bằng lời của bạn. Không cần nói hay. (Thinh lặng khoảng một phút.)",
+        "Chúa Giê-su ở trong thuyền với các môn đệ suốt cơn bão. Hôm nay, bạn muốn xin Chúa điều gì?",
+        "Kết thúc bằng Kinh Sáng Danh. Từ từ mở mắt ra. Chúc bạn bình an."
+      ]
+    },
+    {
+      "id": "im_chua_om_tre_em",
+      "title": "Chúa Giê-su ôm các em nhỏ",
+      "ref": "Mc 10,13-16",
+      "groups": ["chungNhan"],
+      "steps": [
+        "Con ngồi thật thoải mái, làm dấu thánh giá và thở chậm ba lần.",
+        "Con hãy tưởng tượng mình là một em bé trong đám đông. Mẹ dắt con đi gặp Chúa Giê-su.",
+        "Người lớn chen lấn, có người bảo các em nhỏ đi chỗ khác. Có thể con thấy hơi sợ, hơi buồn.",
+        "Rồi Chúa Giê-su nhìn thấy con. Chúa ra hiệu cho các em nhỏ lại gần.",
+        "Bây giờ con cùng lắng nghe Lời Chúa trong Mc 10,13-16.",
+        "Chúa Giê-su ôm các em và đặt tay chúc lành. Con hãy tưởng tượng Chúa đặt tay trên đầu con.",
+        "Con muốn nói gì với Chúa? Con thưa nhỏ trong lòng nhé. (Thinh lặng 20 giây.)",
+        "Kết thúc bằng Kinh Sáng Danh. Con từ từ mở mắt ra nhé."
+      ]
+    },
+    {
+      "id": "im_nguoi_cha_chay_ra",
+      "title": "Người cha chạy ra đón con",
+      "ref": "Lc 15,11-24",
+      "groups": ["monDe"],
+      "steps": [
+        "Ngồi thoải mái, thở chậm ba lần. Xin ơn: «Lạy Chúa, xin cho con cảm nghiệm lòng thương xót của Chúa.»",
+        "Hãy hình dung người con thứ trên đường trở về: quần áo cũ, đôi chân mỏi, trong đầu nhẩm đi nhẩm lại câu xin lỗi.",
+        "Có thể bạn thấy mình giống người con ấy ở một điểm nào đó: một lần đi xa khỏi điều tốt, một lần thấy mình không xứng đáng.",
+        "Ở đằng xa là ngôi nhà. Người cha đã đứng đó nhìn ra con đường từ lâu.",
+        "Hãy đọc chậm Lc 15,20-24. Dừng lại ở hình ảnh người cha chạy ra, ôm lấy con mình trước khi anh kịp nói hết lời xin lỗi.",
+        "Hãy để mình ở lại trong vòng tay ấy một lúc. Không cần nói gì. (Thinh lặng một phút.)",
+        "Có điều gì bạn muốn trao lại cho Chúa hôm nay? Bạn có thể thưa với Chúa bằng lời của mình.",
+        "Nếu có điều gì nặng nề trong lòng, Bí tích Hòa Giải là nơi bạn được nghe tận tai lời tha thứ.",
+        "Kết thúc bằng Kinh Sáng Danh. Từ từ mở mắt ra."
+      ]
+    },
+    {
+      "id": "im_bua_sang_bo_ho",
+      "title": "Bữa sáng bên bờ hồ",
+      "ref": "Ga 21,1-17",
+      "groups": ["monDe"],
+      "steps": [
+        "Hãy ngồi cho thoải mái. Lưng thẳng, hai tay đặt nhẹ trên đùi. Nếu muốn, bạn nhắm mắt lại.",
+        "Hít vào chậm… thở ra chậm, ba lần. Bạn đang ở trước mặt Chúa. Xin ơn: «Lạy Chúa, xin cho con được gặp Chúa trong mấy phút này.»",
+        "Bạn đang ngồi trên một chiếc thuyền gỗ ở biển hồ Ga-li-lê, cùng ông Phê-rô và mấy môn đệ. Trời gần sáng. Cả đêm thả lưới mà chẳng được con cá nào. Có thể bạn thấy mệt, và hơi chán nữa.",
+        "Trên bờ có một người đứng nhìn. Người ấy gọi, bảo các anh thả lưới bên phải mạn thuyền. Bạn cùng mọi người kéo lưới… nặng quá, lưới đầy cá.",
+        "Một môn đệ nhận ra đó là Chúa. Ông Phê-rô nhảy xuống nước. Bạn ở lại trên thuyền, hay bạn cũng muốn chạy tới thật nhanh?",
+        "Trên bờ đã có lửa than hồng, có cá nướng, có bánh. Chúa mời mọi người ăn sáng. Bạn ngồi xuống cạnh đống lửa. Chúa Giê-su ngồi ngay đó.",
+        "Ăn xong, Chúa Giê-su quay sang ông Phê-rô. Hãy đọc chậm Lời Chúa trong Ga 21,15-17.",
+        "Có thể bạn nghe câu hỏi ấy như đang dành cho chính mình. Bạn không cần trả lời cho hay. Có thể bạn thưa giống ông Phê-rô, có thể bạn chỉ im lặng. (Thinh lặng khoảng 45 giây.)",
+        "Chúa trao cho ông Phê-rô việc chăm sóc đoàn chiên. Hôm nay, ai là người bạn có thể chăm sóc một chút?",
+        "Kết thúc bằng Kinh Sáng Danh. Từ từ mở mắt ra. Chúc bạn một ngày bình an."
+      ]
+    }
+  ],
+  "sacraments": [
+    {"id": "rua_toi", "name": "Rửa tội", "emoji": "💧", "group": "Khai tâm", "sign": "Nước (đổ nước trên đầu hoặc dìm trong nước) cùng lời nhân danh Chúa Cha, Chúa Con và Chúa Thánh Thần", "meaning": "Tái sinh ta trong đời sống mới bởi nước và Chúa Thánh Thần (GLCG.204): xóa tội, làm ta thành con cái Chúa và thành viên của Hội Thánh."},
+    {"id": "them_suc", "name": "Thêm sức", "emoji": "🔥", "group": "Khai tâm", "sign": "Đặt tay và xức dầu thánh trên trán", "meaning": "Ban Chúa Thánh Thần, giúp người tín hữu sống hoàn hảo hơn ơn Rửa tội, liên kết mật thiết với Hội Thánh và làm chứng cho Chúa Ki-tô (GLCG.215)."},
+    {"id": "thanh_the", "name": "Thánh Thể", "emoji": "🍞", "group": "Khai tâm", "sign": "Bánh và rượu nho, trở nên Mình và Máu Chúa Ki-tô khi linh mục đọc lời truyền phép", "meaning": "Chúa Giê-su tiếp tục lễ hy sinh trên thánh giá và ban Mình Máu Người dưới hình bánh rượu làm của nuôi linh hồn ta (GLCG.221)."},
+    {"id": "hoa_giai", "name": "Hòa giải", "emoji": "💗", "group": "Chữa lành", "sign": "Lời xưng tội của hối nhân và lời tha tội của linh mục", "meaning": "Tha các tội ta phạm từ khi lãnh nhận Bí tích Rửa tội về sau, và giao hòa ta với Chúa và Hội Thánh (GLCG.237)."},
+    {"id": "xuc_dau", "name": "Xức dầu bệnh nhân", "emoji": "🫒", "group": "Chữa lành", "sign": "Xức dầu bệnh nhân trên trán và hai bàn tay, kèm lời nguyện của linh mục", "meaning": "Nâng đỡ người đau yếu nặng hoặc tuổi già: ban bình an, can đảm, ơn tha thứ, và có khi cả sức khỏe thể xác nếu điều ấy có ích cho phần rỗi."},
+    {"id": "truyen_chuc", "name": "Truyền chức thánh", "emoji": "🙌", "group": "Phục vụ hiệp thông", "sign": "Giám mục đặt tay và đọc lời nguyện thánh hiến", "meaning": "Thông ban chức thánh cho những người được tuyển chọn để phục vụ Dân Chúa bằng việc giảng dạy, tế tự và điều hành mục vụ (x. GLCG.261)."},
+    {"id": "hon_phoi", "name": "Hôn phối", "emoji": "💍", "group": "Phục vụ hiệp thông", "sign": "Lời ưng thuận của đôi tân hôn trước mặt Hội Thánh (linh mục hoặc phó tế và các nhân chứng); nhẫn cưới là dấu chỉ của lời hứa ấy", "meaning": "Kết hợp một người nam và một người nữ thành vợ chồng trước mặt Chúa và Hội Thánh, và ban ơn để họ sống xứng đáng ơn gọi của mình (x. GLCG.270)."}
+  ],
+  "memoryPalace": [
+    {"commandment": "Thứ nhất: Thờ phượng một Đức Chúa Trời và kính mến Người trên hết mọi sự.", "place": "Thánh giá trên đỉnh tháp chuông, nhìn thấy từ xa", "image": "Cây thánh giá cao hơn mọi mái nhà: Chúa ở trên hết mọi sự."},
+    {"commandment": "Thứ hai: Chớ kêu tên Đức Chúa Trời vô cớ.", "place": "Bình nước thánh ở cửa nhà thờ", "image": "Chấm nước thánh, làm dấu «Nhân danh Cha…»: gọi Danh Chúa thật kính cẩn."},
+    {"commandment": "Thứ ba: Giữ ngày Chúa nhật.", "place": "Bảng giờ lễ Chúa Nhật dán ở cửa nhà thờ", "image": "Tờ lịch to đùng có ngày Chúa Nhật tô vàng rực."},
+    {"commandment": "Thứ bốn: Thảo kính cha mẹ.", "place": "Hàng ghế gia đình bạn hay ngồi", "image": "Cả nhà ngồi sát nhau, bạn ngồi cạnh bố mẹ, nắm tay ông bà."},
+    {"commandment": "Thứ năm: Chớ giết người.", "place": "Giếng rửa tội", "image": "Một mầm cây nhỏ mọc lên từ giếng nước: mọi sự sống là quà của Chúa, cần được bảo vệ."},
+    {"commandment": "Thứ sáu: Chớ làm sự dâm dục.", "place": "Tượng Đức Mẹ", "image": "Bó hoa huệ trắng tinh trước tượng Mẹ: giữ thân thể và tâm hồn trong sạch."},
+    {"commandment": "Thứ bảy: Chớ lấy của người.", "place": "Thùng dâng cúng, thùng bác ái", "image": "Chiếc thùng chỉ có khe để bỏ vào, không có lối lấy ra: ở đây ta cho, không lấy."},
+    {"commandment": "Thứ tám: Chớ làm chứng dối.", "place": "Tòa giải tội", "image": "Một chiếc đèn soi sáng mọi góc: nơi ta nói thật hoàn toàn."},
+    {"commandment": "Thứ chín: Chớ muốn vợ chồng người.", "place": "Bậc cung thánh, nơi đôi tân hôn trao lời hứa", "image": "Hai chiếc nhẫn cưới buộc nơ: lời hứa chung thủy cần được tôn trọng."},
+    {"commandment": "Thứ mười: Chớ tham của người.", "place": "Nhà Tạm", "image": "Một rương báu lấp lánh: kho báu thật đã ở đây rồi, không cần thèm của ai."}
+  ]
+}

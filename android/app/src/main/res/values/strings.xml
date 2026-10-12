@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Lời Chúa hôm nay</string>
+    <string name="widget_description">Một câu Lời Chúa mỗi ngày ngay trên màn hình chính.</string>
+    <string name="widget_title_default">Lời Chúa hôm nay</string>
+    <string name="widget_default_verse">Thầy là cây nho, anh em là cành.</string>
+    <string name="widget_default_ref">Ga 15,5</string>
+</resources>

@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Để con tự ghi âm khi học thuộc kinh và lưu giọng ông bà đọc kinh. Bản ghi chỉ lưu trong máy.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Học Giáo Lý</string>
 	<key>CFBundleExecutable</key>

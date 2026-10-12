@@ -1,0 +1,174 @@
+{
+  "status": "Bản nháp — cần GLV / cha xứ duyệt trước khi phát hành",
+  "version": 1,
+  "notes": [
+    "dinnerCards: 🧠 Nhớ · 💭 Nghĩ · 🤲 Làm. Người lớn trả lời trước. Không hỏi về tội hay xét mình của con trên bàn ăn. Số bài theo thủ bản.",
+    "Thẻ có hỏi về bố mẹ, ông bà đều kèm câu thay thế cho gia đình hoàn cảnh khác.",
+    "bedtimeBlessings: lời chúc dạng cầu xin của cha mẹ (giáo dân), không phải công thức ban phép lành của linh mục — cần cha xứ xác nhận cách diễn đạt.",
+    "prayerPlans: kinh chính thức chỉ tham chiếu bằng prayerId (prayers.json). Các dòng text là lời dẫn hoặc lời nguyện ngắn tự soạn. Kinh chưa có trong thủ bản (Lạy Nữ Vương Thiên Đàng, Vực Sâu, lời kinh Đàng Thánh Giá…) phải lấy từ sách kinh giáo phận."
+  ],
+  "dinnerCards": [
+    "💭 Hôm nay mỗi người đã thấy một điều gì đẹp do Chúa dựng nên? Bố mẹ kể trước nhé. (Cấp I · Bài 1)",
+    "💭 Chúa dựng nên mỗi người một khác. Mỗi người kể một điều mình quý ở người ngồi bên cạnh. (Cấp I · Bài 2)",
+    "💭 Ông A-đam và bà E-va đã không vâng lời Chúa. Khi lỡ làm sai, mình nên làm gì? Bố mẹ kể một lần bố mẹ đã xin lỗi ai đó. (Cấp I · Bài 3)",
+    "💭 Nếu được tặng Chúa Hài Đồng một món quà, mỗi người sẽ tặng gì? (Cấp I · Bài 4)",
+    "💭 Chúa Giê-su đã sống lại! Tin vui nhất mỗi người nhận được trong tuần này là gì? (Cấp I · Bài 6)",
+    "🤲 Trước khi làm bài ở trường, mình có thể thưa gì với Chúa Thánh Thần? Mỗi người nghĩ một câu thật ngắn. (Cấp I · Bài 7)",
+    "🧠 Cả nhà cùng làm dấu thánh giá thật chậm trước bữa ăn. Con chỉ cho bố mẹ: khi chạm lên trán là mình gọi tên Ngôi nào? (Cấp I · Bài 8)",
+    "💭 Nếu được kể cho Đức Mẹ nghe một chuyện hôm nay, mỗi người sẽ kể chuyện gì? (Cấp I · Bài 11)",
+    "💭 Lương tâm giống như một chiếc la bàn nhỏ trong lòng. Có lần nào tiếng lòng nhắc mình làm điều tốt không? (Cấp I · Bài 15)",
+    "🤲 Tuần này mỗi người chọn tập một thói quen tốt: nói cảm ơn, dọn đồ, đi ngủ đúng giờ… Ai chọn gì? (Cấp I · Bài 16)",
+    "💭 Tên thánh của mỗi người trong nhà là gì? Bố mẹ kể vì sao chọn tên thánh ấy cho con. (Câu thay thế: Con biết vị thánh nào có tên giống tên thánh của con không?) (Cấp I · Bài 19)",
+    "🤲 Chúa Nhật này cả nhà mình cùng làm một việc lành gì? Mình có thể đến thăm ai? (Cấp I · Bài 20)",
+    "💭 Hồi bằng tuổi con, bố mẹ giúp ông bà việc gì? Hôm nay con muốn giúp nhà mình việc nhỏ nào? (Câu thay thế: Hôm nay con muốn giúp người chăm sóc con việc nhỏ nào?) (Cấp I · Bài 21)",
+    "💭 Khi hai người trong nhà giận nhau, mình làm hòa bằng cách nào? Mỗi người nghĩ ra một cách. (Cấp I · Bài 22)",
+    "💭 Nếu nhặt được đồ của người khác, mình sẽ làm gì? Bố mẹ kể một lần đã trả lại đồ cho ai đó. (Cấp I · Bài 24)",
+    "💭 Vì sao nói thật lại quan trọng trong gia đình? Mỗi người kể một lần đã nói thật dù hơi khó. (Cấp I · Bài 25)",
+    "💭 Mình có cần thật nhiều đồ chơi, quần áo mới mới thấy vui không? Điều gì làm nhà mình vui nhất? (Cấp I · Bài 26)",
+    "🧠 Con được rửa tội ngày nào, ở nhà thờ nào? Bố mẹ kể cho con nghe về ngày ấy nhé. (Câu thay thế: Mình cùng hỏi người đỡ đầu của con về ngày con được rửa tội.) (Cấp I · Bài 28)",
+    "💭 Trong chuyện người con trở về nhà, người cha đã làm gì khi thấy con? Mỗi người nghĩ Chúa đón mình thế nào? (Không hỏi con đã phạm lỗi gì.) (Cấp I · Bài 29)",
+    "💭 Ở Thánh lễ Chúa Nhật vừa rồi, mỗi người nhớ được điều gì? Một câu, một bài hát hay một hình ảnh cũng được. (Cấp I · Bài 33)",
+    "💭 Trong Kinh Lạy Cha, câu nào con thích nhất? Bố mẹ thích câu nào? (Cấp I · Bài 35)",
+    "🤲 Kinh Lạy Cha có lời xin Chúa tha thứ cho mình như mình cũng tha thứ cho người khác. Tuần này nhà mình tập nói «không sao, mình bỏ qua nhé» khi ai lỡ làm phiền mình. (Cấp I · Bài 36)",
+    "💭 Tuần này có lúc nào mình thấy Chúa đang chăm sóc nhà mình không? Mỗi người kể một chuyện nhỏ. (Cấp II · Bài 1)",
+    "💭 Theo con, một ngày của Chúa Giê-su ở Na-da-rét có những việc gì? Việc nào giống việc ở nhà mình? (Cấp II · Bài 5)",
+    "💭 Chúa Thánh Thần có bảy ơn. Mỗi người nghĩ mình đang cần ơn nào nhất? (Cấp II · Bài 9)",
+    "🤲 Tối nay nhà mình cầu cho ai đã qua đời? Bố mẹ kể về một người thân đã mất mà bố mẹ còn nhớ. (Cấp II · Bài 14)",
+    "🤲 Bàn thờ nhà mình cần thêm hay bớt gì cho đẹp và đơn sơ? Cuối tuần ai làm việc gì? (Cấp II · Bài 15)",
+    "💭 Tự do là được làm mọi điều mình thích, hay là biết chọn điều tốt? Mỗi người nói ý mình. (Cấp II · Bài 17)",
+    "🤲 Tuần này mỗi người chọn tập một nhân đức. Ai chọn gì? Cả nhà giúp nhau thế nào? (Cấp II · Bài 18)",
+    "🧠 Ông bà nội ngoại của con tên gì, tên thánh gì, quê ở đâu? Tuần này mình gọi điện hoặc ghé thăm ông bà nhé? (Câu thay thế: Trong họ hàng, con muốn tuần này cầu nguyện cho ai?) (Cấp II · Bài 24)",
+    "💭 Mình có thể chăm sóc trái đất Chúa ban bằng những việc nhỏ nào ở nhà? (Cấp II · Bài 27)",
+    "💭 Nếu có người gửi cho con một tin đồn hay ảnh chế về một bạn trong lớp, con sẽ làm gì? Bố mẹ gặp chuyện như vậy trên mạng thì làm gì? (Cấp II · Bài 28)",
+    "💭 Nhà mình giống một «Hội Thánh tại gia» ở điểm nào? Điểm nào mình muốn làm tốt hơn? (Cấp II · Bài 34)",
+    "💭 Khi lớn lên, con muốn phục vụ mọi người bằng công việc gì? Bố mẹ kể vì sao chọn công việc của mình. (Cấp II · Bài 35)",
+    "💭 Người đỡ đầu Rửa tội của con là ai? Con muốn mời ai làm người đỡ đầu Thêm Sức, vì sao? (Cấp II · Bài 37)",
+    "💭 Chúa Giê-su nói các môn đệ là muối và ánh sáng. Tuần này mỗi người có thể làm «ánh sáng» cho ai? (Cấp II · Bài 38)",
+    "🤲 Tuần này mỗi người làm một việc giúp giáo xứ hay xóm đạo: dọn dẹp, tập hát, thăm người bệnh… Ai nhận việc gì? (Cấp II · Bài 39)",
+    "🤲 Trước bữa ăn tối nay, ai muốn tự nói một lời cảm ơn Chúa bằng lời của mình? (Cấp II · Bài 41)",
+    "💭 Theo mỗi người, cha mẹ và con cái nợ nhau điều gì? (Cấp III · Bài 46 · thẻ mở cho cả nhà)",
+    "💭 Điện thoại và mạng xã hội giúp gì và làm hại gì cho tình thân trong gia đình mình? (Cấp III · Bài 50 · thẻ mở cho cả nhà)"
+  ],
+  "bedtimeBlessings": [
+    "Con yêu, xin Chúa chúc lành cho con và gìn giữ con đêm nay. Xin thiên thần bản mệnh ở bên con. Nhân danh Cha và Con và Thánh Thần. (Con thưa: A-men.)",
+    "Xin Chúa chúc lành cho con. Xin Chúa Thánh Thần ở với con trong giấc ngủ và giúp con ngày mai sống tốt. Nhân danh Cha và Con và Thánh Thần.",
+    "Lạy Chúa, cảm ơn Chúa vì một ngày đã qua. Xin Chúa giữ con của chúng con trong tình thương của Chúa, cho con ngủ ngon và thức dậy bình an.",
+    "Xin Đức Mẹ Ma-ri-a che chở con như Mẹ đã chăm sóc Chúa Giê-su ở Na-da-rét. Chúc con ngủ ngon.",
+    "Xin Thánh Giu-se, người cha hiền của Thánh Gia, gìn giữ con và cả nhà mình đêm nay.",
+    "Trước ngày thi: Xin Chúa ban cho con sáng suốt và bình tĩnh. Con đã cố gắng; phần còn lại mình phó thác cho Chúa.",
+    "Khi con ốm: Xin Chúa chữa lành con và cho con ngủ ngon. Bố mẹ ở ngay đây.",
+    "Sau khi cả nhà vừa giận nhau: Bố mẹ xin lỗi con vì lúc chiều. Xin Chúa cho nhà mình biết tha thứ cho nhau.",
+    "Sinh nhật hoặc lễ bổn mạng: Cảm ơn Chúa đã ban con cho bố mẹ. Xin thánh bổn mạng của con cầu cho con.",
+    "Đêm trước Rước Lễ Lần Đầu: Ngày mai Chúa Giê-su sẽ ngự vào lòng con. Xin Chúa dọn lòng con thật sạch và thật vui.",
+    "Đêm trước Thêm Sức: Xin Chúa Thánh Thần đến với con thật mạnh mẽ. Bố mẹ tự hào vì con.",
+    "Cho bạn trẻ (có thể nhắn tin, khi con muốn): Bố mẹ cầu cho con tối nay. Xin Chúa giữ gìn con và soi sáng con."
+  ],
+  "prayerPlans": [
+    {
+      "id": "toi_thuong_ngay",
+      "title": "Kinh tối thường ngày",
+      "emoji": "🌙",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "text": "Lời Chúa: đọc câu Lời Chúa của tuần trong bài giáo lý của con nhỏ nhất, rồi cả nhà thinh lặng nửa phút."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_xet_minh"},
+        {"role": "Cả nhà", "prayerId": "kinh_an_nan_toi"},
+        {"role": "Con xướng", "text": "Lời cầu: mỗi người nói một ý cầu nguyện ngắn (ai muốn có thể cầu thầm)."},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_pho_dang"},
+        {"role": "Bố mẹ xướng", "text": "Bố mẹ chúc lành cho con: vẽ dấu thánh giá nhỏ trên trán con."}
+      ]
+    },
+    {
+      "id": "sang_gia_dinh",
+      "title": "Kinh sáng",
+      "emoji": "☀️",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_dang_minh_khi_thuc_day"},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Con xướng", "prayerId": "kinh_sang_soi"},
+        {"role": "Cả nhà", "text": "Mỗi người chọn một việc lành nhỏ cho hôm nay."}
+      ]
+    },
+    {
+      "id": "mua_vong",
+      "title": "Giờ kinh Mùa Vọng",
+      "emoji": "🕯️",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Con xướng", "text": "Thắp nến Mùa Vọng của tuần này (tuần I một nến, tuần II hai nến…)."},
+        {"role": "Bố mẹ xướng", "text": "Đọc câu chuyện Cây Giê-sê của hôm nay, rồi treo biểu tượng lên cây."},
+        {"role": "Cả nhà", "text": "Thinh lặng một phút, chuẩn bị lòng đón Chúa Giê-su."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_truyen_tin"},
+        {"role": "Con xướng", "text": "Lạy Chúa Giê-su, chúng con đang chờ mừng Chúa đến. Xin dọn lòng chúng con thành máng cỏ ấm áp đón Chúa. A-men."}
+      ]
+    },
+    {
+      "id": "mua_chay",
+      "title": "Giờ kinh Mùa Chay",
+      "emoji": "🌿",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "text": "Thứ Sáu: đi Đàng Thánh Giá ở nhà (cả 14 chặng, hoặc 2–3 chặng khi có em nhỏ). Ngày thường: đọc một chặng."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_xet_minh"},
+        {"role": "Cả nhà", "prayerId": "kinh_an_nan_toi"},
+        {"role": "Con xướng", "text": "Ai muốn có thể kể một hy sinh nhỏ hôm nay và bỏ một hạt vào lọ hy sinh."},
+        {"role": "Cả nhà", "text": "Lạy Chúa Giê-su, Chúa đã yêu thương chúng con đến cùng. Xin giúp cả nhà biết hy sinh vì nhau và mau mắn tha thứ cho nhau. A-men."}
+      ]
+    },
+    {
+      "id": "thang_hoa_man_coi",
+      "title": "Tháng Hoa · Tháng Mân Côi",
+      "emoji": "📿",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "text": "Đọc lời ngắm mầu nhiệm của hôm nay (xem mục Mân Côi)."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Con xướng", "text": "Mười Kinh Kính Mừng: mỗi người lần lượt xướng vài kinh, cả nhà thưa."},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "prayerId": "kinh_lay_nu_vuong"},
+        {"role": "Con xướng", "text": "Dâng Đức Mẹ một bông hoa thiêng: mỗi người kể một việc tốt hôm nay."}
+      ]
+    },
+    {
+      "id": "thang_cac_linh_hon",
+      "title": "Tháng cầu cho các linh hồn",
+      "emoji": "🕯️",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "text": "Đọc tên ông bà tổ tiên và người thân đã qua đời trong danh sách của gia đình."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "text": "Lạy Chúa là Cha nhân hậu, chúng con nhớ đến ông bà tổ tiên và những người thân đã qua đời. Xin cho các ngài được hưởng bình an trong nhà Cha. A-men."}
+      ]
+    },
+    {
+      "id": "mung_hai_tet",
+      "title": "Mồng Hai Tết · Kính nhớ ông bà tổ tiên",
+      "emoji": "🧧",
+      "items": [
+        {"role": "Con xướng", "prayerId": "dau_thanh_gia"},
+        {"role": "Bố mẹ xướng", "text": "Lời Chúa: Đnl 5,16 (thủ bản cấp II, bài 24)."},
+        {"role": "Bố mẹ xướng", "text": "Đọc tên ông bà tổ tiên đã qua đời, có thể kèm tên thánh và năm mất."},
+        {"role": "Cả nhà", "prayerId": "kinh_lay_cha"},
+        {"role": "Cả nhà", "prayerId": "kinh_kinh_mung"},
+        {"role": "Cả nhà", "prayerId": "kinh_sang_danh"},
+        {"role": "Bố mẹ xướng", "text": "Lạy Chúa là Cha của mọi gia đình, đầu năm mới chúng con nhớ đến ông bà tổ tiên đã sinh thành và truyền lại đức tin cho chúng con. Xin Chúa cho các ngài được hưởng bình an trong nhà Cha. Xin cho chúng con biết sống hiếu thảo, giữ gìn đức tin và nếp nhà tốt đẹp các ngài để lại. A-men."},
+        {"role": "Con xướng", "text": "Con cháu thưa: «Con cảm ơn ông bà.»"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Giữ lại biểu tượng thông báo (plugin tìm theo tên lúc chạy) khi bản release thu gọn tài nguyên. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification,@layout/verse_widget,@drawable/widget_background" />
