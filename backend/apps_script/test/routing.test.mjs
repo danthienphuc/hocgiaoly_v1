@@ -81,7 +81,7 @@ test('mã nguồn: cấp cao nhất chỉ khai báo hàm + hằng (nạp đượ
   }
   // Hàm nội bộ phải kết thúc bằng "_" (không hiện trong menu Chạy, không gọi được qua google.script.run).
   const publicFns = Object.keys(ctx).filter((k) => typeof ctx[k] === 'function' && !k.endsWith('_'));
-  assert.deepEqual(publicFns.sort(), ['caiDatLanDau', 'capNhatSnapshot', 'doGet', 'doPost', 'ketThucNamHoc', 'kiemTraCauHinh', 'taoTrigger', 'xoayVongBiMat']);
+  assert.deepEqual(publicFns.sort(), ['caiDatLanDau', 'capNhatSnapshot', 'doGet', 'doPost', 'inMaQrCuaNhaTho', 'ketThucNamHoc', 'kiemTraCauHinh', 'taoTrigger', 'xoayVongBiMat']);
 });
 
 test('appsscript.json: V8, múi giờ VN, đúng 2 scope, web app USER_DEPLOYING/ANYONE_ANONYMOUS', async () => {

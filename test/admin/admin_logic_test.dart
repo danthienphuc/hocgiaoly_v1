@@ -148,7 +148,7 @@ void main() {
     expect(parseDoorInput('aB3_-x', '202610')!.encode(), 'HGL1|M|202610|aB3_-x');
     expect(parseDoorInput('HGL1|S|TS2A|SCHJ0', '202610'), isNull);
     expect(parseDoorInput('quá dài 123', '202610'), isNull);
-    expect(doorCodeSnippet, contains('doorCode_('));
+    expect(doorCodeFunction, 'inMaQrCuaNhaTho');
   });
 
   test('chờ duyệt: chỉ giáo án đã chia sẻ, sinh hoạt / tài nguyên chưa duyệt; từ chối bằng upsert', () {

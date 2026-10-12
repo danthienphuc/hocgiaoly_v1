@@ -157,6 +157,21 @@ function ketThucNamHoc() {
   return summary;
 }
 
+/**
+ * In mã QR cửa nhà thờ (điểm danh lễ, tuỳ chọn #20b) của tháng này và tháng sau.
+ * Chạy trong trình soạn thảo → xem Nhật ký thực thi → dán dòng "HGL1|M|…" vào app quản trị để in áp phích.
+ */
+function inMaQrCuaNhaTho() {
+  var d = new Date(nowMs_());
+  var out = [0, 1].map(function (k) {
+    var x = new Date(d.getFullYear(), d.getMonth() + k, 1);
+    var m = String(x.getFullYear()) + ('0' + (x.getMonth() + 1)).slice(-2);
+    return 'HGL1|M|' + m + '|' + doorCode_(m, secret_());
+  });
+  out.forEach(function (l) { Logger.log('🚪 ' + l); });
+  return out;
+}
+
 function kiemTraCauHinh() {
   beginRequest_();
   var w = checkConfig_();

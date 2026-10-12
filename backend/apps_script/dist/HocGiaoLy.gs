@@ -1999,8 +1999,18 @@ function adminHealth_(me) {
     dirty: getProp_('DIRTY', ''),
     triggers: triggers,
     postsToday: Number(cache_().get('q:' + today_())) || 0,
+    buildMs: Number(getProp_('LAST_BUILD_MS', '0')),
+    errors24h: errors24h_(),
     warnings: checkConfig_()
   };
+}
+
+/** Số dòng lỗi trong NhatKy 24 giờ qua. */
+function errors24h_() {
+  var since = nowMs_() - 86400000;
+  return readTab_('NhatKy').rows.filter(function (r) {
+    return r.muc === 'loi' && Number(r.ts) >= since;
+  }).length;
 }
 
 function colLetter_(n) {
@@ -2069,6 +2079,7 @@ function runBuild_(force) {
     var fpChanged = fp !== getProp_('FP', '');
     var stale = nowMs_() - Number(getProp_('LAST_BUILD', '0')) > HGL.FULL_REBUILD_H * 3600000;
     if (!force && !dirty && !fpChanged && !stale) return 'skip';
+    var t0 = nowMs_();
     try {
       buildAll_();
     } catch (ex) {
@@ -2081,6 +2092,7 @@ function runBuild_(force) {
       bumpCfgVer_();
     }
     setProp_('LAST_BUILD', nowMs_());
+    setProp_('LAST_BUILD_MS', nowMs_() - t0);
     trimLog_();
     return 'built';
   } finally {
@@ -2690,6 +2702,21 @@ function ketThucNamHoc() {
   Logger.log('🧹 Đã kết thúc năm học ' + cfg.nam_hoc + ': ' + JSON.stringify(summary) +
     '. Nhớ cập nhật nam_hoc, ngay_bat_dau, ngay_ket_thuc và in phiếu liên kết mới cho các lớp.');
   return summary;
+}
+
+/**
+ * In mã QR cửa nhà thờ (điểm danh lễ, tuỳ chọn #20b) của tháng này và tháng sau.
+ * Chạy trong trình soạn thảo → xem Nhật ký thực thi → dán dòng "HGL1|M|…" vào app quản trị để in áp phích.
+ */
+function inMaQrCuaNhaTho() {
+  var d = new Date(nowMs_());
+  var out = [0, 1].map(function (k) {
+    var x = new Date(d.getFullYear(), d.getMonth() + k, 1);
+    var m = String(x.getFullYear()) + ('0' + (x.getMonth() + 1)).slice(-2);
+    return 'HGL1|M|' + m + '|' + doorCode_(m, secret_());
+  });
+  out.forEach(function (l) { Logger.log('🚪 ' + l); });
+  return out;
 }
 
 function kiemTraCauHinh() {

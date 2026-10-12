@@ -34,6 +34,7 @@ function runBuild_(force) {
     var fpChanged = fp !== getProp_('FP', '');
     var stale = nowMs_() - Number(getProp_('LAST_BUILD', '0')) > HGL.FULL_REBUILD_H * 3600000;
     if (!force && !dirty && !fpChanged && !stale) return 'skip';
+    var t0 = nowMs_();
     try {
       buildAll_();
     } catch (ex) {
@@ -46,6 +47,7 @@ function runBuild_(force) {
       bumpCfgVer_();
     }
     setProp_('LAST_BUILD', nowMs_());
+    setProp_('LAST_BUILD_MS', nowMs_() - t0);
     trimLog_();
     return 'built';
   } finally {

@@ -12,12 +12,9 @@ import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import 'admin_common.dart';
 
-/// Đoạn mã để admin dán vào trình soạn thảo Apps Script và chạy — in mã cửa nhà thờ của tháng ra Execution log.
-/// App KHÔNG tự tính mã (bí mật SECRET chỉ nằm trên máy chủ).
-const doorCodeSnippet = '''function inMaQrCuaNhaTho() {
-  var m = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMM');
-  Logger.log('HGL1|M|' + m + '|' + doorCode_(m, secret_()));
-}''';
+/// Tên hàm có sẵn trong mã Apps Script của giáo xứ (backend/apps_script/src/80_setup.js) — in mã cửa nhà thờ
+/// của tháng này và tháng sau ra Nhật ký thực thi. App KHÔNG tự tính mã (bí mật SECRET chỉ nằm trên máy chủ).
+const doorCodeFunction = 'inMaQrCuaNhaTho';
 
 /// Đọc mã người dùng dán: cả dòng "HGL1|M|202610|abc123" hoặc chỉ 6 ký tự (kèm [month]).
 LinkPayload? parseDoorInput(String raw, String month) {
@@ -117,25 +114,8 @@ class _ChurchDoorQrScreenState extends State<ChurchDoorQrScreen> with AdminBusy 
                 emoji: '🔐',
                 title: 'Lấy mã của tháng',
                 text: 'Mã QR được máy chủ tính bằng bí mật riêng của xứ, nên app không tự tạo. Mỗi đầu tháng: mở Google Sheet → '
-                    'Tiện ích mở rộng → Apps Script, dán đoạn mã dưới vào một tệp, chọn hàm inMaQrCuaNhaTho rồi bấm Chạy; '
-                    'chép dòng "HGL1|M|…" trong Execution log và dán vào ô bên dưới.',
-              ),
-              const SizedBox(height: 10),
-              AdminCard(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  SelectableText(doorCodeSnippet, style: t.bodySmall?.copyWith(fontFamily: 'monospace')),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton.icon(
-                      onPressed: () {
-                        Clipboard.setData(const ClipboardData(text: doorCodeSnippet));
-                        showAdminSnack(context, 'Đã chép đoạn mã');
-                      },
-                      icon: const Icon(Icons.copy_rounded),
-                      label: const Text('Chép'),
-                    ),
-                  ),
-                ]),
+                    'Tiện ích mở rộng → Apps Script, chọn hàm $doorCodeFunction (đã có sẵn) rồi bấm Chạy; '
+                    'chép dòng "HGL1|M|…" (mã tháng này và tháng sau) trong Nhật ký thực thi và dán vào ô bên dưới.',
               ),
               formGap,
               TextField(

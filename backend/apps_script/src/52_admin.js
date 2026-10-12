@@ -343,8 +343,18 @@ function adminHealth_(me) {
     dirty: getProp_('DIRTY', ''),
     triggers: triggers,
     postsToday: Number(cache_().get('q:' + today_())) || 0,
+    buildMs: Number(getProp_('LAST_BUILD_MS', '0')),
+    errors24h: errors24h_(),
     warnings: checkConfig_()
   };
+}
+
+/** Số dòng lỗi trong NhatKy 24 giờ qua. */
+function errors24h_() {
+  var since = nowMs_() - 86400000;
+  return readTab_('NhatKy').rows.filter(function (r) {
+    return r.muc === 'loi' && Number(r.ts) >= since;
+  }).length;
 }
 
 function colLetter_(n) {
