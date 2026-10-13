@@ -36,7 +36,7 @@
 | **Viết cho ai** | Viết cho **phụ huynh**; nhắc tới trẻ bằng tên `{ten}` và chữ "con" | Viết cho **trẻ**, gọi "con" | Viết cho **bạn trẻ**, gọi "bạn" |
 | **Giọng** | Ấm, mời cả nhà cùng làm | Vui, có chút phiêu lưu, một nhiệm vụ nhỏ | Tôn trọng, gợi ý, không ra lệnh ("nếu bạn muốn…", "khi bạn sẵn sàng…") |
 | **Âm thanh** | Nhẹ; chuông nhà thờ ngắn cho Truyền Tin | Nhẹ | **Im lặng** mặc định |
-| **Màn hình khóa** | Hiện đầy đủ | Hiện đầy đủ | **Ẩn nội dung** mặc định ("Học Giáo Lý: 1 lời nhắc") |
+| **Màn hình khóa** | Hiện đầy đủ | Hiện đầy đủ | **Ẩn nội dung** mặc định ("Hoa Thiêng: 1 lời nhắc") |
 
 **Cách gọi cha mẹ** khác nhau theo vùng miền. Khu phụ huynh có lựa chọn `{bo_me}`: *bố mẹ · ba mẹ · ba má · cha mẹ*. Mọi câu nhắc dùng biến này thay vì viết cứng.
 

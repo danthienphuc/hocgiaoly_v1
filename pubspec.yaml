@@ -1,5 +1,5 @@
 name: hocgiaoly_v1
-description: "Học Giáo Lý — học giáo lý, cầu nguyện và gắn kết đức tin mỗi ngày cho thiếu nhi (chạy offline, không phí duy trì)."
+description: "Hoa Thiêng — học giáo lý, cầu nguyện và gắn kết đức tin mỗi ngày cho thiếu nhi (chạy offline, không phí duy trì)."
 publish_to: 'none'
 version: 2.0.0+2
 
@@ -40,7 +40,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/icon.jpg
+    - assets/images/logo.png
     - assets/images/background.jpg
     - assets/content/
     - assets/audio/

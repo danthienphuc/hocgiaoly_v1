@@ -101,7 +101,7 @@ Future<Uint8List> buildCertificatePdf(CertificateData d, [PdfPageFormat format =
   final doc = pw.Document(
     theme: pw.ThemeData.withFont(base: regular, bold: bold, italic: italic),
     title: d.heading,
-    author: 'Học Giáo Lý',
+    author: 'Hoa Thiêng',
   );
   pw.Widget signature(String label) => pw.Column(children: [
         pw.SizedBox(height: 46),
@@ -125,7 +125,7 @@ Future<Uint8List> buildCertificatePdf(CertificateData d, [PdfPageFormat format =
           ]),
           pw.SizedBox(height: 14),
           pw.Text(pdfSafe(d.heading), style: pw.TextStyle(font: bold, fontSize: 30, color: gold, letterSpacing: 2)),
-          pw.Text('Học Giáo Lý', style: const pw.TextStyle(fontSize: 13, color: grape)),
+          pw.Text('Hoa Thiêng', style: const pw.TextStyle(fontSize: 13, color: grape)),
           pw.Spacer(),
           pw.Text(pdfSafe(d.greeting), style: const pw.TextStyle(fontSize: 18, color: ink)),
           pw.SizedBox(height: 6),
@@ -340,7 +340,7 @@ class CertificateView extends StatelessWidget {
                       maxLines: 1,
                       style: const TextStyle(
                           fontFamily: scriptureFont, fontSize: 21, fontWeight: FontWeight.w700, color: goldDark, letterSpacing: 1.2)),
-                  const Text('Học Giáo Lý', style: TextStyle(fontSize: 11, color: AppColors.grape)),
+                  const Text('Hoa Thiêng', style: TextStyle(fontSize: 11, color: AppColors.grape)),
                   const Spacer(),
                   Text(data.greeting, style: const TextStyle(fontSize: 13, color: ink)),
                   Text(data.name.isEmpty ? '……………………' : data.name,

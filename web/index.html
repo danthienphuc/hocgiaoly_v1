@@ -7,30 +7,31 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Học Giáo Lý — học giáo lý, cầu nguyện và gắn kết đức tin mỗi ngày cho thiếu nhi. Chạy offline, không quảng cáo.">
+  <meta name="description" content="Hoa Thiêng — học giáo lý, cầu nguyện và gắn kết đức tin mỗi ngày cho thiếu nhi. Chạy offline, không quảng cáo.">
   <meta name="theme-color" content="#3E8ED0">
 
   <!-- iPhone: "Thêm vào màn hình chính" trên Safari để dùng như một app (PWA). -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Học Giáo Lý">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Hoa Thiêng">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>Học Giáo Lý</title>
+  <title>Hoa Thiêng</title>
   <link rel="manifest" href="manifest.json">
   <style>
     html, body { margin: 0; height: 100%; background: #FFFBF4; }
     #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2B2440; transition: opacity .4s; }
-    #splash .dove { font-size: 72px; animation: float 1.6s ease-in-out infinite; }
+    #splash .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(120, 70, 40, .18);
+      animation: float 1.6s ease-in-out infinite; }
     #splash p { margin-top: 12px; font-weight: 700; }
     @keyframes float { 50% { transform: translateY(-10px); } }
   </style>
 </head>
 <body>
-  <div id="splash"><div class="dove">🕊️</div><p>Học Giáo Lý</p></div>
+  <div id="splash"><img class="logo" src="icons/Icon-192.png" alt=""><p>Hoa Thiêng</p></div>
   <script>
     window.addEventListener('flutter-first-frame', function () {
       var s = document.getElementById('splash');

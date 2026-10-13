@@ -1,5 +1,5 @@
 /**
- * Học Giáo Lý — backend Apps Script (Google Sheet + Web App), thiết kế: idea/13-dong-bo-glv-quan-tri.md.
+ * Hoa Thiêng — backend Apps Script (Google Sheet + Web App), thiết kế: idea/13-dong-bo-glv-quan-tri.md.
  *
  * 00_config.js — hằng số & cấu trúc tab.
  * QUY ƯỚC: ở cấp cao nhất CHỈ khai báo `function` và `var` gán giá trị literal (để chạy được cả trong

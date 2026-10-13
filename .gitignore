@@ -49,3 +49,6 @@ app.*.map.json
 
 # Tài liệu gốc có bản quyền — chỉ dùng cục bộ để trích nội dung
 .ref/
+
+# Gói ảnh gốc của bộ biểu tượng (nội dung đã giải nén trong store/)
+store/*.zip

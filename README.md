@@ -1,6 +1,7 @@
-# Học Giáo Lý
+# Hoa Thiêng
 
 App học giáo lý và gắn kết đức tin mỗi ngày cho thiếu nhi Công giáo Việt Nam.
+Tên app lấy từ truyền thống dâng **hoa thiêng** (mỗi kinh, mỗi việc lành là một bông hoa dâng Chúa và Mẹ).
 
 - **Chạy offline 100%**, không quảng cáo, không thu thập dữ liệu, **không phí duy trì**.
 - Nội dung bài học, hỏi–đáp và kinh lấy **nguyên văn** từ thủ bản Hồng Ân Huấn Giáo 3 cấp.
@@ -62,6 +63,9 @@ flutter build apk --release --split-per-abi
 flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 ```
 
+**Cửa hàng:** ảnh cho Google Play (biểu tượng 512, ảnh nổi bật 1024×500) và nội dung trang ứng dụng nháp nằm trong
+[store/](store/play-store/listing.md). Mã ứng dụng vẫn là `com.csavietnam.hocgiaoly` — không đổi được sau khi đã phát hành.
+
 **Khoá ký Android:** `android/key.properties` trỏ tới keystore nằm **ngoài** thư mục dự án; cả hai không có trong git.
 Mất keystore thì không phát được bản cập nhật cho máy đã cài — hãy sao lưu keystore + `key.properties` ở nơi an toàn.
 Chưa có `key.properties` thì bản release ký bằng khoá debug.
@@ -84,6 +88,7 @@ Chưa có `key.properties` thì bản release ký bằng khoá debug.
 | Trích lại bài học + kinh từ thủ bản (`.ref/giao-ly/*.docx`) | `python3 -I tool/extract_content.py` |
 | Sinh lại 10 hoạt cảnh Lottie gốc | `python3 -I tool/make_lottie.py` |
 | Sinh lại 5 hoạt cảnh Rive gốc | `python3 -I tool/make_rive.py` |
+| Sinh lại biểu tượng app mọi nền tảng từ bộ ảnh trong `store/` (cần Pillow) | `python3 -I tool/make_icons.py` |
 | Sinh manifest cập nhật nội dung (OTA, #49) | `python3 -I tool/make_ota_manifest.py` |
 
 - Nội dung soạn tay (`assets/content/saints|daily|seasons|explore|family.json`) là **bản nháp — cần giáo lý viên / cha xứ duyệt** trước khi phát hành công khai.

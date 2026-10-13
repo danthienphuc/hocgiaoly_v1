@@ -81,7 +81,7 @@ void main() {
         expect(find.text('Phêrô Minh'), findsOneWidget);
         expect(find.textContaining('bí mật'), findsNothing);
         await scrollToEnd(tester);
-        expect(find.text('Về Học Giáo Lý'), findsOneWidget);
+        expect(find.text('Về Hoa Thiêng'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
@@ -198,7 +198,9 @@ void main() {
       final raw = Backup.export(prefs);
       expect(raw, isNot(contains('bí mật')));
       expect(raw, isNot(contains(teenIntention)));
-      expect(raw, isNot(contains('2468')));
+      // So theo giá trị JSON: mã hồ sơ sinh từ thời gian có thể tình cờ chứa dãy "2468".
+      expect(raw, isNot(contains('"2468"')));
+      expect((jsonDecode(raw)['data']['app'] as Map).containsKey('pin'), isFalse);
       expect(raw, contains(kidJournal), reason: 'hồ sơ 🕊️ được sao lưu đầy đủ');
       expect(raw, contains('Minh'));
 

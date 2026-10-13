@@ -7,7 +7,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Để con tự ghi âm khi học thuộc kinh và lưu giọng ông bà đọc kinh. Bản ghi chỉ lưu trong máy.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Học Giáo Lý</string>
+	<string>Hoa Thiêng</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

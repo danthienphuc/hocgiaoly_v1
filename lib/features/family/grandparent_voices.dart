@@ -157,7 +157,7 @@ class _GrandparentVoicesScreenState extends State<GrandparentVoicesScreen> {
         Text('Cần quyền dùng micro', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 10),
         Text(
-            'Để ghi giọng ông bà, app cần quyền micro. Bố mẹ mở Cài đặt của máy → Ứng dụng → Học Giáo Lý → Quyền → Micro và cho phép nhé. '
+            'Để ghi giọng ông bà, app cần quyền micro. Bố mẹ mở Cài đặt của máy → Ứng dụng → Hoa Thiêng → Quyền → Micro và cho phép nhé. '
             'Bản ghi chỉ lưu trong máy, không gửi đi đâu.',
             style: Theme.of(context).textTheme.bodyLarge),
         const SizedBox(height: 16),

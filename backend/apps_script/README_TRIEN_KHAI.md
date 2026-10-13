@@ -1,4 +1,4 @@
-# Triển khai máy chủ giáo xứ cho app Học Giáo Lý (Google Sheet + Apps Script)
+# Triển khai máy chủ giáo xứ cho app Hoa Thiêng (Google Sheet + Apps Script)
 
 > Chi phí: **0 đồng**, không có gói trả phí, không cần thẻ. Thời gian làm lần đầu: khoảng 30–45 phút.
 > Người làm: admin xứ đoàn (không cần biết lập trình — chỉ cần sao chép, dán, bấm nút).
@@ -43,7 +43,7 @@ của giáo lý viên và phụ huynh chỉ nói chuyện với đường dẫn 
 
 1. Đăng nhập tài khoản xứ đoàn → mở `https://sheets.google.com` → *Trang tính trống*.
    *(Ảnh: lưới ô trắng, góc trái trên ghi "Bảng tính không có tiêu đề".)*
-2. Đặt tên: `Học Giáo Lý — <tên giáo xứ>`.
+2. Đặt tên: `Hoa Thiêng — <tên giáo xứ>`.
 3. *Tệp → Cài đặt → Múi giờ*: chọn **(GMT+07:00) Hồ Chí Minh** → *Lưu*.
 4. **Không** chia sẻ Sheet cho ai khác ngoài admin (nút *Chia sẻ* góc phải giữ "Bị hạn chế").
 

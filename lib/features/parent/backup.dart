@@ -83,10 +83,10 @@ class Backup {
     try {
       j = jsonDecode(text);
     } catch (_) {
-      throw const FormatException('Đoạn văn bản không phải bản sao lưu của Học Giáo Lý (sai định dạng).');
+      throw const FormatException('Đoạn văn bản không phải bản sao lưu của Hoa Thiêng (sai định dạng).');
     }
     if (j is! Map || j['format'] != format) {
-      throw const FormatException('Đây không phải bản sao lưu của Học Giáo Lý.');
+      throw const FormatException('Đây không phải bản sao lưu của Hoa Thiêng.');
     }
     final data = j['data'];
     if (data is! Map || data['app'] is! Map) throw const FormatException('Bản sao lưu thiếu dữ liệu.');

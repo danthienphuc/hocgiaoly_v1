@@ -19,7 +19,7 @@ void main() {
     await pumpPhone(tester, const OnboardingScreen());
     await settle(tester, 2000);
     expect(tester.takeException(), isNull);
-    expect(find.text('Học Giáo Lý'), findsOneWidget);
+    expect(find.text('Hoa Thiêng'), findsOneWidget);
     await tester.tap(find.text('Bắt đầu'));
     await settle(tester);
     await tester.tap(find.text('Chiên Con'));

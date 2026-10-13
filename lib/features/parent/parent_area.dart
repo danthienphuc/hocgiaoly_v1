@@ -146,7 +146,7 @@ class ParentAreaScreen extends StatelessWidget {
           SettingsCard(children: [
             SettingsTile(
               emoji: '✝️',
-              title: 'Về Học Giáo Lý',
+              title: 'Về Hoa Thiêng',
               value: 'Nguồn nội dung, quyền riêng tư',
               onTap: () => pushPage(context, const AboutScreen()),
             ),

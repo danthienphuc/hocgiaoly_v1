@@ -45,7 +45,7 @@ Future<Uint8List> buildChurchDoorPdf(LinkPayload p, {String tenXu = ''}) async {
       pw.SizedBox(height: 30),
       pw.BarcodeWidget(barcode: pw.Barcode.qrCode(), data: p.encode(), width: 300, height: 300, drawText: false),
       pw.SizedBox(height: 30),
-      pw.Text('Phụ huynh: mở app Học Giáo Lý > Lớp của con > quét mã này khi dự lễ cùng con.',
+      pw.Text('Phụ huynh: mở app Hoa Thiêng > Lớp của con > quét mã này khi dự lễ cùng con.',
           textAlign: pw.TextAlign.center, style: const pw.TextStyle(fontSize: 14, color: ink)),
       pw.SizedBox(height: 8),
       pw.Text(pdfSafe('Mã chỉ dùng trong ${label.toLowerCase()}. Ban Giáo lý thay tờ mới đầu mỗi tháng.'),

@@ -20,7 +20,7 @@ String consentText({required String tenXu, required String namHoc}) =>
     'tôi có thể yêu cầu xem, sửa hoặc xoá bất cứ lúc nào (theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân).';
 
 const linkSteps = [
-  'Cài ứng dụng "Học Giáo Lý" (miễn phí) rồi mở Khu phụ huynh.',
+  'Cài ứng dụng "Hoa Thiêng" (miễn phí) rồi mở Khu phụ huynh.',
   'Chọn hồ sơ của con > "Liên kết lớp giáo lý" > quét mã QR này (hoặc nhập mã lớp và mã cá nhân).',
   'Xong! Mục "Lớp của con" hiện lịch học, điểm danh và bảng tin của lớp.',
 ];
@@ -70,7 +70,7 @@ Future<Uint8List> buildLinkSlipsPdf(LinkSlips slips, String server, {String namH
           pw.Column(children: [
             pw.BarcodeWidget(barcode: pw.Barcode.qrCode(), data: payload, width: 112, height: 112, drawText: false),
             pw.SizedBox(height: 3),
-            pw.Text('Quét bằng app Học Giáo Lý', style: const pw.TextStyle(fontSize: 7, color: soft)),
+            pw.Text('Quét bằng app Hoa Thiêng', style: const pw.TextStyle(fontSize: 7, color: soft)),
           ]),
           pw.SizedBox(width: 14),
           pw.Expanded(

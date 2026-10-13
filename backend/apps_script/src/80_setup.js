@@ -40,7 +40,7 @@ function ensureTabs_() {
     if (name.charAt(0) === '_') {
       sh.hideSheet();
       var pr = sh.protect();
-      pr.setDescription('Dữ liệu hệ thống của app Học Giáo Lý — không sửa tay.');
+      pr.setDescription('Dữ liệu hệ thống của app Hoa Thiêng — không sửa tay.');
       pr.setWarningOnly(true);
     }
   });
@@ -84,7 +84,7 @@ function caiDatLanDau() {
   log_('info', 'caiDatLanDau', 'editor', 'Tạo ' + created.length + ' tab');
   var build = runBuild_(true);
   var lines = [
-    '✅ Đã cài đặt máy chủ Học Giáo Lý cho Sheet "' + ss_().getName() + '".',
+    '✅ Đã cài đặt máy chủ Hoa Thiêng cho Sheet "' + ss_().getName() + '".',
     'Tab mới: ' + (created.length ? created.join(', ') : '(không có — đã có sẵn)'),
     pin ? '🔑 Tài khoản admin: mã ADMIN1 · PIN ' + pin + ' — GHI LẠI NGAY, PIN này không hiện lại lần nữa.' : 'Đã có tài khoản admin (không đổi PIN).',
     'Snapshot: ' + build,

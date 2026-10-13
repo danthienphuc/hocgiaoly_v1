@@ -142,7 +142,7 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
       case TestSendResult.sent:
         showSnack(context, 'Đã gửi một lời nhắc thử. Kéo thanh thông báo xuống để xem nhé.');
       case TestSendResult.denied:
-        showSnack(context, 'Hãy cho phép “Học Giáo Lý” gửi thông báo trong Cài đặt của điện thoại.');
+        showSnack(context, 'Hãy cho phép “Hoa Thiêng” gửi thông báo trong Cài đặt của điện thoại.');
       case TestSendResult.unsupported:
         final sample = sampleReminder(p, messages: Content.i.daily.reminders);
         await showAppSheet<void>(
@@ -675,7 +675,7 @@ class _NotificationMock extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Học Giáo Lý · bây giờ', style: t.labelSmall),
+            Text('Hoa Thiêng · bây giờ', style: t.labelSmall),
             const SizedBox(height: 2),
             Text(title, style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),

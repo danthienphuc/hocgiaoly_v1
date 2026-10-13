@@ -20,13 +20,16 @@ class AboutScreen extends StatelessWidget {
         );
 
     return AppPage(
-      title: 'Về Học Giáo Lý',
+      title: 'Về Hoa Thiêng',
       children: [
         Center(
           child: Column(children: [
-            const Text('✝️', style: TextStyle(fontSize: 52)),
-            const SizedBox(height: 6),
-            Text('Học Giáo Lý', style: t.headlineSmall),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: Image.asset('assets/images/logo.png', width: 96, height: 96, semanticLabel: 'Biểu tượng Hoa Thiêng'),
+            ),
+            const SizedBox(height: 10),
+            Text('Hoa Thiêng', style: t.headlineSmall),
             Text('Học giáo lý, cầu nguyện và sống đạo mỗi ngày', style: t.bodyMedium, textAlign: TextAlign.center),
           ]),
         ),

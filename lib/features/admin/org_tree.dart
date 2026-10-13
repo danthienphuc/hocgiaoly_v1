@@ -920,7 +920,7 @@ class TeacherSetupScreen extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Giáo lý viên làm 3 bước', style: t.titleMedium),
             const SizedBox(height: 6),
-            const Text('1. Cài app Học Giáo Lý → màn chào mừng → "Tôi là giáo lý viên".'),
+            const Text('1. Cài app Hoa Thiêng → màn chào mừng → "Tôi là giáo lý viên".'),
             const Text('2. Quét mã QR này — máy tự điền máy chủ giáo xứ và mã GLV.'),
             const Text('3. Nhập PIN tạm, rồi đặt PIN mới 6 số của riêng mình.'),
             const SizedBox(height: 8),

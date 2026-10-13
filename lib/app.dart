@@ -61,7 +61,7 @@ class _HocGiaoLyAppState extends State<HocGiaoLyApp> {
             ? MainShell(key: ValueKey(profile.id))
             : (Hooks.noProfileHome?.call(context) ?? const OnboardingScreen());
         return MaterialApp(
-          title: 'Học Giáo Lý',
+          title: 'Hoa Thiêng',
           navigatorKey: rootNavigatorKey,
           debugShowCheckedModeBanner: false,
           locale: const Locale('vi'),

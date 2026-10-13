@@ -145,7 +145,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 200,
         child: AnimatedAsset('dove', fallback: Text('🕊️', style: const TextStyle(fontSize: 110), textAlign: TextAlign.center)),
       ).animate().fadeIn(duration: 600.ms).scale(begin: const Offset(.8, .8), curve: Curves.easeOutBack),
-      Text('Học Giáo Lý', textAlign: TextAlign.center, style: t.headlineMedium)
+      Text('Hoa Thiêng', textAlign: TextAlign.center, style: t.headlineMedium)
           .animate(delay: 200.ms)
           .fadeIn()
           .slideY(begin: .3),

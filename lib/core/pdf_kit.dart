@@ -28,7 +28,7 @@ class PdfKit {
 
   /// Tạo tài liệu PDF với phông tiếng Việt sẵn.
   static Future<pw.Document> document({String? title}) async =>
-      pw.Document(theme: await theme(), title: title, author: 'Học Giáo Lý');
+      pw.Document(theme: await theme(), title: title, author: 'Hoa Thiêng');
 
   /// Mở hộp thoại in của hệ điều hành.
   static Future<void> printPdf(Uint8List bytes, {String name = 'tai-lieu.pdf'}) =>

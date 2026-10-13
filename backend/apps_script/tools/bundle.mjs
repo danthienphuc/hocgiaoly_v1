@@ -6,7 +6,7 @@ import { sourceFiles } from '../test/load.mjs';
 
 export function bundle() {
   const parts = sourceFiles().map((f) => `// ════════ ${basename(f)} ════════\n${readFileSync(f, 'utf8').trim()}\n`);
-  return `// Học Giáo Lý — máy chủ Apps Script (bản gộp, sinh tự động từ src/ bởi tools/bundle.mjs — đừng sửa tay).\n// Dán TOÀN BỘ file này vào một tệp mã (vd. Code.gs) trong trình soạn thảo Apps Script.\n\n${parts.join('\n')}`;
+  return `// Hoa Thiêng — máy chủ Apps Script (bản gộp, sinh tự động từ src/ bởi tools/bundle.mjs — đừng sửa tay).\n// Dán TOÀN BỘ file này vào một tệp mã (vd. Code.gs) trong trình soạn thảo Apps Script.\n\n${parts.join('\n')}`;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

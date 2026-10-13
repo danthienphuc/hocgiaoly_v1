@@ -248,7 +248,7 @@ void main() {
     expect(find.text('✓ Đã quét'), findsOneWidget);
     scan.emit('https://example.com');
     await tester.pump();
-    expect(find.text('Mã này không phải mã của app Học Giáo Lý'), findsOneWidget);
+    expect(find.text('Mã này không phải mã của app Hoa Thiêng'), findsOneWidget);
     await tester.tap(find.byTooltip('Bật/tắt đèn'));
     expect(scan.torch, isTrue);
     scan.fail(ScanFailure.permissionDenied);

@@ -135,7 +135,7 @@ server.listen(opts.port, opts.host, () => {
   const port = server.address().port;
   const ips = Object.values(networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i.address);
   log('');
-  log('⛪ Máy chủ mô phỏng Học Giáo Lý (chạy đúng mã Apps Script trong backend/apps_script/src)');
+  log('⛪ Máy chủ mô phỏng Hoa Thiêng (chạy đúng mã Apps Script trong backend/apps_script/src)');
   log(`   Giáo xứ: ${seed.cauHinh.ten_xu} · năm học ${seed.cauHinh.nam_hoc}`);
   log(`   Máy này:          http://127.0.0.1:${port}`);
   log(`   Android emulator: http://10.0.2.2:${port}   (flutter run --dart-define=HGL_DEV_API=http://10.0.2.2:${port})`);

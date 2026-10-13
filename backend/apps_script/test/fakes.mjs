@@ -222,7 +222,7 @@ class FakeSheet {
 }
 
 class FakeSpreadsheet {
-  constructor(name = 'Học Giáo Lý (giả lập)') {
+  constructor(name = 'Hoa Thiêng (giả lập)') {
     this.name = name;
     this.sheets = [];
     this.writes = 0;

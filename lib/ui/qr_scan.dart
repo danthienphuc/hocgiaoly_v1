@@ -124,7 +124,7 @@ class _QrScanViewState extends State<QrScanView> {
     _lastAt = now;
     if (widget.accept != null && !widget.accept!(code)) {
       setState(() {
-        _flash = 'Mã này không phải mã của app Học Giáo Lý';
+        _flash = 'Mã này không phải mã của app Hoa Thiêng';
         _flashOk = false;
       });
       return;
@@ -229,7 +229,7 @@ class _FailureView extends StatelessWidget {
       ScanFailure.permissionDenied => (
           '📷',
           'Cần quyền dùng máy ảnh',
-          'Để quét mã, hãy cho phép app dùng máy ảnh: vào Cài đặt → Ứng dụng → Học Giáo Lý → Quyền → Máy ảnh, rồi bấm "Thử lại".'
+          'Để quét mã, hãy cho phép app dùng máy ảnh: vào Cài đặt → Ứng dụng → Hoa Thiêng → Quyền → Máy ảnh, rồi bấm "Thử lại".'
         ),
       ScanFailure.noCamera => ('🚫', 'Không tìm thấy máy ảnh', 'Máy này không có máy ảnh dùng được để quét mã. Bạn có thể nhập mã bằng tay.'),
       ScanFailure.unsupported => ('💻', 'Thiết bị chưa hỗ trợ quét mã', 'Hãy dùng điện thoại để quét, hoặc nhập mã bằng tay.'),
