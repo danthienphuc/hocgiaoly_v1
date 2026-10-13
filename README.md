@@ -65,7 +65,7 @@ flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 
 **Google Play:** hướng dẫn đăng app từng bước kèm câu trả lời cho mọi biểu mẫu (an toàn dữ liệu, phân loại nội dung,
 đối tượng trẻ em, tài khoản cho người duyệt) ở [store/README.md](store/README.md); ảnh và nội dung trang ứng dụng trong `store/`.
-Gói phát hành: `flutter build appbundle --release`. Mã ứng dụng `com.csavietnam.hocgiaoly` không đổi được sau khi đã phát hành.
+Build + tải lên Play một lệnh: `bash tool/deploy_play.sh [internal|alpha|production] [draft]` (fastlane, như eco-system). Mã ứng dụng `com.csavietnam.hocgiaoly` không đổi được sau khi đã phát hành.
 
 **Khoá ký Android:** `android/key.properties` trỏ tới keystore nằm **ngoài** thư mục dự án; cả hai không có trong git.
 Mất keystore thì không phát được bản cập nhật cho máy đã cài — hãy sao lưu keystore + `key.properties` ở nơi an toàn.

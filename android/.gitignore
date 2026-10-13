@@ -12,3 +12,9 @@ key.properties
 **/*.keystore
 **/*.jks
 /build/
+
+# fastlane (tải lên Google Play) — file sinh ra khi chạy, không commit
+/fastlane/report.xml
+/fastlane/Preview.html
+/fastlane/README.md
+/fastlane/.fastlane/

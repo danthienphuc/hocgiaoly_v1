@@ -1,0 +1,32 @@
+default_platform(:android)
+
+# Lane này CHỈ tải gói AAB đã build sẵn lên Google Play.
+# Build + tự tăng versionCode do tool/deploy_play.sh lo (xem store/README.md §9).
+#
+# Chạy trực tiếp (khi đã có sẵn AAB):
+#   cd android
+#   fastlane deploy                        # → track alpha (Kiểm thử kín), phát hành luôn cho người thử
+#   fastlane deploy track:internal
+#   fastlane deploy release_status:draft   # → bản nháp, tự bấm phát hành trên Play Console
+platform :android do
+  desc "Tải AAB đã build sẵn lên Play (mặc định: alpha / Kiểm thử kín)"
+  lane :deploy do |options|
+    track          = options[:track]          || "alpha"
+    release_status = options[:release_status] || "completed"
+    # __dir__ = android/fastlane → ../../build = <gốc dự án>/build
+    aab_path = File.expand_path("../../build/app/outputs/bundle/release/app-release.aab", __dir__)
+
+    UI.user_error!("Không tìm thấy AAB: #{aab_path}. Hãy build trước (flutter build appbundle --release).") unless File.exist?(aab_path)
+
+    upload_to_play_store(
+      track: track,
+      aab: aab_path,
+      release_status: release_status,
+      # Chỉ đẩy gói — trang ứng dụng, ảnh, ghi chú phát hành quản lý trong store/ và Play Console.
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    )
+  end
+end

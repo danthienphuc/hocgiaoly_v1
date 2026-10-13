@@ -253,4 +253,43 @@ Trẻ em (đã có: cổng phụ huynh, không quảng cáo, không SDK phân t�
 | Dựng giáo xứ mẫu, điền địa chỉ `/exec` vào mục 4.2 | người đăng |
 | Xin phép bản quyền thủ bản và bản dịch Kinh Thánh | ⚠️ ban điều hành |
 | Duyệt chính sách quyền riêng tư, lời đồng ý trên phiếu liên kết, nội dung bản nháp | ⚠️ cha xứ / ban điều hành / người am hiểu pháp lý |
-| Tăng `version`, build AAB, tải lên kiểm thử nội bộ | người đăng (lệnh ở mục 2) |
+| Tải gói đầu tiên lên Play (`bash tool/deploy_play.sh alpha draft`) | người đăng (mục 9) |
+
+---
+
+## 9. Tự động build và tải lên (fastlane)
+
+Giống các app eco-system: một lệnh chạy test → tăng số phiên bản → build AAB → tải lên Google Play.
+Chỉ tải **gói AAB**; trang ứng dụng, ảnh, ghi chú phát hành vẫn sửa trên Play Console (mục 5).
+
+```bash
+bash tool/deploy_play.sh                     # Kiểm thử kín (alpha), phát hành ngay cho người thử
+bash tool/deploy_play.sh internal            # Kiểm thử nội bộ
+bash tool/deploy_play.sh alpha draft         # chỉ tạo bản nháp, kiểm tra rồi bấm phát hành trên Console
+bash tool/deploy_play.sh production draft    # bản chính thức dạng nháp (nên luôn dùng draft cho production)
+bash tool/deploy_play.sh internal --skip-tests
+```
+
+| Bước | Script làm gì |
+|---|---|
+| Số phiên bản | Hỏi Play versionCode lớn nhất từng tải lên (`tool/play_max_version_code.py`, chỉ đọc) rồi +1, ghi vào `pubspec.yaml` |
+| Kiểm tra | `dart analyze`, `flutter test`, test máy chủ giáo xứ — lỗi là dừng, không tải gì lên |
+| Build | `flutter build appbundle --release` (ký bằng `android/key.properties`; thiếu file là dừng) |
+| Tải lên | `fastlane deploy` (`android/fastlane/Fastfile`) |
+
+**Cài đặt một lần** (đã có sẵn trên máy này):
+- Service account JSON dùng chung tài khoản nhà phát triển CSA Việt Nam: `~/.secrets/eco-play-service-account.json`
+  (hoặc `PLAY_JSON_KEY=…`). Cách tạo: `eco-system/PLAY_DEPLOY.md` §1. Trong Play Console → Người dùng và quyền,
+  service account phải có quyền với app Hoa Thiêng: "Phát hành lên kênh kiểm thử", "Xem thông tin ứng dụng"
+  (và "Phát hành bản chính thức" nếu muốn tự đẩy production).
+  Kiểm tra: `python3 tool/play_max_version_code.py` in ra một số (ngày 13/10/2026 in `0` — đã có quyền, chưa có gói nào).
+- `fastlane` và thư viện Python `google-api-python-client`, `google-auth`.
+
+**Lần tải lên đầu tiên:**
+- App chưa từng phát hành thì Google Play thường **chỉ cho tạo bản nháp** → dùng `bash tool/deploy_play.sh alpha draft`
+  (hoặc `internal draft`), rồi hoàn tất các mục ở phần 4–5 và bấm phát hành trên Play Console.
+- Nếu Play từ chối tải bằng API cho gói đầu tiên, script in đường dẫn AAB để tải tay **một lần** qua Play Console;
+  từ lần sau chạy lại lệnh như bình thường.
+- Lần tải đầu, Play tự bật Play App Signing; khoá trong `android/key.properties` trở thành khoá tải lên của app.
+
+Sau mỗi lần tải lên thành công, commit `pubspec.yaml` để lưu số phiên bản.

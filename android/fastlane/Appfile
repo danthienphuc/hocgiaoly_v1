@@ -1,0 +1,4 @@
+# Service account JSON dùng chung với các app eco-system (cùng tài khoản nhà phát triển CSA Việt Nam trên Google Play).
+# Đường dẫn lấy từ biến môi trường PLAY_JSON_KEY, mặc định ~/.secrets/eco-play-service-account.json — KHÔNG commit file này.
+json_key_file(ENV["PLAY_JSON_KEY"] || File.expand_path("~/.secrets/eco-play-service-account.json"))
+package_name("com.csavietnam.hocgiaoly")
