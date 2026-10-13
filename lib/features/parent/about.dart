@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../ui/widgets.dart';
 import '../settings/settings_widgets.dart';
+import 'privacy_policy.dart';
 
 /// Giới thiệu: nguồn nội dung, tình trạng duyệt, quyền riêng tư (nói thật, không hứa quá mức).
 class AboutScreen extends StatelessWidget {
@@ -57,6 +58,14 @@ class AboutScreen extends StatelessWidget {
           text: 'Nói cho thật: app không thể ngăn người lớn cầm máy của con. App chỉ cam kết không thiết kế '
               'cổng nào để xem nội dung riêng tư. Mã PIN phụ huynh để các con không tự đổi cài đặt, '
               'không nhằm bảo mật cao.',
+        ),
+        const SizedBox(height: 10),
+        TapCard(
+          emoji: '📄',
+          title: 'Chính sách quyền riêng tư',
+          subtitle: 'Bản đầy đủ: dữ liệu nào ở đâu, phần giáo xứ, quyền của bạn',
+          compact: true,
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen())),
         ),
         const SectionTitle('Tinh thần', emoji: '🌿'),
         para('App là cánh cửa, không phải đích đến. Mỗi phiên ngắn và tự kết thúc để đưa các con ra đời thật: '

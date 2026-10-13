@@ -1,7 +1,7 @@
 // #48 — Phiếu liên kết gia đình: mỗi em một phiếu (2 phiếu / trang A4 dọc, có đường cắt).
 //
 // Phần trên (phụ huynh giữ): QR + mã lớp + mã cá nhân (nhóm 4 ký tự) + hướng dẫn 3 bước.
-// Phần dưới (nộp lại GLV): lời đồng ý của cha mẹ (mẫu ngắn, nháp — nhắc NĐ 13/2023/NĐ-CP) + chỗ ký. Phần này KHÔNG có mã.
+// Phần dưới (nộp lại GLV): lời đồng ý của cha mẹ (mẫu ngắn, nháp — nhắc Luật BVDLCN 91/2025/QH15) + chỗ ký. Phần này KHÔNG có mã.
 //
 // Mã cá nhân chỉ đi từ bộ nhớ vào PDF — không ghi xuống máy.
 import 'dart:typed_data';
@@ -16,8 +16,9 @@ import '../../core/sync/sync.dart';
 String consentText({required String tenXu, required String namHoc}) =>
     'Tôi là cha/mẹ (người giám hộ) của em có tên trên, đồng ý để Ban Giáo lý ${tenXu.isEmpty ? 'giáo xứ' : tenXu} '
     'lưu họ tên, năm sinh của con, họ tên và số điện thoại của tôi cùng kết quả học giáo lý (điểm danh, điểm, tham dự Thánh Lễ) '
-    'để phục vụ việc dạy giáo lý${namHoc.isEmpty ? '' : ' năm học $namHoc'}. Dữ liệu chỉ dùng trong giáo xứ, không chuyển cho bên ngoài; '
-    'tôi có thể yêu cầu xem, sửa hoặc xoá bất cứ lúc nào (theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân).';
+    'trên Google Sheet của giáo xứ để phục vụ việc dạy giáo lý${namHoc.isEmpty ? '' : ' năm học $namHoc'}. '
+    'Dữ liệu chỉ dùng trong giáo xứ, không chuyển cho bên ngoài; tôi có thể yêu cầu xem, sửa, xoá hoặc rút lại sự đồng ý '
+    'bất cứ lúc nào (theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15).';
 
 const linkSteps = [
   'Cài ứng dụng "Hoa Thiêng" (miễn phí) rồi mở Khu phụ huynh.',

@@ -1,7 +1,7 @@
 # Trang ứng dụng trên Google Play — bản nháp
 
-> Bản nháp — cần ban điều hành xứ đoàn / cha xứ duyệt trước khi đăng.
-> Giới hạn của Google Play: tên ≤ 30 ký tự, mô tả ngắn ≤ 80 ký tự, mô tả đầy đủ ≤ 4000 ký tự.
+> Bản nháp — cần ban điều hành xứ đoàn / cha xứ duyệt trước khi đăng. Các bước đăng app: [../README.md](../README.md).
+> Giới hạn của Google Play: tên ≤ 30 ký tự, mô tả ngắn ≤ 80 ký tự, mô tả đầy đủ ≤ 4000 ký tự, ghi chú phát hành ≤ 500 ký tự.
 
 | Mục | Nội dung |
 |---|---|
@@ -10,6 +10,7 @@
 | Danh mục | Giáo dục |
 | Biểu tượng 512×512 | `store/android/play_store_512.png` |
 | Ảnh nổi bật 1024×500 | `store/play-store/play_store_feature_graphic.png` |
+| Ảnh chụp màn hình | `store/play-store/screenshots/phone-01…08.png` (1080×1920) |
 
 ## Mô tả ngắn
 
@@ -49,6 +50,19 @@ Mỗi kinh, mỗi việc lành là một bông hoa thiêng dâng Chúa và Mẹ 
 • Chạy hoàn toàn trên máy, không cần tài khoản, không quảng cáo.
 • Nhật ký, xét mình và ý nguyện của các con không bao giờ rời khỏi máy.
 • Phần giáo xứ (tuỳ chọn) chỉ gửi dữ liệu lớp học về máy chủ do chính giáo xứ quản lý.
+
+## Ghi chú phát hành — phiên bản 2.0.0
+
+```
+<vi-VN>
+Phiên bản đầu tiên của Hoa Thiêng:
+• Học giáo lý theo thủ bản, thẻ ôn tập, câu Lời Chúa của tuần
+• Phút Gặp Chúa sáng và tối, lịch phụng vụ, kinh nguyện, lần hạt
+• Vườn nho, giỏ hoa thiêng, album các thánh
+• Khu phụ huynh, lời nhắc giờ kinh
+• Phần giáo xứ tuỳ chọn: điểm danh, sổ điểm, "Lớp của con"
+</vi-VN>
+```
 
 ## Ghi chú cho người đăng
 

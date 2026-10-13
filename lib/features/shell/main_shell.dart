@@ -71,19 +71,23 @@ class _MainShellState extends State<MainShell> {
               ),
             ),
       ]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: _select,
-        destinations: [
-          const NavigationDestination(icon: Text('🏡', style: TextStyle(fontSize: 22)), label: 'Hôm nay'),
-          const NavigationDestination(icon: Text('📚', style: TextStyle(fontSize: 22)), label: 'Học'),
-          const NavigationDestination(icon: Text('🙏', style: TextStyle(fontSize: 22)), label: 'Cầu nguyện'),
-          const NavigationDestination(icon: Text('🧭', style: TextStyle(fontSize: 22)), label: 'Khám phá'),
-          NavigationDestination(
-            icon: Text(group == AgeGroup.monDe ? '🗺️' : '🍇', style: const TextStyle(fontSize: 22)),
-            label: group.gardenTabLabel,
-          ),
-        ],
+      // Nhãn tab không phóng theo cỡ chữ của hồ sơ 🐑 (1,15×): "Cầu nguyện" sẽ xuống dòng trên máy 360dp.
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.0,
+        child: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: _select,
+          destinations: [
+            const NavigationDestination(icon: Text('🏡', style: TextStyle(fontSize: 22)), label: 'Hôm nay'),
+            const NavigationDestination(icon: Text('📚', style: TextStyle(fontSize: 22)), label: 'Học'),
+            const NavigationDestination(icon: Text('🙏', style: TextStyle(fontSize: 22)), label: 'Cầu nguyện'),
+            const NavigationDestination(icon: Text('🧭', style: TextStyle(fontSize: 22)), label: 'Khám phá'),
+            NavigationDestination(
+              icon: Text(group == AgeGroup.monDe ? '🗺️' : '🍇', style: const TextStyle(fontSize: 22)),
+              label: group.gardenTabLabel,
+            ),
+          ],
+        ),
       ),
     );
   }

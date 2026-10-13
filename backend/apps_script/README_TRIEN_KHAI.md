@@ -23,6 +23,7 @@ của giáo lý viên và phụ huynh chỉ nói chuyện với đường dẫn 
 10. [Cảnh báo bảo mật](#10-cảnh-báo-bảo-mật--đọc-kỹ)
 11. [Đồng ý của cha mẹ](#11-đồng-ý-của-cha-mẹ)
 12. [Xử lý sự cố thường gặp](#12-xử-lý-sự-cố-thường-gặp)
+13. [Giáo xứ mẫu (cho người duyệt Google Play / tập huấn GLV)](#13-giáo-xứ-mẫu-cho-người-duyệt-google-play--tập-huấn-glv)
 
 ---
 
@@ -147,8 +148,9 @@ Nếu `xac_nhan_xoa` không khớp, hàm dừng và **không xoá gì**.
 
 ## 11. Đồng ý của cha mẹ
 
-Dữ liệu cá nhân của trẻ em thuộc nhóm cần bảo vệ đặc biệt theo **Nghị định 13/2023/NĐ-CP** về bảo vệ dữ liệu cá nhân
-(người triển khai cần **đối chiếu văn bản pháp luật hiện hành** — có thể đã được sửa đổi, thay thế). Tối thiểu:
+Dữ liệu cá nhân của trẻ em thuộc nhóm cần bảo vệ đặc biệt theo **Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15** và
+**Nghị định 356/2025/NĐ-CP** (cùng hiệu lực từ 01/01/2026, thay Nghị định 13/2023/NĐ-CP). Người triển khai cần
+**đối chiếu văn bản gốc** (ví dụ quy định về đồng ý của trẻ từ đủ 7 tuổi và quyền rút lại sự đồng ý). Tối thiểu:
 
 - In lời đồng ý trên **phiếu liên kết** (app in sẵn mẫu), ví dụ:
   > "Tôi là cha/mẹ (người giám hộ) của em …, đồng ý để Ban Giáo lý Giáo xứ … lưu họ tên, tên thánh, năm sinh, lớp,
@@ -170,6 +172,57 @@ Dữ liệu cá nhân của trẻ em thuộc nhóm cần bảo vệ đặc biệ
 | Mất PIN ADMIN1 | Nếu còn admin khác: dùng *Đặt lại PIN*. Nếu không còn admin nào: trong tab `GLV`, đổi `trang_thai` của dòng ADMIN1 thành `nghi`, rồi chạy lại `caiDatLanDau` → ADMIN1 được kích hoạt lại với PIN mới in trong Nhật ký thực thi (phiên cũ bị thu hồi). |
 | "Đã dùng hết lượt miễn phí hôm nay" (QUOTA) | App tự gửi lại sau. Xứ > ~3.000 em: tách mỗi khối một Sheet/Web App riêng. |
 | Muốn xem dữ liệu theo lớp trong Sheet | App quản trị → *Tạo tab xem theo lớp* (tạo tab `Xem_<lớp>` dùng QUERY). |
+
+## 13. Giáo xứ mẫu (cho người duyệt Google Play / tập huấn GLV)
+
+Người duyệt Google Play cần **tài khoản dùng thử** để vào được phần giáo lý viên / quản trị; buổi tập huấn GLV cũng cần một
+giáo xứ có sẵn dữ liệu để bấm thử. Hãy dựng một **giáo xứ mẫu** riêng, với đúng dữ liệu của máy chủ mô phỏng
+(1 giáo xứ, 2 khối, 3 lớp, 3 GLV, 25 em, lịch, giờ lễ, bảng tin, điểm danh, điểm, giỏ hoa — mọi tên, số điện thoại đều giả).
+
+> ⚠️ **Không bao giờ** làm mục này trên Sheet / Apps Script của **giáo xứ thật**. PIN mẫu bên dưới là công khai.
+
+1. Dùng **một tài khoản Google khác** (vd. `hoathieng.mau@gmail.com`, không phải tài khoản xứ đoàn) và **một Google Sheet mới**,
+   đặt tên `Hoa Thiêng — Giáo xứ MẪU`. Làm bước 2–3 như trên (múi giờ, dán `dist/HocGiaoLy.gs` và `appsscript.json`).
+2. Thêm **tệp mã thứ hai**: dấu **+** cạnh "Tệp" → *Tập lệnh* → đặt tên `DuLieuMau` → dán toàn bộ file
+   [`dist/DuLieuMau.gs`](dist/DuLieuMau.gs) → 💾 Lưu.
+3. Chạy **`caiDatLanDau`** (cấp quyền như bước 4), **rồi** chạy **`napDuLieuMau`**. Nhật ký thực thi in tài khoản, mã lớp:
+   ```
+   ✅ Đã nạp GIÁO XỨ MẪU vào Sheet "Hoa Thiêng — Giáo xứ MẪU" — CHỈ dùng cho người duyệt Google Play / tập huấn GLV…
+   Giáo xứ: Giáo xứ Thánh Giuse (mẫu) · năm học 2026-2027 (2026-09-06 → 2027-05-30)
+      ADMIN1  202601  admin — mọi lớp
+      GLV01   246810  lớp TS2A
+      GLV02   135790  lớp TS2B,XL1A
+   Mã lớp cho phụ huynh / học sinh:
+      XL1A-H3K9PZ  (Xưng Tội 1A)
+      TS2A-K7M2QX  (Thêm Sức 2A)
+      TS2B-R4T8WD  (Thêm Sức 2B)
+   Ví dụ mã cá nhân: TABP5FP9V37E (Maria Nguyễn Thị An, lớp TS2A)
+   ```
+   PIN ngẫu nhiên của ADMIN1 mà `caiDatLanDau` vừa in ra **không còn dùng được** — đã thay bằng PIN mẫu `202601`.
+4. **Triển khai Web App** (bước 5) → chạy **`taoTrigger`** (bước 6) → mở `…/exec?a=ping`, thấy tên xứ có chữ "(mẫu)" là xong.
+5. Đưa cho người duyệt (Play Console → *Nội dung ứng dụng* → *Quyền truy cập vào ứng dụng*) hoặc học viên tập huấn:
+   URL `/exec` (hoặc mã QR "Cài máy giáo lý viên" tạo trong app quản trị) và các tài khoản:
+
+   | Vai trò | Mã GLV | PIN |
+   |---|---|---|
+   | Quản trị — mọi lớp | `ADMIN1` | `202601` |
+   | Giáo lý viên lớp TS2A | `GLV01` | `246810` |
+   | Giáo lý viên lớp TS2B, XL1A | `GLV02` | `135790` |
+
+   Phần phụ huynh / học sinh: mã lớp `TS2A-K7M2QX` + mã cá nhân `TABP5FP9V37E`.
+
+`napDuLieuMau` **tự từ chối và không ghi gì** nếu chưa chạy `caiDatLanDau`, hoặc Sheet đã có dữ liệu (khối, lớp, học sinh,
+lịch, bảng tin, điểm danh, điểm, giỏ hoa…), đã có GLV ngoài ADMIN1, hay đã đặt tên giáo xứ — tức là chỉ chạy được trên
+Sheet **vừa cài đặt xong**. Chạy lần hai cũng bị từ chối. (Nếu lỡ dán `DuLieuMau.gs` vào dự án của giáo xứ thật: xoá tệp đó đi.)
+
+Lưu ý:
+- Ngày trong dữ liệu mẫu được **dời vào năm học hiện tại lúc nạp** (buổi học gần nhất là Chúa Nhật vừa qua). Bảng tin,
+  ý nguyện mẫu tự hết hạn sau vài tuần. Muốn làm mới mà **giữ nguyên URL**: trong Sheet mẫu, xoá hết các dòng dữ liệu
+  (giữ hàng 1) ở các tab `Khoi`, `Lop`, `HocSinh`, `LichNamHoc`, `LichLe`, `BangTin`, `YNguyen`, `GiaoAn`, `SinhHoat`,
+  `TaiNguyen`, `DiemDanh`, `Diem`, `GioHoa` và các dòng GLV khác ADMIN1, rồi chạy lại `napDuLieuMau`.
+- Người duyệt / học viên có thể ghi điểm danh, điểm… — chỉ là dữ liệu giả, không sao.
+- Sau khi sửa `dev/seed.json` hoặc `demo/du_lieu_mau.js`, sinh lại file để dán: `node backend/apps_script/tools/build_demo.mjs`
+  (kiểm thử `test/demo.test.mjs` báo lỗi nếu quên).
 
 ---
 

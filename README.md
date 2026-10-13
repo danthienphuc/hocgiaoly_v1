@@ -63,8 +63,9 @@ flutter build apk --release --split-per-abi
 flutter build web --release --no-web-resources-cdn --pwa-strategy=offline-first
 ```
 
-**Cửa hàng:** ảnh cho Google Play (biểu tượng 512, ảnh nổi bật 1024×500) và nội dung trang ứng dụng nháp nằm trong
-[store/](store/play-store/listing.md). Mã ứng dụng vẫn là `com.csavietnam.hocgiaoly` — không đổi được sau khi đã phát hành.
+**Google Play:** hướng dẫn đăng app từng bước kèm câu trả lời cho mọi biểu mẫu (an toàn dữ liệu, phân loại nội dung,
+đối tượng trẻ em, tài khoản cho người duyệt) ở [store/README.md](store/README.md); ảnh và nội dung trang ứng dụng trong `store/`.
+Gói phát hành: `flutter build appbundle --release`. Mã ứng dụng `com.csavietnam.hocgiaoly` không đổi được sau khi đã phát hành.
 
 **Khoá ký Android:** `android/key.properties` trỏ tới keystore nằm **ngoài** thư mục dự án; cả hai không có trong git.
 Mất keystore thì không phát được bản cập nhật cho máy đã cài — hãy sao lưu keystore + `key.properties` ở nơi an toàn.
@@ -89,6 +90,8 @@ Chưa có `key.properties` thì bản release ký bằng khoá debug.
 | Sinh lại 10 hoạt cảnh Lottie gốc | `python3 -I tool/make_lottie.py` |
 | Sinh lại 5 hoạt cảnh Rive gốc | `python3 -I tool/make_rive.py` |
 | Sinh lại biểu tượng app mọi nền tảng từ bộ ảnh trong `store/` (cần Pillow) | `python3 -I tool/make_icons.py` |
+| Sinh trang chính sách quyền riêng tư `web/privacy.html` từ `assets/content/privacy_policy.json` | `python3 -I tool/make_privacy_html.py` |
+| Chụp ảnh màn hình cho Google Play (sau khi build web) | `bash tool/make_store_screenshots.sh` |
 | Sinh manifest cập nhật nội dung (OTA, #49) | `python3 -I tool/make_ota_manifest.py` |
 
 - Nội dung soạn tay (`assets/content/saints|daily|seasons|explore|family.json`) là **bản nháp — cần giáo lý viên / cha xứ duyệt** trước khi phát hành công khai.

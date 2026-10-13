@@ -132,7 +132,7 @@ void main() {
       final p = LinkPayload.parse(slips.payloadFor(slips.slips.first, testServer))!;
       expect(p.personalCode, 'TABP5FP9V37E');
       expect(PersonalCode.display('TABP5FP9V37E'), 'TABP-5FP9-V37E');
-      expect(consentText(tenXu: 'Giáo xứ Thử', namHoc: '2026-2027'), contains('13/2023/NĐ-CP'));
+      expect(consentText(tenXu: 'Giáo xứ Thử', namHoc: '2026-2027'), contains('91/2025/QH15'));
     });
 
     test('danh sách xét điều kiện & QR cửa nhà thờ', () async {

@@ -1,0 +1,139 @@
+{
+  "status": "Bản nháp — ban điều hành / cha xứ và người am hiểu pháp lý duyệt trước khi phát hành. Sửa file này rồi chạy python3 -I tool/make_privacy_html.py để cập nhật web/privacy.html.",
+  "title": "Chính sách quyền riêng tư",
+  "app": "Hoa Thiêng",
+  "developer": "CSA Việt Nam",
+  "contact": "",
+  "contactFallback": "email liên hệ ghi trên trang ứng dụng Hoa Thiêng trên Google Play",
+  "updated": "2026-10-13",
+  "sections": [
+    {
+      "id": "tom-tat",
+      "h": "Tóm tắt",
+      "blocks": [
+        "• Hoa Thiêng không có quảng cáo, không bán dữ liệu, không cần tạo tài khoản để học và cầu nguyện.",
+        "• Hồ sơ, tiến độ học, nhật ký, ý cầu nguyện, xét mình và bản ghi âm của các con chỉ lưu trong điện thoại.",
+        "• Nhà phát triển không vận hành máy chủ nào và không nhận dữ liệu cá nhân của người dùng.",
+        "• Phần giáo xứ (giáo lý viên, quản trị, \"Lớp của con\") là tuỳ chọn: dữ liệu lớp học được lưu trên Google Sheet do chính giáo xứ quản lý."
+      ]
+    },
+    {
+      "id": "pham-vi",
+      "h": "Phạm vi áp dụng",
+      "blocks": [
+        "Chính sách này áp dụng cho ứng dụng Hoa Thiêng trên Android (mã ứng dụng com.csavietnam.hocgiaoly) và bản web, do {developer} phát triển. App dành cho thiếu nhi Công giáo từ 6 đến 18 tuổi, phụ huynh, giáo lý viên và ban điều hành xứ đoàn."
+      ]
+    },
+    {
+      "id": "tren-may",
+      "h": "Dữ liệu chỉ lưu trên điện thoại",
+      "blocks": [
+        "Những dữ liệu sau nằm trong bộ nhớ của app trên điện thoại và không được gửi đi đâu:",
+        "• Hồ sơ của con: tên gọi, tên thánh, nhóm tuổi, cấp học; ngày sinh, ngày rửa tội, lễ quan thầy nếu phụ huynh nhập.",
+        "• Tiến độ học, thẻ ôn tập, hoa thiêng, huy hiệu, vườn nho.",
+        "• Nhật ký với Chúa, lọ biết ơn, ý cầu nguyện, xét mình, danh sách ông bà tổ tiên đã qua đời.",
+        "• Bản ghi âm giọng đọc của con hoặc của ông bà.",
+        "• Cài đặt lời nhắc, giới hạn thời gian dùng, mã PIN phụ huynh.",
+        "Bản sao lưu chỉ được tạo khi phụ huynh tự bấm và tự cất giữ. Bản sao lưu không chứa mã PIN và phần riêng tư của hồ sơ Môn Đệ (12–18 tuổi)."
+      ]
+    },
+    {
+      "id": "giao-xu",
+      "h": "Phần giáo xứ (tuỳ chọn)",
+      "blocks": [
+        "Phần này chỉ hoạt động khi giáo xứ tự triển khai máy chủ riêng (một Google Sheet kèm Apps Script, thuộc tài khoản Google của giáo xứ) và người dùng kết nối app với máy chủ đó. Khi đó:",
+        "• Giáo lý viên và ban điều hành gửi lên máy chủ giáo xứ: danh sách học sinh (tên thánh, họ tên, năm sinh, lớp, họ tên và số điện thoại phụ huynh), điểm danh, điểm, giáo án, sinh hoạt, ý cầu nguyện của lớp, bảng tin; họ tên và số điện thoại giáo lý viên. Mã PIN chỉ được lưu dưới dạng băm.",
+        "• Phụ huynh liên kết hồ sơ của con bằng phiếu liên kết (mã lớp và mã cá nhân) do giáo xứ phát. App chỉ tải về thông tin lớp và kết quả học của chính con mình; dữ liệu của từng em được niêm phong, chỉ mở được bằng mã cá nhân của em đó.",
+        "• Nếu phụ huynh bật \"Giỏ hoa của lớp\", app chỉ gửi số bông hoa thiêng mỗi tuần, không kèm tên hay mã của con.",
+        "• Nếu giáo xứ dùng mã QR ở cửa nhà thờ, khi phụ huynh quét mã, app gửi mã học sinh để ghi nhận con có dự lễ.",
+        "• Mỗi yêu cầu kèm số phiên bản app để máy chủ kiểm tra tương thích.",
+        "Nhật ký, xét mình, ý cầu nguyện riêng, tiến độ học và bản ghi âm của các con không bao giờ được gửi lên máy chủ giáo xứ.",
+        "Giáo xứ (ban giáo lý) là bên quyết định và chịu trách nhiệm về dữ liệu này: xin sự đồng ý của cha mẹ qua phiếu liên kết, cấp quyền cho giáo lý viên và xoá dữ liệu khi kết thúc năm học. Dữ liệu nằm trên hạ tầng của Google, theo tài khoản Google của giáo xứ."
+      ]
+    },
+    {
+      "id": "ben-thu-ba",
+      "h": "Dịch vụ của bên thứ ba",
+      "blocks": [
+        "• Quét mã QR dùng Google ML Kit, xử lý hình ảnh ngay trên máy; hình ảnh từ máy ảnh không được lưu hay gửi đi. ML Kit tự gửi về Google thông tin chẩn đoán (hãng và đời máy, phiên bản Android, tên và phiên bản app, mã cài đặt ngẫu nhiên, thời gian xử lý, mã lỗi). Theo Google, dữ liệu này được mã hoá khi truyền và không chuyển cho bên thứ ba.",
+        "• Máy chủ giáo xứ chạy trên Google Apps Script và Google Sheets (chỉ khi giáo xứ bật).",
+        "• Cập nhật nội dung (nếu được bật): app chỉ tải về các tệp nội dung công khai từ địa chỉ đã cấu hình, không gửi dữ liệu cá nhân. Như mọi trang web, máy chủ đó có thể thấy địa chỉ IP.",
+        "• Video đã được duyệt mở bằng ứng dụng YouTube bên ngoài (với trẻ nhỏ phải qua cổng phụ huynh); khi đó áp dụng chính sách của YouTube và Google.",
+        "• Giọng đọc dùng bộ đọc văn bản có sẵn của hệ điều hành.",
+        "App không dùng dịch vụ quảng cáo, phân tích hành vi hay theo dõi người dùng."
+      ]
+    },
+    {
+      "id": "quyen-truy-cap",
+      "h": "Quyền truy cập trên điện thoại",
+      "blocks": [
+        "• Máy ảnh: quét mã QR (phiếu liên kết, thẻ điểm danh, cài đặt máy chủ giáo xứ), chỉ khi người dùng mở màn quét.",
+        "• Micro: ghi âm giọng đọc để con tự nghe lại hoặc lưu giọng ông bà; tệp ghi âm chỉ lưu trong máy.",
+        "• Thông báo: lời nhắc giờ kinh, giờ lễ do chính máy hẹn giờ.",
+        "• Chạy khi khởi động máy và rung: đặt lại lời nhắc sau khi máy khởi động lại.",
+        "• Internet: chỉ dùng cho phần giáo xứ và cập nhật nội dung."
+      ]
+    },
+    {
+      "id": "tre-em",
+      "h": "Trẻ em",
+      "blocks": [
+        "• App được thiết kế cho thiếu nhi: không quảng cáo, không trò chuyện giữa người dùng, không hồ sơ công khai, không mua bán trong app.",
+        "• Liên kết ra ngoài và các cài đặt quan trọng nằm sau cổng phụ huynh.",
+        "• Với hồ sơ Môn Đệ (12–18 tuổi), phụ huynh chỉ thấy con có cầu nguyện hay không khi con đồng ý; không bao giờ thấy nội dung nhật ký, xét mình hay ý nguyện.",
+        "• Dữ liệu của các con trong phần giáo xứ chỉ được xử lý khi có sự đồng ý của cha mẹ, theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15."
+      ]
+    },
+    {
+      "id": "xoa-du-lieu",
+      "h": "Lưu giữ và xoá dữ liệu",
+      "blocks": [
+        "• Dữ liệu trên điện thoại: xoá từng hồ sơ trong Khu phụ huynh, hoặc gỡ app để xoá toàn bộ.",
+        "• Giáo lý viên: chọn \"Đăng xuất\" để xoá dữ liệu lớp đã lưu trên máy.",
+        "• Tài khoản giáo lý viên và dữ liệu học sinh trên máy chủ giáo xứ: liên hệ ban điều hành xứ đoàn hoặc cha xứ để xem, sửa, xoá hoặc rút lại sự đồng ý. Ban điều hành gỡ được học sinh, giáo lý viên ngay trong app (Quản trị xứ đoàn) và xoá hẳn trong Google Sheet của giáo xứ. Cuối mỗi năm học, giáo xứ xoá dữ liệu của năm học đó.",
+        "• Nhà phát triển không giữ bản sao dữ liệu nào nên không thể xoá hộ dữ liệu của giáo xứ. Với các yêu cầu khác, xem mục Liên hệ."
+      ]
+    },
+    {
+      "id": "bao-mat",
+      "h": "Bảo mật",
+      "blocks": [
+        "• Kết nối tới máy chủ giáo xứ dùng HTTPS.",
+        "• Dữ liệu từng em trong bản tin của lớp được niêm phong (mã hoá), chỉ mở được bằng mã cá nhân của em.",
+        "• Mã PIN giáo lý viên được băm; máy giáo lý viên tự khoá sau 10 phút ở chế độ nền.",
+        "• App không chứa khoá hay mật khẩu nào của máy chủ."
+      ]
+    },
+    {
+      "id": "quyen-cua-ban",
+      "h": "Quyền của bạn",
+      "blocks": [
+        "Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, bạn có quyền được biết, đồng ý hoặc rút lại sự đồng ý, xem, chỉnh sửa và yêu cầu xoá dữ liệu của mình và của con. Với dữ liệu trên điện thoại, bạn tự thực hiện ngay trong app. Với dữ liệu ở máy chủ giáo xứ, hãy liên hệ giáo xứ."
+      ]
+    },
+    {
+      "id": "thay-doi",
+      "h": "Thay đổi chính sách",
+      "blocks": [
+        "Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo và bản mới đi kèm bản cập nhật của app."
+      ]
+    },
+    {
+      "id": "lien-he",
+      "h": "Liên hệ",
+      "blocks": [
+        "Nhà phát triển: {developer}. Liên hệ qua {contact}."
+      ]
+    },
+    {
+      "id": "english",
+      "h": "Summary in English",
+      "lang": "en",
+      "blocks": [
+        "Hoa Thiêng is a Catholic catechism app for children aged 6–18, their parents and catechists. It has no ads, no in-app purchases, no chat and no analytics or tracking SDKs. Children's profiles, progress, journals, prayer intentions and voice recordings stay on the device and are never uploaded. The developer runs no server and receives no personal data.",
+        "Optional parish features work only when a parish deploys its own Google Sheet + Apps Script server. Catechists then upload class data (student names, birth year, parents' names and phone numbers, attendance, grades) to that parish-owned server over HTTPS; the parish is the data controller and obtains parental consent. Parents may link a child's profile to download only that child's sealed class results.",
+        "QR scanning uses Google ML Kit on-device; ML Kit sends diagnostic data (device model, OS and app version, per-installation identifier, performance metrics) to Google. To delete data: remove profiles in the parent area or uninstall the app; for parish-held data, contact the parish administrators."
+      ]
+    }
+  ]
+}
