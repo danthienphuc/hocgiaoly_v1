@@ -1,7 +1,7 @@
 name: hocgiaoly_v1
 description: "Hoa Thiêng — học giáo lý, cầu nguyện và gắn kết đức tin mỗi ngày cho thiếu nhi (chạy offline, không phí duy trì)."
 publish_to: 'none'
-version: 2.0.0+2
+version: 2.0.0+4
 
 environment:
   sdk: ">=3.6.0 <4.0.0"

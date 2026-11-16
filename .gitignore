@@ -52,3 +52,4 @@ app.*.map.json
 
 # Gói ảnh gốc của bộ biểu tượng (nội dung đã giải nén trong store/)
 store/*.zip
+store/keystore
