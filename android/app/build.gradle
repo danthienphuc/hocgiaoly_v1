@@ -4,10 +4,10 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
-// Khoá ký release: ~/.local/chplay-keys/hoa-thieng/key.properties (ngoài mọi repo), hoặc android/key.properties.
+// Khoá ký release: <gốc lbtm-bc>/.local/chplay-keys/hoa-thieng/key.properties (gitignore), hoặc android/key.properties.
 // Thiếu cả hai → ký bằng khoá debug.
 def keystoreProperties = new Properties()
-def keystorePropertiesFile = new File(System.getProperty("user.home"), ".local/chplay-keys/hoa-thieng/key.properties")
+def keystorePropertiesFile = rootProject.file("../../../.local/chplay-keys/hoa-thieng/key.properties")
 if (!keystorePropertiesFile.exists()) {
     keystorePropertiesFile = rootProject.file("key.properties")
 }
